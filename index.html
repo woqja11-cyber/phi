@@ -100,25 +100,15 @@ a{color:inherit;text-decoration:none;}
 .glass-div{margin:14px 0 0;height:1px;background:rgba(10,10,10,.09);}
 .glass-note{margin-top:12px;font-family:var(--sans);font-weight:600;font-size:8.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.3);}
 
-/* ── hero (misty off-white full bleed) ─────────────────── */
+/* ── hero (misty off-white full bleed · water-drop ink film) ─────────── */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ECECE8;}
 .hero-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,var(--hy,0px),0);will-change:transform;background:#ECECE8;}
-.hero-video{width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:1;filter:contrast(.99);transform:scale(1.06);animation:heroKB 22s ease-in-out infinite alternate;will-change:transform;}
-@keyframes heroKB{from{transform:scale(1.05) translateY(0);}to{transform:scale(1.11) translateY(-1.2%);}}
+.hero-video{width:100%;height:100%;object-fit:cover;object-position:center 46%;mix-blend-mode:multiply;opacity:.95;transform:scale(1.06);animation:heroKB 18s ease-in-out infinite alternate;will-change:transform;}
+@keyframes heroKB{from{transform:scale(1.05) translateY(0);}to{transform:scale(1.12) translateY(-1.4%);}}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(242,242,238,.96) 0%,rgba(242,242,238,.45) 8%,rgba(242,242,238,0) 19%,rgba(242,242,238,0) 74%,rgba(242,242,238,.55) 90%,#F4F4F0 100%),radial-gradient(118% 92% at 50% 46%,rgba(255,255,255,0) 44%,rgba(243,243,239,.5) 84%,rgba(244,244,240,.72) 100%);}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:calc(var(--bar) + env(safe-area-inset-top) + 10px) var(--pad) 120px;opacity:var(--fade,1);}
 .hero-wrap{display:flex;transform:translate3d(0,var(--my,0px),0);will-change:transform;}
-/* quiet editorial type floating on the mist */
-.hero-type{position:absolute;left:0;right:0;top:calc(var(--bar) + env(safe-area-inset-top) + 40px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none;opacity:var(--fade,1);}
-.hero-type::before{content:'';position:absolute;left:50%;top:50%;width:min(360px,64vw);height:130px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(241,241,237,.8) 0%,rgba(241,241,237,.46) 52%,rgba(241,241,237,0) 100%);}
-.ht-mark{font-family:var(--display);font-weight:400;font-size:15px;line-height:1;letter-spacing:.02em;color:rgba(10,10,10,.66);}
-.ht-range{font-family:var(--sans);font-weight:600;font-size:9.5px;line-height:1;letter-spacing:.42em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(10,10,10,.42);text-indent:.42em;}
-.hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;transition:opacity .55s ease;display:none;}
-.hero.no-film .hero-mark{display:none;}
-.hero.is-film .hero-mark{display:block;}
-.hero.film-play .hero-mark{opacity:0;animation:none;}
-.hero.film-play .hero-in::before{display:none;}
-.hero.no-film .hero-media{background:#ECECE8 url(assets/hero_poster.jpg) center 46%/cover no-repeat;}
+.hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;}
 @keyframes heroIn{from{opacity:0;transform:scale(.955);}to{opacity:1;transform:scale(1);}}
 @keyframes heroBreath{from{transform:scale(1);}to{transform:scale(1.022);}}
 .hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;}
@@ -444,8 +434,6 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .top-mark img{height:13px;}
   .top-mark{min-width:26px;}
   .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
-  .hero-type{top:calc(var(--bar) + env(safe-area-inset-top) + 26px);}
-  .ht-range{font-size:9px;letter-spacing:.34em;}
   .hero-cues{gap:0;}
   .hero-cue{font-size:10px;letter-spacing:.1em;padding-right:10px;}
   .hero-now{font-size:10px;letter-spacing:.1em;}
@@ -511,16 +499,12 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_first.jpg" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_poster.jpg" width="1280" height="720" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap">
         <img class="hero-mark" src="assets/phi_mark_hero.png" alt="Ø" width="389" height="577">
       </div>
-    </div>
-    <div class="hero-type" id="heroType" aria-hidden="true">
-      <span class="ht-mark">Ø</span>
-      <span class="ht-range">001 — 100</span>
     </div>
     <div class="hero-bottom">
       <div class="hero-now" id="heroNow" hidden>
@@ -1085,21 +1069,8 @@ var HV = {
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
   DEFAULT_SRC:'assets/hero_loop.mp4',
-  DEFAULT_POSTER:'assets/hero_first.jpg'
+  DEFAULT_POSTER:'assets/hero_poster.jpg'
 };
-
-/* the ink film reveals the mark — hide the fixed mark while the default film runs */
-function heroPlayUpdate(){
-  var playing = !!(HV.img && !HV.img.paused && HV.img.readyState >= 2 && HV.no === null);
-  HV.hero.classList.toggle('film-play', playing);
-  if(playing) HV.hero.classList.remove('no-film');
-}
-function bindHeroPlay(el){
-  if(!el || el.dataset.hpBound) return;
-  el.dataset.hpBound='1';
-  ['playing','play','pause','ended','emptied','waiting'].forEach(function(ev){ el.addEventListener(ev, heroPlayUpdate); });
-  heroPlayUpdate();
-}
 
 function heroSwapVideo(src, alt, poster){
   var old=HV.img;
@@ -1123,7 +1094,6 @@ function heroSwapVideo(src, alt, poster){
   }
   HV.img=el;
   var pl=el.play(); if(pl && pl.catch) pl.catch(function(){});
-  bindHeroPlay(el);
   return el;
 }
 
@@ -1138,7 +1108,6 @@ function setHeroFilm(no){
   HV.txt.textContent='NO.'+pad3(no)+' '+(no===23?t('heroInk'):t('heroMaking'));
   HV.bar.hidden=false;
   heroSwapVideo(f.src, 'Ø '+pad3(no)+' '+f.label, f.poster);
-  heroPlayUpdate();
   hcSync();
 }
 
@@ -1155,7 +1124,6 @@ function resetHeroFilm(){
 if(HV.backBtn){
   HV.backBtn.addEventListener('click', resetHeroFilm);
 }
-bindHeroPlay(HV.img);
 
 /* ── HERO AUTO-CYCLE ──────────────────────────────────── */
 var HERO_CUES = [
@@ -1466,10 +1434,6 @@ setCur('USD');
   applyLang(sl, false);
 })();
 hcInit();
-/* if the film cannot autoplay (low-power / data saver), fall back to the still mark */
-setTimeout(function(){
-  if(HV.no===null && HV.img && (HV.img.paused || HV.img.readyState < 2)) HV.hero.classList.add('no-film');
-}, 2600);
 })();
 </script>
 </body>
