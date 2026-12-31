@@ -533,7 +533,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=3" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=3" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=4" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=4" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -1120,19 +1120,19 @@ var HV = {
   no:null, ep:'ep01',
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_ep01.mp4?v=3',
+  DEFAULT_SRC:'assets/hero_ep01.mp4?v=4',
   DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
 /* brand films: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports.
    the hero opens on EP.01, then auto-plays EP.01 → EP.02 → 001 → EP.01 … (023 stays manual). */
 var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
 var HERO_EP01 = {
-  wide:{src:'assets/hero_ep01.mp4?v=3', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
-  tall:{src:'assets/hero_ep01_vert.mp4?v=3', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
+  wide:{src:'assets/hero_ep01.mp4?v=4', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep01_vert.mp4?v=4', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
 };
 var HERO_EP02 = {
-  wide:{src:'assets/hero_ep02.mp4?v=3', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
-  tall:{src:'assets/hero_ep02_vert.mp4?v=3', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
+  wide:{src:'assets/hero_ep02.mp4?v=4', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep02_vert.mp4?v=4', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
 var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01};
 function heroBrandVariant(ep){
