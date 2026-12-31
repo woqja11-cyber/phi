@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ø — 001~100">
 <meta property="og:description" content="001 — 100">
-<meta property="og:image" content="assets/hero_poster.jpg">
+<meta property="og:image" content="assets/hero_ep01_poster.jpg">
 <style>
 /* ── fonts ─────────────────────────────────────────────── */
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/SpaceGrotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -100,12 +100,12 @@ a{color:inherit;text-decoration:none;}
 .glass-div{margin:14px 0 0;height:1px;background:rgba(10,10,10,.09);}
 .glass-note{margin-top:12px;font-family:var(--sans);font-weight:600;font-size:8.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.3);}
 
-/* ── hero (misty off-white full bleed · water-drop ink film) ─────────── */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ECECE8;}
-.hero-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,var(--hy,0px),0);will-change:transform;background:#ECECE8;}
-.hero-video{width:100%;height:100%;object-fit:cover;object-position:center 46%;mix-blend-mode:multiply;opacity:.95;transform:scale(1.06);animation:heroKB 18s ease-in-out infinite alternate;will-change:transform;}
+/* ── hero (misty off-white full bleed · EP.01 film) ─────────── */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#EEEEE7;}
+.hero-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,var(--hy,0px),0);will-change:transform;background:#EEEEE7;}
+.hero-video{width:100%;height:100%;object-fit:cover;object-position:center center;mix-blend-mode:normal;opacity:1;transform:none;animation:none;}
 @keyframes heroKB{from{transform:scale(1.05) translateY(0);}to{transform:scale(1.12) translateY(-1.4%);}}
-.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(242,242,238,.96) 0%,rgba(242,242,238,.45) 8%,rgba(242,242,238,0) 19%,rgba(242,242,238,0) 74%,rgba(242,242,238,.55) 90%,#F4F4F0 100%),radial-gradient(118% 92% at 50% 46%,rgba(255,255,255,0) 44%,rgba(243,243,239,.5) 84%,rgba(244,244,240,.72) 100%);}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(242,242,238,.96) 0%,rgba(242,242,238,.45) 8%,rgba(242,242,238,0) 19%,rgba(242,242,238,0) 74%,rgba(242,242,238,.55) 90%,#F4F4F0 100%);}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:calc(var(--bar) + env(safe-area-inset-top) + 10px) var(--pad) 120px;opacity:var(--fade,1);}
 .hero-wrap{display:flex;transform:translate3d(0,var(--my,0px),0);will-change:transform;}
 .hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;}
@@ -499,12 +499,10 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_poster.jpg?v=2" width="1280" height="720" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4?v=2" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=1" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
-      <div class="hero-wrap" id="heroWrap">
-        <img class="hero-mark" src="assets/phi_mark_hero.png" alt="Ø" width="389" height="577">
-      </div>
+      <div class="hero-wrap" id="heroWrap"></div>
     </div>
     <div class="hero-bottom">
       <div class="hero-now" id="heroNow" hidden>
@@ -1068,17 +1066,41 @@ var HV = {
   no:null,
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_loop.mp4?v=2',
-  DEFAULT_POSTER:'assets/hero_poster.jpg?v=2'
+  DEFAULT_SRC:'assets/hero_ep01.mp4?v=1',
+  DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
+/* EP.01 film: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports */
+var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
+var HERO_EP01 = {
+  wide:{src:'assets/hero_ep01.mp4?v=1', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep01_vert.mp4?v=1', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
+};
+function heroEp01Variant(){
+  return (HERO_PORTRAIT_MQ && HERO_PORTRAIT_MQ.matches) ? HERO_EP01.tall : HERO_EP01.wide;
+}
+function heroCurrentSrc(){
+  var el=HV.img; if(!el) return '';
+  if(el.currentSrc) return el.currentSrc;
+  var s=el.querySelector('source');
+  return s ? ((s.getAttribute('src')||s.src||'')) : (el.getAttribute('src')||'');
+}
+function heroSyncVariant(){
+  var v=heroEp01Variant();
+  HV.DEFAULT_SRC=v.src; HV.DEFAULT_POSTER=v.poster;
+  if(HV.no!==null || !HV.img) return; /* a 001 / 023 film is on screen — leave it */
+  var cur=heroCurrentSrc(), want=v.src.split('?')[0];
+  if(cur && cur.indexOf(want)>=0) return;
+  try{ HV.img.poster=v.poster; }catch(e){}
+  if(cur) heroSwapVideo(v.src, '', v.poster, v.w, v.h);
+}
 
-function heroSwapVideo(src, alt, poster){
+function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
   var el=document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
   el.muted=true; el.defaultMuted=true; el.loop=true; el.autoplay=true; el.playsInline=true;
   el.setAttribute('muted',''); el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
-  el.preload='auto'; el.width=1280; el.height=720;
+  el.preload='auto'; el.width=w||1920; el.height=h||1080;
   if(poster) el.poster=poster;
   if(alt) el.setAttribute('aria-label', alt); else el.setAttribute('aria-hidden','true');
   el.style.opacity='0';
@@ -1114,10 +1136,12 @@ function setHeroFilm(no){
 function resetHeroFilm(){
   if(HV.no===null) return;
   HV.no=null;
+  var v=heroEp01Variant();
+  HV.DEFAULT_SRC=v.src; HV.DEFAULT_POSTER=v.poster;
   HV.hero.classList.remove('is-film');
   HV.media.style.backgroundImage='';
   HV.bar.hidden=true;
-  heroSwapVideo(HV.DEFAULT_SRC, '', HV.DEFAULT_POSTER);
+  heroSwapVideo(v.src, '', v.poster, v.w, v.h);
   hcSync();
 }
 
@@ -1409,6 +1433,12 @@ function onScrollRaf(){
 }
 window.addEventListener('scroll', onScrollRaf, {passive:true});
 window.addEventListener('resize', onScrollRaf);
+window.addEventListener('resize', heroSyncVariant);
+window.addEventListener('orientationchange', heroSyncVariant);
+if(HERO_PORTRAIT_MQ){
+  if(HERO_PORTRAIT_MQ.addEventListener) HERO_PORTRAIT_MQ.addEventListener('change', heroSyncVariant);
+  else if(HERO_PORTRAIT_MQ.addListener) HERO_PORTRAIT_MQ.addListener(heroSyncVariant);
+}
 onScrollFrame();
 
 /* ── SCROLL REVEAL ────────────────────────────────────── */
@@ -1434,6 +1464,7 @@ setCur('USD');
   applyLang(sl, false);
 })();
 hcInit();
+heroSyncVariant();
 })();
 </script>
 </body>
