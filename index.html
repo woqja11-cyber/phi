@@ -1250,12 +1250,19 @@ if(HV.backBtn){
   HV.backBtn.addEventListener('click', resetHeroFilm);
 }
 
-/* ── HERO SOUND (browser-policy safe: muted autoplay → 1-tap unmute) ──
+/* ── HERO SOUND (sound-first: unmuted autoplay on load → first gesture anywhere unlocks) ──
    EP.01 + EP.02 share ONE continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop):
    the hero <video> stays muted on those cues, so the EP.01 → EP.02 hand-over has 0 ms gap.
    INK (ink-into-water drop, silent) lets the groove melt away into quiet gallery silence;
-   the 001 / 023 artwork films keep their own Foley on the <video>. */
-var SND = {on:false, user:null}; /* user: null until the visitor toggles the chip themselves */
+   the 001 / 023 artwork films keep their own Foley on the <video>.
+   Sound-on is the default: sndAutoStart() tries unmuted play() at load; if the browser's autoplay
+   policy blocks it, a one-time capture-phase listener on pointerdown / touchend / click / keydown
+   unlocks #heroBgm on the very first gesture ANYWHERE on the page (popup KR / × / hero / topbar). */
+var SND = {on:false, user:null, locked:false, gen:0, armed:0, lastPlay:null};
+/* on: sound is meant to be heard · user: null until the visitor toggles the chip themselves ('on'/'off';
+   'off' = userMuted, never auto-re-enabled) · locked: browser refused autoplay → waiting for a gesture
+   gen: discards stale play() promises after a toggle · armed: first-gesture listeners attached
+   lastPlay: promise of the latest play() so an unlock can confirm it really started */
 var sndBtn = $('#soundBtn');
 var BGM_SPLIT = 18.79;            /* EP.01 ends at 18.79s on the BGM timeline → EP.02 continues from there */
 var BGM = {el:null, fade:null, gen:0};
@@ -1283,14 +1290,16 @@ function bgmSyncToCue(ep, v){
   try{ a.currentTime=(off+vt)%dur; }catch(e){}
 }
 function bgmPlay(seek){
-  var a=bgmEl(); if(!a) return;
+  var a=bgmEl(); if(!a) return null;
   bgmCancelFade(); BGM.gen++;
   try{ a.volume=1; }catch(e){}
   if(seek) bgmSyncToCue(HV.ep, HV.img);
   if(a.paused){
     var pl=a.play();
-    if(pl && pl.catch) pl.catch(function(){});
+    if(pl && pl.then){ SND.lastPlay=pl; pl.catch(function(){}); }
+    return pl;
   }
+  return null;
 }
 function bgmStop(){
   var a=bgmEl(); if(!a) return;
@@ -1314,6 +1323,7 @@ function bgmPrewarm(){
   var g=++BGM.gen;
   try{ a.volume=0; }catch(e){}
   var pl=a.play();
+  if(pl && pl.then) SND.lastPlay=pl;
   function undo(){ if(BGM.gen!==g) return; try{ a.pause(); a.volume=1; }catch(e){} }
   if(pl && pl.then) pl.then(undo, function(){ if(BGM.gen===g){ try{ a.volume=1; }catch(e){} } });
   else undo();
@@ -1327,8 +1337,11 @@ function sndSyncUI(){
   var tx = $('#soundTxt', sndBtn); if(tx) tx.textContent = lab;
 }
 function sndSet(on, manual){
+  SND.gen++;
   SND.on = !!on;
+  if(SND.on) SND.locked=false;
   if(manual) SND.user = SND.on ? 'on' : 'off';
+  SND.lastPlay = null;
   var v = HV.img;
   if(SND.on){
     if(heroHasBgm()){
@@ -1351,6 +1364,7 @@ function sndSet(on, manual){
     bgmStop();
   }
   sndSyncUI();
+  if(manual) sndDetachUnlock();   /* the visitor chose a sound state — the auto-unlock job is done */
 }
 function sndToggle(){ sndSet(!SND.on, true); }
 if(sndBtn){
@@ -1363,19 +1377,69 @@ if(sndBtn){
   }
   setTimeout(sndShow, 1800);
 }
-/* first tap / click inside the hero (not a link, topbar or the chip itself) gently unmutes once,
-   unless the visitor already chose a sound state themselves */
-function heroFirstGesture(e){
-  if(SND.on || SND.user) return;
-  var tg = e.target;
-  if(!tg || !tg.closest) return;
-  if(tg.closest('#soundBtn, #topbar, #glass, #glassScrim, #how, #curtain')) return;
-  if(!tg.closest('#hero')) return;
-  sndSet(true, false);
+/* ── SOUND-FIRST AUTOPLAY ────────────────────────────────────────────────
+   load → try unmuted #heroBgm.play() right away.
+   blocked (iOS Safari / Chrome autoplay policy) → wait for the FIRST gesture of any kind, anywhere
+   on the page (glass popup KR / USD / ×, hero, topbar, key) and start the groove inside it.
+   The visitor's own SOUND OFF always wins and is never overridden (SND.user === 'off'). */
+var SND_UNLOCK_EVTS = ['pointerdown', 'touchend', 'click', 'keydown'];
+function sndAttachUnlock(){
+  if(SND.armed) return;
+  SND.armed = 1;
+  for(var i=0;i<SND_UNLOCK_EVTS.length;i++) document.addEventListener(SND_UNLOCK_EVTS[i], sndUnlockGesture, true);
 }
-document.addEventListener('pointerdown', heroFirstGesture, true);
-document.addEventListener('click', heroFirstGesture, true);
-document.addEventListener('touchend', heroFirstGesture, true);
+function sndDetachUnlock(){
+  if(!SND.armed) return;
+  SND.armed = 0;
+  for(var i=0;i<SND_UNLOCK_EVTS.length;i++) document.removeEventListener(SND_UNLOCK_EVTS[i], sndUnlockGesture, true);
+}
+function sndUnlockGesture(e){
+  if(SND.user==='off'){ sndDetachUnlock(); return; }   /* visitor muted on purpose — stay muted */
+  if(SND.on){ sndDetachUnlock(); return; }
+  var tg = e && e.target;
+  /* the SOUND chip runs its own click toggle — not an auto-unlock gesture (avoids a double toggle) */
+  if(tg && tg.closest && tg.closest('#soundBtn')) return;
+  sndSet(true, false);                                /* plays #heroBgm inside this gesture */
+  var gen = SND.gen, pl = SND.lastPlay;
+  if(pl && pl.then){
+    pl.then(function(){
+      if(SND.gen!==gen) return;
+      sndDetachUnlock();                              /* really playing → one-time listener is done */
+    }, function(){
+      if(SND.gen!==gen) return;
+      /* this event type is not an audio activation on this browser (e.g. pointerdown on older iOS):
+         drop the optimistic ON and stay armed — the same tap's touchend / click fires next */
+      SND.on=false; SND.locked=true; sndSyncUI();
+    });
+  } else {
+    sndDetachUnlock();
+  }
+}
+function sndAutoStart(){
+  if(!heroHasBgm()) return;
+  var g = ++SND.gen;
+  var pl = bgmPlay(true);                             /* EP.01 → from the film's playhead (≈ 0:00) */
+  if(pl && pl.then){
+    pl.then(function(){
+      if(SND.gen!==g) return;                         /* a toggle happened meanwhile */
+      SND.on=true; SND.locked=false; sndSyncUI(); sndDetachUnlock();
+    }, function(){
+      if(SND.gen!==g) return;
+      SND.on=false; SND.locked=true; sndSyncUI(); sndAttachUnlock();
+    });
+  } else {
+    var a=bgmEl();
+    if(a && !a.paused){ SND.on=true; SND.locked=false; sndSyncUI(); }
+    else { SND.locked=true; sndSyncUI(); sndAttachUnlock(); }
+  }
+}
+/* a tab opened in the background may have been refused only because it was hidden → retry when it comes forward
+   (still no gesture, so if the browser refuses again we simply stay armed for the first gesture) */
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState!=='visible') return;
+  if(!SND.locked || SND.on || SND.user==='off') return;
+  sndAutoStart();
+});
 
 /* ── HERO AUTO-CYCLE: EP.01 → EP.02 → 001 → EP.01 … (023 manual, loops in place) ── */
 var HERO_CUES = [
@@ -1753,6 +1817,9 @@ setCur('USD');
 })();
 hcInit();
 heroSyncVariant();
+/* sound first: try unmuted autoplay now; if the browser blocks it, arm the first-gesture unlock */
+sndAttachUnlock();
+sndAutoStart();
 /* first entry of this visit: summon the frosted LANGUAGE / CURRENCY glass once (EN / USD highlighted) */
 (function(){
   if(glassSeen()) return;
