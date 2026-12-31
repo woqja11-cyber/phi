@@ -534,6 +534,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
       <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=4" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=4" type="video/mp4"></video>
+      <audio id="heroBgm" src="assets/bgm_deephouse.mp3?v=1" preload="auto" loop></audio>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -547,8 +548,8 @@ textarea.of-in{resize:vertical;min-height:42px;}
         <div class="hero-cues" id="heroCues" role="tablist" aria-label="FILM">
           <button class="hero-cue on" type="button" role="tab" aria-selected="true" data-cue="0" aria-label="Ø EP.01"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.01</span><i class="hc-bar" aria-hidden="true"></i></button>
           <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="1" aria-label="Ø EP.02"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.02</span><i class="hc-bar" aria-hidden="true"></i></button>
-          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="2" aria-label="NO.001"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">001</span><i class="hc-bar" aria-hidden="true"></i></button>
-          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="3" aria-label="NO.023"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">023</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="2" aria-label="Ø INK"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">INK</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="3" aria-label="NO.001"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">001</span><i class="hc-bar" aria-hidden="true"></i></button>
         </div>
         <button class="snd" id="soundBtn" type="button" aria-pressed="false" aria-label="SOUND ON" title="SOUND ON">
           <svg class="si-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.1h2.3L7.6 3.6v8.8L4.5 9.9H2.2z"/><path d="M10.4 5.8l3.4 4.4M13.8 5.8l-3.4 4.4"/></svg>
@@ -624,9 +625,9 @@ textarea.of-in{resize:vertical;min-height:42px;}
 
 /* ── DATA ─────────────────────────────────────────────── */
 var DM_URL='https://ig.me/m/also.unknown';
-/* ── LATEST REVEALED PIECE (hero slot 3) ──────────────────
-   001 is the latest sold & revealed work: it holds the 3rd auto-play slot (EP.01 → EP.02 → 001 → EP.01)
-   only until the next artwork sells. When the next piece is sold & revealed, change this ONE number to its NO.
+/* ── LATEST REVEALED PIECE (manual cue slot 4) ────────────
+   001 is the latest sold & revealed work: it sits on the 4th cue slot (EP.01 · EP.02 · INK · 001), manual only.
+   When the next piece is sold & revealed, change this ONE number to its NO.
    — the cue label, aria-label, hero film and loop-back all follow from it. */
 var LATEST_REVEALED_NO = 1;
 var MAKING_001_FILM = {src:'assets/making_001_fastcut.mp4?v=3', poster:'assets/making_001_poster.jpg', label:'MAKING FILM', heroLabel:'MAKING FILM', fit:'cover', dur:'00:05', tab:'FILM · 001'};
@@ -1124,7 +1125,7 @@ var HV = {
   DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
 /* brand films: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports.
-   the hero opens on EP.01, then auto-plays EP.01 → EP.02 → 001 → EP.01 … (023 stays manual). */
+   the hero opens on EP.01, then auto-plays EP.01 → EP.02 → INK → EP.01 … (001 stays manual). */
 var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
 var HERO_EP01 = {
   wide:{src:'assets/hero_ep01.mp4?v=4', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
@@ -1134,7 +1135,12 @@ var HERO_EP02 = {
   wide:{src:'assets/hero_ep02.mp4?v=4', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
   tall:{src:'assets/hero_ep02_vert.mp4?v=4', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
-var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01};
+/* INK = the original organic ink-into-water film (restored from the first hero loop): 1280×720, 5.0s, silent */
+var HERO_INK = {
+  wide:{src:'assets/hero_ink_drop.mp4?v=1', poster:'assets/hero_ink_drop_poster.jpg?v=1', w:1280, h:720},
+  tall:{src:'assets/hero_ink_drop.mp4?v=1', poster:'assets/hero_ink_drop_poster.jpg?v=1', w:1280, h:720}
+};
+var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01, ink:HERO_INK};
 function heroBrandVariant(ep){
   var set=HERO_EP[ep]||HERO_EP02;
   return (HERO_PORTRAIT_MQ && HERO_PORTRAIT_MQ.matches) ? set.tall : set.wide;
@@ -1159,8 +1165,13 @@ function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
   var el=document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
-  el.muted=!SND.on; el.defaultMuted=!SND.on; el.loop=(HV.no===23); el.autoplay=true; el.playsInline=true;
-  if(!SND.on) el.setAttribute('muted','');
+  /* EP.01 / EP.02 / INK (HV.no===null): the <video> is ALWAYS muted — the deep-house groove lives in the
+     one continuous #heroBgm (EP.01→EP.02 = 0 ms gap) and INK carries no audio.
+     Art films (001 / 023, HV.no!==null) are manual: they loop in place with their own Foley on the <video>. */
+  var film=(HV.no!==null);
+  var audible=film && SND.on;
+  el.muted=!audible; el.defaultMuted=!audible; el.loop=film; el.autoplay=true; el.playsInline=true;
+  if(!audible) el.setAttribute('muted','');
   el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
   el.preload='auto'; el.width=w||1920; el.height=h||1080;
   if(poster) el.poster=poster;
@@ -1199,10 +1210,12 @@ function setHeroFilm(no){
   HV.bar.hidden=false;
   heroSwapVideo(f.src, 'Ø '+pad3(no)+' '+f.label, f.poster);
   hcSync();
+  bgmFadeStop(120);   /* leaving the EP brand sequence → quick 120ms fade, then pause the continuous BGM */
 }
 
-function heroBrandTo(ep){
+function heroBrandTo(ep, manual){
   if(!HERO_EP[ep]) ep='ep02';
+  var prevNo=HV.no, prevEp=HV.ep;
   HV.no=null;
   HV.ep=ep;
   var v=heroBrandVariant(ep);
@@ -1212,18 +1225,99 @@ function heroBrandTo(ep){
   HV.bar.hidden=true;
   heroSwapVideo(v.src, '', v.poster, v.w, v.h);
   hcSync();
+  /* ── continuous BGM hand-over ── */
+  if(ep==='ink'){
+    /* INK drop film has no audio → let the deep-house groove melt out over 400ms into quiet gallery silence */
+    bgmFadeStop(400);
+    return;
+  }
+  if(!SND.on) return;
+  var a=bgmEl(); if(!a) return;
+  if(prevNo===null && prevEp!=='ink' && !manual){
+    /* AUTO EP.01 → EP.02: hands off #heroBgm — no pause, no seek, no fade (0 ms gap!).
+       Only if it was somehow stalled do we pick it up at the matching point. */
+    if(a.paused) bgmPlay(true);
+    return;
+  }
+  /* manual jump / re-tap, or coming back from INK / 001 / 023 → sync to this cue's point and roll */
+  bgmPlay(true);
 }
 function resetHeroFilm(){
-  heroBrandTo(HV.ep);
+  heroBrandTo(HV.ep, true);
 }
 
 if(HV.backBtn){
   HV.backBtn.addEventListener('click', resetHeroFilm);
 }
 
-/* ── HERO SOUND (browser-policy safe: muted autoplay → 1-tap unmute) ── */
+/* ── HERO SOUND (browser-policy safe: muted autoplay → 1-tap unmute) ──
+   EP.01 + EP.02 share ONE continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop):
+   the hero <video> stays muted on those cues, so the EP.01 → EP.02 hand-over has 0 ms gap.
+   INK (ink-into-water drop, silent) lets the groove melt away into quiet gallery silence;
+   the 001 / 023 artwork films keep their own Foley on the <video>. */
 var SND = {on:false, user:null}; /* user: null until the visitor toggles the chip themselves */
 var sndBtn = $('#soundBtn');
+var BGM_SPLIT = 18.79;            /* EP.01 ends at 18.79s on the BGM timeline → EP.02 continues from there */
+var BGM = {el:null, fade:null, gen:0};
+function bgmEl(){ if(!BGM.el) BGM.el=$('#heroBgm'); return BGM.el; }
+function bgmCancelFade(){ if(BGM.fade){ clearInterval(BGM.fade); BGM.fade=null; } }
+function bgmFadeTo(target, ms, done){
+  var a=bgmEl(); if(!a){ if(done) done(); return; }
+  bgmCancelFade();
+  if(!(ms>0) || a.paused){ try{ a.volume=target; }catch(e){} if(done) done(); return; }
+  var from=a.volume, t0=Date.now();
+  var timer=setInterval(function(){
+    var k=Math.min(1,(Date.now()-t0)/ms);
+    try{ a.volume=Math.max(0,Math.min(1,from+(target-from)*k)); }catch(e){}
+    if(k>=1){ clearInterval(timer); if(BGM.fade===timer) BGM.fade=null; if(done) done(); }
+  }, 16);
+  BGM.fade=timer;
+}
+function heroIsBrandCue(){ return HV.no===null; }
+function heroHasBgm(){ return HV.no===null && HV.ep!=='ink'; }
+function bgmSyncToCue(ep, v){
+  var a=bgmEl(); if(!a) return;
+  var off=(ep==='ep02') ? BGM_SPLIT : 0;
+  var vt=(v && isFinite(v.currentTime)) ? v.currentTime : 0;
+  var dur=(isFinite(a.duration) && a.duration>0) ? a.duration : 45.096;
+  try{ a.currentTime=(off+vt)%dur; }catch(e){}
+}
+function bgmPlay(seek){
+  var a=bgmEl(); if(!a) return;
+  bgmCancelFade(); BGM.gen++;
+  try{ a.volume=1; }catch(e){}
+  if(seek) bgmSyncToCue(HV.ep, HV.img);
+  if(a.paused){
+    var pl=a.play();
+    if(pl && pl.catch) pl.catch(function(){});
+  }
+}
+function bgmStop(){
+  var a=bgmEl(); if(!a) return;
+  bgmCancelFade(); BGM.gen++;
+  try{ a.pause(); a.volume=1; }catch(e){}
+}
+function bgmFadeStop(ms){
+  var a=bgmEl(); if(!a) return;
+  if(a.paused){ bgmStop(); return; }
+  var g=++BGM.gen;
+  bgmFadeTo(0, ms, function(){
+    if(BGM.gen!==g) return;
+    try{ a.pause(); a.volume=1; }catch(e){}
+  });
+}
+function bgmPrewarm(){
+  /* unlock #heroBgm inside a tap gesture while a silent / Foley film is on screen (iOS Safari):
+     a momentary silent play() → pause() lets the next EP.01 hand-over start automatically */
+  var a=bgmEl(); if(!a || !a.paused) return;
+  bgmCancelFade();
+  var g=++BGM.gen;
+  try{ a.volume=0; }catch(e){}
+  var pl=a.play();
+  function undo(){ if(BGM.gen!==g) return; try{ a.pause(); a.volume=1; }catch(e){} }
+  if(pl && pl.then) pl.then(undo, function(){ if(BGM.gen===g){ try{ a.volume=1; }catch(e){} } });
+  else undo();
+}
 function sndSyncUI(){
   if(!sndBtn) return;
   var lab = t(SND.on ? 'soundOff' : 'soundOn');
@@ -1236,12 +1330,25 @@ function sndSet(on, manual){
   SND.on = !!on;
   if(manual) SND.user = SND.on ? 'on' : 'off';
   var v = HV.img;
-  if(v){
-    v.muted = !SND.on;
-    if(SND.on){
-      try{ v.volume = 1; }catch(e){}
-      var pl = v.play(); if(pl && pl.catch) pl.catch(function(){});
+  if(SND.on){
+    if(heroHasBgm()){
+      /* EP.01 / EP.02: music = the one continuous #heroBgm; the <video> stays muted */
+      if(v){ v.muted=true; var pv=v.play(); if(pv && pv.catch) pv.catch(function(){}); }
+      bgmPlay(true);          /* sync #heroBgm to the film's playhead + play inside the tap gesture */
+    } else if(heroIsBrandCue()){
+      /* INK drop: silent by nature → keep the video muted and unlock #heroBgm for the next EP.01 hand-over */
+      if(v) v.muted=true;
+      bgmStop();
+      bgmPrewarm();
+    } else {
+      /* 001 / 023 artwork films: their own sketch Foley / ink drop plays from the <video> */
+      if(v){ v.muted=false; try{ v.volume=1; }catch(e){} var pl=v.play(); if(pl && pl.catch) pl.catch(function(){}); }
+      bgmStop();
+      bgmPrewarm();
     }
+  } else {
+    if(v) v.muted=true;
+    bgmStop();
   }
   sndSyncUI();
 }
@@ -1274,8 +1381,8 @@ document.addEventListener('touchend', heroFirstGesture, true);
 var HERO_CUES = [
   {ep:'ep01'},
   {ep:'ep02'},
-  {no:LATEST_REVEALED_NO}, /* 3rd slot = latest revealed/sold piece (currently 001) */
-  {no:23}
+  {ep:'ink'},                /* 3rd slot = original organic ink-into-water film (hero_ink_drop.mp4, 5.0s, silent) */
+  {no:LATEST_REVEALED_NO}   /* 4th slot = manual only: latest revealed/sold piece (currently 001) */
 ];
 var HC_NEXT = [1, 2, 0, -1];
 var HC = {idx:0, paused:false, timer:null, lastP:-1, raf:0};
@@ -1316,7 +1423,13 @@ function hcResume(){
   HC.paused=false;
   cueSetUI();
   var v=HV.img;
-  if(v && v.ended) hcAdvance();
+  if(v && v.ended){ hcAdvance(); return; }
+  /* a film that is not on the cue bar (e.g. 023 opened from its artwork sheet) hands the hero back to the active cue */
+  if(HV.no!==null){
+    var onCue=false;
+    for(var i=0;i<HERO_CUES.length;i++){ if(hcCueActive(HERO_CUES[i])){ onCue=true; break; } }
+    if(!onCue) heroCueTo(HC.idx);
+  }
 }
 function hcAdvance(){
   var n=HC_NEXT[HC.idx];
@@ -1325,7 +1438,7 @@ function hcAdvance(){
 function hcArmTimer(){
   if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
   if(HC.paused) return;
-  /* 001 fast-cut is ~4.8s; guard a long / unseekable loop so the story always returns to EP.01 */
+  /* INK drop is 5.0s; guard a stalled playback so the story always returns to EP.01 */
   if(HC.idx===2) HC.timer=setTimeout(function(){ HC.timer=null; if(!HC.paused && HC.idx===2) heroCueTo(0); }, 12000);
 }
 function heroFilmEnded(el){
@@ -1352,11 +1465,11 @@ function hcProgress(){
   }
 }
 function hcRaf(){ hcProgress(); requestAnimationFrame(hcRaf); }
-function heroCueTo(i){
+function heroCueTo(i, manual){
   i=((i%HERO_CUES.length)+HERO_CUES.length)%HERO_CUES.length;
   HC.idx=i;
   var c=HERO_CUES[i];
-  if(c.ep) heroBrandTo(c.ep); else setHeroFilm(c.no);
+  if(c.ep) heroBrandTo(c.ep, manual); else setHeroFilm(c.no);
   cueSetUI();
 }
 function hcInit(){
@@ -1364,16 +1477,16 @@ function hcInit(){
   for(var i=0;i<cueBtns.length;i++){
     (function(b){
       b.addEventListener('click', function(){
-        heroCueTo(parseInt(b.getAttribute('data-cue'),10)||0);
+        heroCueTo(parseInt(b.getAttribute('data-cue'),10)||0, true);
       });
     })(cueBtns[i]);
   }
   heroFilmBind(HV.img);
-  /* cue 3 label follows LATEST_REVEALED_NO (001 today) */
+  /* cue 4 label follows LATEST_REVEALED_NO (001 today) */
   var latest=pad3(LATEST_REVEALED_NO);
-  if(cueBtns[2]){
-    var lt=cueBtns[2].querySelector('.hc-t'); if(lt) lt.textContent=latest;
-    cueBtns[2].setAttribute('aria-label','NO.'+latest);
+  if(cueBtns[3]){
+    var lt=cueBtns[3].querySelector('.hc-t'); if(lt) lt.textContent=latest;
+    cueBtns[3].setAttribute('aria-label','NO.'+latest);
   }
   HC.idx=0; HC.paused=false;
   cueSetUI();
