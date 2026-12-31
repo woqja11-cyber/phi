@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-wide>
+<html lang="en" data-wide translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
 <title>Ø — 001~100</title>
@@ -61,22 +63,62 @@ a{color:inherit;text-decoration:none;}
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:calc(var(--d,0) * 90ms);}
 [data-reveal].in{opacity:1;transform:none;}
 
-/* ── top bar ───────────────────────────────────────────── */
-.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;border-bottom:1px solid transparent;transition:background-color .4s ease,border-color .4s ease;}
-.top.scrolled{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line);}
-.top-mark{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-12px;position:relative;z-index:2;}
-.top-mark img{height:24px;width:auto;}
-.top-count{font-family:var(--sans);font-weight:600;font-size:11px;line-height:1;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
+/* ── top bar (transparent · hairline-free · centred Ø) ──── */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;border:0;transition:background-color .5s ease,-webkit-backdrop-filter .5s ease,backdrop-filter .5s ease;}
+.top.scrolled{background:rgba(246,246,243,.62);-webkit-backdrop-filter:blur(20px) saturate(120%);backdrop-filter:blur(20px) saturate(120%);}
+.top-l{display:inline-flex;align-items:center;gap:9px;min-width:0;justify-self:start;}
+.top-r{display:inline-flex;align-items:center;gap:9px;min-width:0;justify-self:end;}
+.top-idx{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);white-space:nowrap;transition:color .25s ease;}
+.top-idx:hover,.top-idx:focus-visible{color:var(--ink);}
+.top-sep{font-family:var(--sans);font-weight:500;font-size:9px;line-height:1;color:rgba(10,10,10,.26);}
+.top-mark{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;justify-self:center;position:relative;z-index:2;}
+.top-mark img{height:16px;width:auto;opacity:.9;}
+.top-count{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
+.top-how{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:opacity .25s ease;}
+.top-how::after{content:'';position:absolute;left:0;right:.16em;bottom:11px;height:1px;background:var(--ink);opacity:.25;transition:opacity .25s ease;}
+.top-how:hover::after,.top-how:focus-visible::after{opacity:.85;}
+.top-how:active{opacity:.55;}
+.top-lang{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;transition:opacity .25s ease;}
+.top-lang:hover,.top-lang:focus-visible{opacity:.6;}
+.top-lang[aria-expanded="true"]{opacity:.6;}
 
-/* ── hero ──────────────────────────────────────────────── */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;}
-.hero-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,var(--hy,0px),0);will-change:transform;background:#fff url(assets/hero_poster.jpg) center 46%/cover no-repeat;}
-.hero-video{width:100%;height:100%;object-fit:cover;object-position:center 46%;mix-blend-mode:multiply;opacity:.95;transform:scale(1.06);animation:heroKB 18s ease-in-out infinite alternate;will-change:transform;}
-@keyframes heroKB{from{transform:scale(1.05) translateY(0);}to{transform:scale(1.12) translateY(-1.4%);}}
-.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 56%,rgba(255,255,255,.55) 84%,#FFFFFF 100%);}
+/* ── glass card: LANGUAGE / CURRENCY ───────────────────── */
+.glass-scrim{position:fixed;inset:0;z-index:66;background:rgba(20,20,18,.06);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s;}
+.glass-scrim.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s;}
+.glass{position:fixed;z-index:68;top:calc(var(--bar) + env(safe-area-inset-top) - 4px);right:var(--pad);width:min(320px,calc(100vw - 2 * var(--pad)));padding:16px 18px 18px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;transform:translate3d(0,-8px,0);transition:opacity .34s var(--ease),transform .34s var(--ease),visibility 0s linear .34s;}
+.glass.on{opacity:1;visibility:visible;transform:none;transition:opacity .34s var(--ease),transform .34s var(--ease),visibility 0s;}
+.glass-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.glass-t{font-family:var(--sans);font-weight:600;font-size:9px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(10,10,10,.42);}
+.glass-x{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-8px -8px -8px 0;color:var(--ink);opacity:.5;transition:opacity .2s ease;}
+.glass-x:hover,.glass-x:focus-visible{opacity:1;}
+.glass-x svg{width:11px;height:11px;display:block;}
+.glass-opts{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:10px;}
+.glass-opt{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0 9px;font-family:var(--sans);font-weight:600;font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(10,10,10,.4);transition:color .2s ease;}
+.glass-opt:hover,.glass-opt:focus-visible{color:var(--ink);}
+.glass-opt.on{color:var(--ink);}
+.glass-opt.on::after{content:'';position:absolute;left:9px;right:9px;bottom:6px;height:1px;background:var(--ink);}
+.glass-div{margin:14px 0 0;height:1px;background:rgba(10,10,10,.09);}
+.glass-note{margin-top:12px;font-family:var(--sans);font-weight:600;font-size:8.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.3);}
+
+/* ── hero (misty off-white full bleed) ─────────────────── */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ECECE8;}
+.hero-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(0,var(--hy,0px),0);will-change:transform;background:#ECECE8;}
+.hero-video{width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:1;filter:contrast(.99);transform:scale(1.06);animation:heroKB 22s ease-in-out infinite alternate;will-change:transform;}
+@keyframes heroKB{from{transform:scale(1.05) translateY(0);}to{transform:scale(1.11) translateY(-1.2%);}}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(242,242,238,.96) 0%,rgba(242,242,238,.45) 8%,rgba(242,242,238,0) 19%,rgba(242,242,238,0) 74%,rgba(242,242,238,.55) 90%,#F4F4F0 100%),radial-gradient(118% 92% at 50% 46%,rgba(255,255,255,0) 44%,rgba(243,243,239,.5) 84%,rgba(244,244,240,.72) 100%);}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:calc(var(--bar) + env(safe-area-inset-top) + 10px) var(--pad) 120px;opacity:var(--fade,1);}
 .hero-wrap{display:flex;transform:translate3d(0,var(--my,0px),0);will-change:transform;}
-.hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;}
+/* quiet editorial type floating on the mist */
+.hero-type{position:absolute;left:0;right:0;top:calc(var(--bar) + env(safe-area-inset-top) + 40px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none;opacity:var(--fade,1);}
+.hero-type::before{content:'';position:absolute;left:50%;top:50%;width:min(360px,64vw);height:130px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(241,241,237,.8) 0%,rgba(241,241,237,.46) 52%,rgba(241,241,237,0) 100%);}
+.ht-mark{font-family:var(--display);font-weight:400;font-size:15px;line-height:1;letter-spacing:.02em;color:rgba(10,10,10,.66);}
+.ht-range{font-family:var(--sans);font-weight:600;font-size:9.5px;line-height:1;letter-spacing:.42em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(10,10,10,.42);text-indent:.42em;}
+.hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;transition:opacity .55s ease;display:none;}
+.hero.no-film .hero-mark{display:none;}
+.hero.is-film .hero-mark{display:block;}
+.hero.film-play .hero-mark{opacity:0;animation:none;}
+.hero.film-play .hero-in::before{display:none;}
+.hero.no-film .hero-media{background:#ECECE8 url(assets/hero_poster.jpg) center 46%/cover no-repeat;}
 @keyframes heroIn{from{opacity:0;transform:scale(.955);}to{opacity:1;transform:scale(1);}}
 @keyframes heroBreath{from{transform:scale(1);}to{transform:scale(1.022);}}
 .hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;}
@@ -125,9 +167,6 @@ a{color:inherit;text-decoration:none;}
 .flt.on::after{content:'';position:absolute;left:0;right:.12em;bottom:10px;height:1px;background:var(--ink);}
 .flt-sep{font-family:var(--sans);font-weight:500;font-size:11px;line-height:1;color:var(--line);}
 .filt-right{display:inline-flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-left:auto;flex:none;}
-.how-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background-color .25s ease,color .25s ease,opacity .25s ease;}
-.how-btn:hover,.how-btn:focus-visible{background:var(--ink);color:#fff;}
-.how-btn:active{opacity:.65;}
 .cur{display:inline-flex;align-items:center;flex:none;}
 .cur-btn{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#B8B8B8;transition:color .3s ease;}
 .cur-btn:hover,.cur-btn:focus-visible{color:var(--ink);}
@@ -399,7 +438,14 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .how-tsep{padding:0 3px;}
   .how-close .hc-lbl{display:none;}
   .how-kicker{font-size:9.5px;}
-  .top-count{font-size:10.5px;letter-spacing:.1em;}
+  .top-idx,.top-count,.top-how,.top-lang{font-size:9px;letter-spacing:.1em;}
+  .top-l,.top-r{gap:6px;}
+  .top-sep{display:none;}
+  .top-mark img{height:13px;}
+  .top-mark{min-width:26px;}
+  .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
+  .hero-type{top:calc(var(--bar) + env(safe-area-inset-top) + 26px);}
+  .ht-range{font-size:9px;letter-spacing:.34em;}
   .hero-cues{gap:0;}
   .hero-cue{font-size:10px;letter-spacing:.1em;padding-right:10px;}
   .hero-now{font-size:10px;letter-spacing:.1em;}
@@ -422,22 +468,59 @@ textarea.of-in{resize:vertical;min-height:42px;}
 <body>
 
 <header class="top" id="topbar">
+  <div class="top-l">
+    <a class="top-idx" href="#index" id="topIndex">INDEX</a>
+    <span class="top-sep" aria-hidden="true">·</span>
+    <span class="top-count" id="topCount">SOLD 02 · 98 LEFT</span>
+  </div>
   <a class="top-mark" href="#top" id="topMark" aria-label="Ø">
-    <img src="assets/phi_mark_ink.png" alt="" width="290" height="422">
+    <img src="assets/phi_mark_ink.png" alt="Ø" width="290" height="422">
   </a>
-  <span class="top-count" id="topCount">OPEN 02 · 98 LEFT</span>
+  <div class="top-r">
+    <button class="top-how" type="button" id="howBtn" aria-haspopup="dialog" aria-controls="how">HOW TO BUY</button>
+    <span class="top-sep" aria-hidden="true">·</span>
+    <button class="top-lang" type="button" id="langBtn" aria-haspopup="dialog" aria-controls="glass" aria-expanded="false"><span id="langBtnLabel">EN / USD</span></button>
+  </div>
 </header>
+
+<!-- ── LANGUAGE / CURRENCY glass card ──────────────────── -->
+<div class="glass-scrim" id="glassScrim" aria-hidden="true"></div>
+<div class="glass" id="glass" role="dialog" aria-modal="false" aria-hidden="true" aria-label="LANGUAGE / CURRENCY">
+  <div class="glass-row">
+    <span class="glass-t" id="glassLangT">LANGUAGE</span>
+    <button class="glass-x" type="button" id="glassClose" aria-label="CLOSE"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  </div>
+  <div class="glass-opts" id="glassLangs" role="group" aria-label="LANGUAGE">
+    <button class="glass-opt on" type="button" data-glang="EN" aria-pressed="true">EN</button>
+    <button class="glass-opt" type="button" data-glang="KR" aria-pressed="false">KR</button>
+    <button class="glass-opt" type="button" data-glang="JP" aria-pressed="false">JP</button>
+    <button class="glass-opt" type="button" data-glang="ZH" aria-pressed="false">ZH</button>
+    <button class="glass-opt" type="button" data-glang="FR" aria-pressed="false">FR</button>
+    <button class="glass-opt" type="button" data-glang="ES" aria-pressed="false">ES</button>
+  </div>
+  <div class="glass-div" aria-hidden="true"></div>
+  <div class="glass-row" style="margin-top:12px"><span class="glass-t" id="glassCurT">CURRENCY</span></div>
+  <div class="glass-opts" id="glassCurs" role="group" aria-label="CURRENCY">
+    <button class="glass-opt on" type="button" data-gcur="USD" aria-pressed="true">USD</button>
+    <button class="glass-opt" type="button" data-gcur="KRW" aria-pressed="false">KRW</button>
+  </div>
+  <p class="glass-note" id="glassNote">SOLD 02 · 98 LEFT</p>
+</div>
 
 <main id="top">
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_poster.jpg" width="1280" height="720" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_first.jpg" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap">
         <img class="hero-mark" src="assets/phi_mark_hero.png" alt="Ø" width="389" height="577">
       </div>
+    </div>
+    <div class="hero-type" id="heroType" aria-hidden="true">
+      <span class="ht-mark">Ø</span>
+      <span class="ht-range">001 — 100</span>
     </div>
     <div class="hero-bottom">
       <div class="hero-now" id="heroNow" hidden>
@@ -451,7 +534,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
       </div>
       <div class="hero-foot">
         <span>001 — 100</span>
-        <span class="hf-r">SCROLL
+        <span class="hf-r"><span id="heroScrollTxt">SCROLL</span>
           <svg viewBox="0 0 13 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6.5 0v18M1 12.8l5.5 5.7 5.5-5.7"/></svg>
         </span>
       </div>
@@ -461,17 +544,16 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── INDEX 001 — 100 ────────────────────────────────── -->
   <section class="section" id="index" aria-label="INDEX">
     <div class="sec-head" data-reveal>
-      <h2 class="sec-title">INDEX</h2>
+      <h2 class="sec-title" id="indexTitle">INDEX</h2>
       <span class="sec-meta">001 — 100</span>
     </div>
     <div class="filters" role="group" aria-label="FILTER" data-reveal>
-      <button class="flt on" type="button" data-f="all" aria-pressed="true">ALL</button>
+      <button class="flt on" type="button" id="fltAll" data-f="all" aria-pressed="true">ALL</button>
       <span class="flt-sep" aria-hidden="true">/</span>
-      <button class="flt" type="button" id="fltOpen" data-f="open" aria-pressed="false">OPEN (02)</button>
+      <button class="flt" type="button" id="fltOpen" data-f="open" aria-pressed="false">SOLD (02)</button>
       <span class="flt-sep" aria-hidden="true">/</span>
       <button class="flt" type="button" id="fltSealed" data-f="sealed" aria-pressed="false">SEALED (98)</button>
       <span class="filt-right">
-        <button class="how-btn" type="button" id="howBtn" aria-haspopup="dialog">HOW TO BUY</button>
         <span class="cur" role="group" aria-label="CURRENCY">
           <button class="cur-btn on" type="button" data-cur="USD" aria-pressed="true">USD</button>
           <span class="cur-sep" aria-hidden="true">/</span>
@@ -550,7 +632,7 @@ function hintOf(no){ return no>=91 ? '???' : (HINTS[no]||'???'); }
 var SIZES={10:{cm:'53 × 45.5 cm',usd:'$120',krw:'₩160,000'},20:{cm:'72.7 × 60.6 cm',usd:'$160',krw:'₩220,000'},30:{cm:'90.9 × 72.7 cm',usd:'$210',krw:'₩290,000'},40:{cm:'100 × 80.3 cm',usd:'$270',krw:'₩370,000'},50:{cm:'116.8 × 91 cm',usd:'$320',krw:'₩440,000'}};
 var SIZE_OF={1:40,2:10,3:40,4:40,5:20,6:30,7:30,8:50,9:30,10:40,11:30,12:40,13:50,14:30,15:50,16:20,17:40,18:10,19:30,20:50,21:30,22:40,23:20,24:30,25:20,26:30,27:20,28:50,29:30,30:20,31:40,32:40,33:10,34:40,35:10,36:20,37:20,38:40,39:50,40:30,41:10,42:50,43:20,44:40,45:30,46:20,47:30,48:20,49:40,50:50,51:20,52:20,53:10,54:30,55:40,56:40,57:30,58:10,59:50,60:40,61:40,62:20,63:10,64:10,65:20,66:20,67:30,68:30,69:20,70:30,71:40,72:10,73:20,74:40,75:50,76:20,77:20,78:50,79:50,80:20,81:10,82:20,83:30,84:20,85:30,86:10,87:50,88:30,89:10,90:10};
 function sizeOf(no){
-  if(no>=91) return {label:'PRIVATE', price:''};
+  if(no>=91) return {label:t('priv'), price:''};
   var ho=SIZE_OF[no]||30, s=SIZES[ho];
   return {label:s.cm, price: state.cur==='KRW' ? s.krw : s.usd};
 }
@@ -559,9 +641,86 @@ function factHTML(sz){
   return '<span>'+esc(sz.label)+'</span><i aria-hidden="true">·</i><span>'+esc(sz.price)+'</span>';
 }
 
-var state={filter:'all', openNo:null, lastFocus:null, mode:'art', cur:'USD', howLang:'EN'};
+var state={filter:'all', openNo:null, lastFocus:null, mode:'art', cur:'USD', lang:'EN'};
 var topbar=$('#topbar'), matrixEl=$('#matrix');
 var curtain=$('#curtain');
+
+/* ── LANGUAGE (EN default · KR/JP/ZH/FR/ES picked from the HOW TO BUY tabs) ── */
+var LANGS=['EN','KR','JP','ZH','FR','ES'];
+var LANG_ATTR={EN:'en',KR:'ko',JP:'ja',ZH:'zh-Hans',FR:'fr',ES:'es'};
+var LANG_KEY='phi.lang';
+var UI={
+  EN:{how:'HOW TO BUY',scroll:'SCROLL',index:'INDEX',all:'ALL',open:'SOLD',sealed:'SEALED',soldOpen:'SOLD · REVEALED',priv:'PRIVATE',art:'ARTWORK',film:'FILM',heroMaking:'MAKING FILM',heroInk:'INK FILM',close:'CLOSE',prev:'PREV',next:'NEXT',back:'BACK',acquire:'ACQUIRE',inquire:'INQUIRE',fName:'NAME',fContact:'EMAIL / IG HANDLE',fPhone:'PHONE',fCountry:'COUNTRY',fAddress:'ADDRESS',fPostal:'POSTAL CODE',fNote:'NOTE',optional:'OPTIONAL',req:'REQUIRED',reqToast:'REQUIRED FIELDS',copyOrder:'COPY ORDER',sendDm:'SEND VIA DM',copied:'COPIED',copyFailed:'COPY FAILED',copiedDm:'COPIED — SEND IN DM',orderHead:'Ø — ORDER REQUEST',orderNote:'ORDER REQUEST · NO AUTO-CHARGE',lang:'LANGUAGE',cur:'CURRENCY'},
+  KR:{how:'구매 방법',scroll:'스크롤',index:'인덱스',all:'전체',open:'판매',sealed:'봉인',soldOpen:'판매 완료 · 공개',priv:'비공개',art:'작품',film:'필름',heroMaking:'메이킹 필름',heroInk:'잉크 필름',close:'닫기',prev:'이전',next:'다음',back:'뒤로',acquire:'주문 신청',inquire:'문의',fName:'이름',fContact:'이메일 / IG 아이디',fPhone:'전화',fCountry:'국가',fAddress:'주소',fPostal:'우편번호',fNote:'메모',optional:'선택',req:'필수',reqToast:'필수 항목',copyOrder:'주문서 복사',sendDm:'DM으로 보내기',copied:'복사됨',copyFailed:'복사 실패',copiedDm:'복사됨 — DM으로 보내세요',orderHead:'Ø — 주문 신청',orderNote:'주문 신청 · 자동 결제 없음',lang:'언어',cur:'통화'},
+  JP:{how:'購入方法',scroll:'スクロール',index:'インデックス',all:'すべて',open:'公開',sealed:'封印',soldOpen:'販売済 · 公開',priv:'非公開',art:'作品',film:'フィルム',heroMaking:'メイキング・フィルム',heroInk:'インク・フィルム',close:'閉じる',prev:'前へ',next:'次へ',back:'戻る',acquire:'注文申込',inquire:'問い合わせ',fName:'お名前',fContact:'メール / IG アカウント',fPhone:'電話番号',fCountry:'国',fAddress:'住所',fPostal:'郵便番号',fNote:'メモ',optional:'任意',req:'必須',reqToast:'必須項目',copyOrder:'注文をコピー',sendDm:'DMで送信',copied:'コピーしました',copyFailed:'コピー失敗',copiedDm:'コピー済 — DMで送信',orderHead:'Ø — 注文リクエスト',orderNote:'注文リクエスト · 自動課金なし',lang:'言語',cur:'通貨'},
+  ZH:{how:'购买方式',scroll:'滚动',index:'索引',all:'全部',open:'已售',sealed:'封存',soldOpen:'已售 · 公开',priv:'非公开',art:'作品',film:'影像',heroMaking:'制作影像',heroInk:'水墨影像',close:'关闭',prev:'上一件',next:'下一件',back:'返回',acquire:'提交订单',inquire:'咨询',fName:'姓名',fContact:'邮箱 / IG 账号',fPhone:'电话',fCountry:'国家',fAddress:'地址',fPostal:'邮编',fNote:'备注',optional:'选填',req:'必填',reqToast:'必填项目',copyOrder:'复制订单',sendDm:'通过 DM 发送',copied:'已复制',copyFailed:'复制失败',copiedDm:'已复制 — 通过 DM 发送',orderHead:'Ø — 订单请求',orderNote:'订单请求 · 不自动扣款',lang:'语言',cur:'货币'},
+  FR:{how:'ACHETER',scroll:'DÉFILER',index:'INDEX',all:'TOUT',open:'VENDU',sealed:'SCELLÉ',soldOpen:'VENDU · RÉVÉLÉ',priv:'PRIVÉ',art:'ŒUVRE',film:'FILM',heroMaking:'MAKING OF',heroInk:'FILM ENCRE',close:'FERMER',prev:'PRÉC.',next:'SUIV.',back:'RETOUR',acquire:'COMMANDER',inquire:'DEMANDER',fName:'NOM',fContact:'E-MAIL / PSEUDO IG',fPhone:'TÉLÉPHONE',fCountry:'PAYS',fAddress:'ADRESSE',fPostal:'CODE POSTAL',fNote:'NOTE',optional:'FACULTATIF',req:'REQUIS',reqToast:'CHAMPS REQUIS',copyOrder:'COPIER LA DEMANDE',sendDm:'ENVOYER PAR DM',copied:'COPIÉ',copyFailed:'ÉCHEC DE COPIE',copiedDm:'COPIÉ — ENVOYER EN DM',orderHead:'Ø — DEMANDE DE COMMANDE',orderNote:'DEMANDE DE COMMANDE · AUCUN PRÉLÈVEMENT AUTOMATIQUE',lang:'LANGUE',cur:'DEVISE'},
+  ES:{how:'COMPRAR',scroll:'DESPLAZAR',index:'ÍNDICE',all:'TODO',open:'VEND.',sealed:'SELLADO',soldOpen:'VENDIDO · REVELADO',priv:'PRIVADO',art:'OBRA',film:'PELÍCULA',heroMaking:'MAKING OF',heroInk:'PELÍCULA DE TINTA',close:'CERRAR',prev:'ANT.',next:'SIG.',back:'VOLVER',acquire:'SOLICITAR',inquire:'CONSULTAR',fName:'NOMBRE',fContact:'EMAIL / USUARIO IG',fPhone:'TELÉFONO',fCountry:'PAÍS',fAddress:'DIRECCIÓN',fPostal:'CÓDIGO POSTAL',fNote:'NOTA',optional:'OPCIONAL',req:'OBLIGATORIO',reqToast:'CAMPOS OBLIGATORIOS',copyOrder:'COPIAR PEDIDO',sendDm:'ENVIAR POR DM',copied:'COPIADO',copyFailed:'ERROR AL COPIAR',copiedDm:'COPIADO — ENVIAR POR DM',orderHead:'Ø — SOLICITUD DE PEDIDO',orderNote:'SOLICITUD DE PEDIDO · SIN CARGO AUTOMÁTICO',lang:'IDIOMA',cur:'MONEDA'}
+};
+function t(k){ var d=UI[state.lang]||UI.EN; return (d[k]!=null) ? d[k] : UI.EN[k]; }
+function countText(o,left){
+  var l=state.lang;
+  if(l==='KR') return '판매 '+o+' · 잔여 '+left;
+  if(l==='JP') return '公開 '+o+' · 残 '+left;
+  if(l==='ZH') return '已售 '+o+' · 余 '+left;
+  if(l==='FR') return 'VENDU '+o+' · '+left+' REST.';
+  if(l==='ES') return 'VEND. '+o+' · '+left+' DISP.';
+  return 'SOLD '+o+' · '+left+' LEFT';
+}
+function settleText(){ return (HOW[state.lang]||HOW.EN).settle; }
+function openCounts(){ var o=Object.keys(SAMPLES).length; return {o:o, left:100-o}; }
+function tileLabel(no,kind){
+  var sz=sizeOf(no);
+  return 'Ø '+pad3(no)+' · '+hintOf(no)+' · '+sz.label+(sz.price?' · '+sz.price:'')+' · '+t(kind==='open'?'open':'sealed');
+}
+function relabelMatrix(){
+  $$('.fr',matrixEl).forEach(function(b){ b.setAttribute('aria-label', tileLabel(parseInt(b.dataset.no,10), b.dataset.kind)); });
+}
+function relabelStatic(){
+  var c=openCounts(), oc=pad2(c.o), lc=pad2(c.left), el;
+  el=$('#howBtn'); if(el) el.textContent=t('how');
+  el=$('#topCount'); if(el) el.textContent=countText(oc, c.left);
+  el=$('#heroScrollTxt'); if(el) el.textContent=t('scroll');
+  el=$('#indexTitle'); if(el) el.textContent=t('index');
+  el=$('#topIndex'); if(el) el.textContent=t('index');
+  el=$('#fltAll'); if(el) el.textContent=t('all');
+  el=$('#fltOpen'); if(el) el.textContent=t('open')+' ('+oc+')';
+  el=$('#fltSealed'); if(el) el.textContent=t('sealed')+' ('+lc+')';
+  el=$('.how-kicker'); if(el) el.textContent=t('how');
+  el=$('#howClose'); if(el){ el.setAttribute('aria-label', t('close')); var hl=$('.hc-lbl',el); if(hl) hl.textContent=t('close'); }
+  el=$('#how'); if(el) el.setAttribute('aria-label', t('how'));
+  el=$('#glassLangT'); if(el) el.textContent=t('lang');
+  el=$('#glassCurT'); if(el) el.textContent=t('cur');
+  el=$('#glassNote'); if(el) el.textContent=countText(oc, c.left);
+  el=$('#glass'); if(el) el.setAttribute('aria-label', t('lang')+' / '+t('cur'));
+  el=$('#glassClose'); if(el) el.setAttribute('aria-label', t('close'));
+  el=$('#langBtn'); if(el) el.setAttribute('aria-label', t('lang')+' / '+t('cur'));
+  syncGlass();
+  relabelMatrix();
+  if(HV.no!==null && HV.txt) HV.txt.textContent='NO.'+pad3(HV.no)+' '+(HV.no===23?t('heroInk'):t('heroMaking'));
+}
+/* glass card state (language chips / currency chips / trigger label) */
+function syncGlass(){
+  var el=$('#langBtnLabel');
+  if(el) el.textContent=state.lang+' / '+state.cur;
+  $$('.glass-opt[data-glang]').forEach(function(b){
+    var on=b.dataset.glang===state.lang;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $$('.glass-opt[data-gcur]').forEach(function(b){
+    var on=b.dataset.gcur===state.cur;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+function applyLang(lang, save){
+  if(LANGS.indexOf(lang)<0) lang='EN';
+  state.lang=lang;
+  if(save){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+  document.documentElement.lang=LANG_ATTR[lang]||'en';
+  document.documentElement.setAttribute('data-lang', lang);
+  relabelStatic();
+  if($('#how').classList.contains('on')) renderHow(lang);
+}
 
 var ARROW_R='<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg>';
 var ARROW_L='<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"/></svg>';
@@ -571,7 +730,7 @@ var NE_SVG='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-wi
 /* ── MATRIX ───────────────────────────────────────────── */
 function frameBtn(no,kind){
   var hint=hintOf(no), sz=sizeOf(no);
-  var lab='Ø '+pad3(no)+' · '+hint+' · '+sz.label+' · '+sz.price+' · '+(kind==='open'?'OPEN':'SEALED');
+  var lab=tileLabel(no, kind);
   if(kind==='open'){
     var s=SAMPLES[no];
     return '<button class="fr open" type="button" data-no="'+no+'" data-kind="open" aria-label="'+esc(lab)+'">'+
@@ -621,15 +780,15 @@ function applyView(){
 function cTopHTML(no){
   return '<div class="c-top">'+
     '<div class="c-top-l"><img class="c-mark" src="assets/phi_mark_ink.png" alt="" aria-hidden="true"><span class="c-count">'+pad3(no)+' / 100</span></div>'+
-    '<button class="c-close" type="button" data-close aria-label="CLOSE">CLOSE'+X_SVG+'</button>'+
+    '<button class="c-close" type="button" data-close aria-label="'+esc(t('close'))+'">'+esc(t('close'))+X_SVG+'</button>'+
     '</div>';
 }
 
 function cNavHTML(no){
   var h='<div class="c-nav">';
-  h+='<button class="c-step" type="button" data-step="-1"'+(no<=1?' disabled':'')+' aria-label="PREV">'+ARROW_L+'<span>'+pad3(Math.max(1,no-1))+'</span></button>';
+  h+='<button class="c-step" type="button" data-step="-1"'+(no<=1?' disabled':'')+' aria-label="'+esc(t('prev'))+'">'+ARROW_L+'<span>'+pad3(Math.max(1,no-1))+'</span></button>';
   h+='<span class="c-navmid" aria-hidden="true">001 — 100</span>';
-  h+='<button class="c-step" type="button" data-step="1"'+(no>=100?' disabled':'')+' aria-label="NEXT"><span>'+pad3(Math.min(100,no+1))+'</span>'+ARROW_R+'</button>';
+  h+='<button class="c-step" type="button" data-step="1"'+(no>=100?' disabled':'')+' aria-label="'+esc(t('next'))+'"><span>'+pad3(Math.min(100,no+1))+'</span>'+ARROW_R+'</button>';
   h+='</div>';
   return h;
 }
@@ -641,32 +800,32 @@ function summaryHTML(no){
 
 var COUNTRIES=['South Korea','United States','Japan','China','Taiwan','Hong Kong','Singapore','United Kingdom','France','Germany','Italy','Spain','Netherlands','Sweden','Canada','Australia','New Zealand','Brazil','Mexico','United Arab Emirates','Saudi Arabia','Thailand','Vietnam','Indonesia','India'];
 function optField(name,label,type,ac,extra){
-  return '<label class="of-field'+(extra&&extra.span?' span2':'')+'"><span class="of-lab"><span>'+label+'</span>'+(extra&&extra.opt?'<span class="of-opt">OPTIONAL</span>':'')+'</span>'+
+  return '<label class="of-field'+(extra&&extra.span?' span2':'')+'"><span class="of-lab"><span>'+esc(label)+'</span>'+(extra&&extra.opt?'<span class="of-opt">'+esc(t('optional'))+'</span>':'')+'</span>'+
     '<input class="of-in" name="'+name+'" type="'+(type||'text')+'"'+(extra&&extra.list?' list="'+extra.list+'"':'')+(extra&&extra.value?' value="'+esc(extra.value)+'"':'')+
     (extra&&extra.req?' required':'')+(ac?' autocomplete="'+ac+'"':'')+(extra&&extra.sp?' spellcheck="false" autocapitalize="off"':'')+'>'+
-    (extra&&extra.req?'<span class="of-err">REQUIRED</span>':'')+'</label>';
+    (extra&&extra.req?'<span class="of-err">'+esc(t('req'))+'</span>':'')+'</label>';
 }
 function orderHTML(no){
   var isSecret = no>=91;
   var datalist='<datalist id="countryList">'+COUNTRIES.map(function(c){return '<option value="'+esc(c)+'"></option>';}).join('')+'</datalist>';
   var h='<div class="c-body c-order">';
   h+='<form class="of" id="orderForm" novalidate autocomplete="on">';
-  h+='<div class="of-head"><button class="of-back" type="button" data-back>← BACK</button><span class="of-title">'+(isSecret?'INQUIRE':'ACQUIRE')+' · NO.'+pad3(no)+'</span></div>';
+  h+='<div class="of-head"><button class="of-back" type="button" data-back>← '+esc(t('back'))+'</button><span class="of-title">'+esc(isSecret?t('inquire'):t('acquire'))+' · NO.'+pad3(no)+'</span></div>';
   h+='<div class="of-grid">';
-  h+=optField('name','NAME','text','name',{req:true});
-  h+=optField('contact','EMAIL / IG HANDLE','text','email',{req:true,sp:true});
-  h+=optField('phone','PHONE','tel','tel',{req:true});
-  h+=optField('country','COUNTRY','text','country-name',{req:true,list:'countryList',value:'South Korea'});
-  h+=optField('address','ADDRESS','text','street-address',{req:true,span:true});
-  h+=optField('postal','POSTAL CODE','text','postal-code',{opt:true});
-  h+='<label class="of-field span2"><span class="of-lab"><span>NOTE</span><span class="of-opt">OPTIONAL</span></span><textarea class="of-in" name="note" rows="2"></textarea></label>';
+  h+=optField('name',t('fName'),'text','name',{req:true});
+  h+=optField('contact',t('fContact'),'text','email',{req:true,sp:true});
+  h+=optField('phone',t('fPhone'),'tel','tel',{req:true});
+  h+=optField('country',t('fCountry'),'text','country-name',{req:true,list:'countryList',value:'South Korea'});
+  h+=optField('address',t('fAddress'),'text','street-address',{req:true,span:true});
+  h+=optField('postal',t('fPostal'),'text','postal-code',{opt:true});
+  h+='<label class="of-field span2"><span class="of-lab"><span>'+esc(t('fNote'))+'</span><span class="of-opt">'+esc(t('optional'))+'</span></span><textarea class="of-in" name="note" rows="2"></textarea></label>';
   h+='</div>';
   h+='<div class="of-foot">';
   h+='<div class="of-sumwrap"><p class="of-sum">'+summaryHTML(no)+'</p>';
-  h+='<p class="of-settle">ARTWORK PRICE ONLY · + SHIPPING · FINAL TOTAL CONFIRMED AFTER REQUEST</p>';
-  h+='<p class="of-note">ORDER REQUEST · NO AUTO-CHARGE</p>';
+  h+='<p class="of-settle">'+esc(settleText())+'</p>';
+  h+='<p class="of-note">'+esc(t('orderNote'))+'</p>';
   h+='<p class="of-dm">DM · <a href="'+DM_URL+'" target="_blank" rel="noopener">@ALSO.UNKNOWN</a></p></div>';
-  h+='<div class="of-actions"><button class="of-btn" type="button" data-copy>COPY ORDER</button><button class="of-btn solid" type="button" data-senddm>SEND VIA DM</button></div>';
+  h+='<div class="of-actions"><button class="of-btn" type="button" data-copy>'+esc(t('copyOrder'))+'</button><button class="of-btn solid" type="button" data-senddm>'+esc(t('sendDm'))+'</button></div>';
   h+='</div>';
   h+='</form>'+datalist+'</div>';
   return h;
@@ -679,10 +838,10 @@ function lockedHTML(no){
   h+='<div class="c-body c-locked">';
   h+='<div class="c-no c-stag" style="--i:0">'+pad3(no)+'</div>';
   h+='<div class="c-info c-stag" style="--i:1">';
-  h+='<span class="c-state">SEALED</span>';
+  h+='<span class="c-state">'+esc(t('sealed'))+'</span>';
   h+='<h3 class="c-title">'+esc(hint)+'</h3>';
   h+='<p class="c-fact">'+factHTML(sz)+'</p>';
-  h+='<button class="c-dm" type="button" data-acquire>'+(no>=91?'INQUIRE':'ACQUIRE')+' '+ARROW_R+'</button>';
+  h+='<button class="c-dm" type="button" data-acquire>'+esc(no>=91?t('inquire'):t('acquire'))+' '+ARROW_R+'</button>';
   h+='</div>';
   h+='</div>';
   h+=orderHTML(no);
@@ -697,16 +856,16 @@ function artHTML(no){
   h+=cTopHTML(no);
   if(s.film){
     h+='<div class="c-modebar c-stag" style="--i:0" role="tablist" aria-label="MODE">'+
-       '<button class="mode-btn on" type="button" role="tab" aria-selected="true" data-mode="art" id="modeArt">ARTWORK</button>'+
+       '<button class="mode-btn on" type="button" role="tab" aria-selected="true" data-mode="art" id="modeArt">'+esc(t('art'))+'</button>'+
        '<span class="mode-sep" aria-hidden="true">/</span>'+
-       '<button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="film" id="modeFilm"><span class="tri" aria-hidden="true">▶</span> '+esc(s.film.tab||'FILM')+'</button>'+
+       '<button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="film" id="modeFilm"><span class="tri" aria-hidden="true">▶</span> '+esc(t('film')+' · '+pad3(no))+'</button>'+
        '</div>';
   }
   h+='<div class="c-body c-art">';
   h+='<div class="art-fig-wrap c-stag" style="--i:1">';
   if(s.film){
-    h+='<figure class="art-fig" id="figArt" role="button" tabindex="0" aria-label="Ø '+pad3(no)+'"><img src="'+s.img+'" alt="'+esc(s.alt)+'" width="895" height="1120"><span class="fig-hint fig-hint-off" aria-hidden="true"><i class="tri">▶</i>FILM</span></figure>';
-    h+='<figure class="film-fig" id="figFilm" role="button" tabindex="0" aria-label="Ø '+pad3(no)+' FILM"><span class="fig-hint fig-hint-on" aria-hidden="true"><i class="tri">◀</i>ARTWORK</span></figure>';
+    h+='<figure class="art-fig" id="figArt" role="button" tabindex="0" aria-label="Ø '+pad3(no)+'"><img src="'+s.img+'" alt="'+esc(s.alt)+'" width="895" height="1120"><span class="fig-hint fig-hint-off" aria-hidden="true"><i class="tri">▶</i>'+esc(t('film'))+'</span></figure>';
+    h+='<figure class="film-fig" id="figFilm" role="button" tabindex="0" aria-label="Ø '+pad3(no)+' '+esc(t('film'))+'"><span class="fig-hint fig-hint-on" aria-hidden="true"><i class="tri">◀</i>'+esc(t('art'))+'</span></figure>';
   } else {
     h+='<figure class="art-fig" id="figArt"><img src="'+s.img+'" alt="'+esc(s.alt)+'" width="895" height="1120"></figure>';
   }
@@ -715,7 +874,7 @@ function artHTML(no){
   h+='<div class="art-info">';
   h+='<span class="art-no c-stag" style="--i:1">'+pad3(no)+' / 100</span>';
   h+='<h3 class="art-title c-stag" style="--i:2">'+esc(hintOf(no))+'</h3>';
-  h+='<span class="art-state c-stag" style="--i:2"><i class="dot" aria-hidden="true"></i>SOLD / OPEN</span>';
+  h+='<span class="art-state c-stag" style="--i:2"><i class="dot" aria-hidden="true"></i>'+esc(t('soldOpen'))+'</span>';
   h+='<p class="art-fact c-stag" style="--i:2">'+factHTML(sz)+'</p>';
   h+='</div></div>';
   h+='<div class="c-stag" style="--i:3">'+cNavHTML(no)+'</div>';
@@ -837,20 +996,20 @@ function validateOrder(form){
 function orderText(no){
   var sz=sizeOf(no), form=$('#orderForm',curtain), v=orderFields(form);
   var L=[];
-  L.push('Ø — ORDER REQUEST');
+  L.push(t('orderHead'));
   L.push('NO.'+pad3(no)+' · '+hintOf(no));
   L.push(sz.price ? (sz.label+' · '+sz.price) : sz.label);
   L.push('');
-  L.push('NAME · '+v.name);
-  L.push('EMAIL / IG · '+v.contact);
-  L.push('PHONE · '+v.phone);
-  L.push('COUNTRY · '+v.country);
-  L.push('ADDRESS · '+v.address);
-  if(v.postal) L.push('POSTAL CODE · '+v.postal);
-  if(v.note) L.push('NOTE · '+v.note);
+  L.push(t('fName')+' · '+v.name);
+  L.push(t('fContact')+' · '+v.contact);
+  L.push(t('fPhone')+' · '+v.phone);
+  L.push(t('fCountry')+' · '+v.country);
+  L.push(t('fAddress')+' · '+v.address);
+  if(v.postal) L.push(t('fPostal')+' · '+v.postal);
+  if(v.note) L.push(t('fNote')+' · '+v.note);
   L.push('');
-  L.push('ARTWORK PRICE ONLY · + SHIPPING · FINAL TOTAL CONFIRMED AFTER REQUEST');
-  L.push('ORDER REQUEST · NO AUTO-CHARGE');
+  L.push(settleText());
+  L.push(t('orderNote'));
   return L.join('\n');
 }
 function openOrder(no){
@@ -874,16 +1033,16 @@ function openOrder(no){
   var copyBtn=$('[data-copy]',curtain);
   if(copyBtn) copyBtn.addEventListener('click', function(){
     var f=$('#orderForm',curtain);
-    if(!validateOrder(f)){ toast('REQUIRED FIELDS', inv); return; }
-    copyText(orderText(no)).then(function(ok){ toast(ok ? 'COPIED' : 'COPY FAILED', inv); });
+    if(!validateOrder(f)){ toast(t('reqToast'), inv); return; }
+    copyText(orderText(no)).then(function(ok){ toast(ok ? t('copied') : t('copyFailed'), inv); });
   });
   var dmBtn=$('[data-senddm]',curtain);
   if(dmBtn) dmBtn.addEventListener('click', function(){
     var f=$('#orderForm',curtain);
-    if(!validateOrder(f)){ toast('REQUIRED FIELDS', inv); return; }
+    if(!validateOrder(f)){ toast(t('reqToast'), inv); return; }
     var txt=orderText(no);
     try{ window.open(DM_URL, '_blank', 'noopener'); }catch(e){}
-    copyText(txt).then(function(ok){ toast(ok ? 'COPIED — SEND IN DM' : 'DM @ALSO.UNKNOWN', inv); });
+    copyText(txt).then(function(ok){ toast(ok ? t('copiedDm') : 'DM @ALSO.UNKNOWN', inv); });
   });
   var first=form.elements['name'];
   if(first && first.focus){ setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(e){} }, 350); }
@@ -926,8 +1085,21 @@ var HV = {
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
   DEFAULT_SRC:'assets/hero_loop.mp4',
-  DEFAULT_POSTER:'assets/hero_poster.jpg'
+  DEFAULT_POSTER:'assets/hero_first.jpg'
 };
+
+/* the ink film reveals the mark — hide the fixed mark while the default film runs */
+function heroPlayUpdate(){
+  var playing = !!(HV.img && !HV.img.paused && HV.img.readyState >= 2 && HV.no === null);
+  HV.hero.classList.toggle('film-play', playing);
+  if(playing) HV.hero.classList.remove('no-film');
+}
+function bindHeroPlay(el){
+  if(!el || el.dataset.hpBound) return;
+  el.dataset.hpBound='1';
+  ['playing','play','pause','ended','emptied','waiting'].forEach(function(ev){ el.addEventListener(ev, heroPlayUpdate); });
+  heroPlayUpdate();
+}
 
 function heroSwapVideo(src, alt, poster){
   var old=HV.img;
@@ -951,6 +1123,7 @@ function heroSwapVideo(src, alt, poster){
   }
   HV.img=el;
   var pl=el.play(); if(pl && pl.catch) pl.catch(function(){});
+  bindHeroPlay(el);
   return el;
 }
 
@@ -962,9 +1135,10 @@ function setHeroFilm(no){
   HV.no=no;
   HV.hero.classList.add('is-film');
   HV.media.style.backgroundImage='url("'+f.poster+'")';
-  HV.txt.textContent='NO.'+pad3(no)+' '+(f.heroLabel||'FILM');
+  HV.txt.textContent='NO.'+pad3(no)+' '+(no===23?t('heroInk'):t('heroMaking'));
   HV.bar.hidden=false;
   heroSwapVideo(f.src, 'Ø '+pad3(no)+' '+f.label, f.poster);
+  heroPlayUpdate();
   hcSync();
 }
 
@@ -981,6 +1155,7 @@ function resetHeroFilm(){
 if(HV.backBtn){
   HV.backBtn.addEventListener('click', resetHeroFilm);
 }
+bindHeroPlay(HV.img);
 
 /* ── HERO AUTO-CYCLE ──────────────────────────────────── */
 var HERO_CUES = [
@@ -1038,13 +1213,10 @@ function hcInit(){
     })(cueBtns[i]);
   }
   cueSetUI();
-  if(reduced()) { HC.paused=true; return; }
-  HC.timer=setInterval(function(){
-    if(HC.paused || document.hidden) return;
-    if(curtain && curtain.classList.contains('on')) return;
-    HC.acc += 200;
-    if(HC.acc >= HERO_CUES[HC.idx].dur){ heroCueTo(HC.idx+1, false); }
-  }, 200);
+  /* the ink film is the hero: it breathes on its own loop and is not cut by an auto-advance.
+     the 00 / 001 / 023 cues stay as manual switches. */
+  HC.paused=true;
+  return;
 }
 
 /* ── EVENTS ───────────────────────────────────────────── */
@@ -1069,17 +1241,51 @@ function setCur(c){
     b.setAttribute('aria-pressed', on?'true':'false');
   });
   $$('.fr',matrixEl).forEach(function(b){
-    var no=parseInt(b.dataset.no,10), kind=b.dataset.kind, sz=sizeOf(no);
-    b.setAttribute('aria-label','Ø '+pad3(no)+' · '+hintOf(no)+' · '+sz.label+(sz.price?' · '+sz.price:'')+' · '+(kind==='open'?'OPEN':'SEALED'));
+    b.setAttribute('aria-label', tileLabel(parseInt(b.dataset.no,10), b.dataset.kind));
   });
   if(state.openNo){
     var sz=sizeOf(state.openNo);
     $$('.c-fact,.art-fact',curtain).forEach(function(el){ el.innerHTML=factHTML(sz); });
     var sumEl=$('.of-sum',curtain); if(sumEl) sumEl.innerHTML=summaryHTML(state.openNo);
   }
+  syncGlass();
 }
 $$('.cur-btn').forEach(function(b){
   b.addEventListener('click', function(){ setCur(b.dataset.cur); });
+});
+
+/* ── LANGUAGE / CURRENCY glass card ───────────────────── */
+function openGlass(){
+  var g=$('#glass'), s=$('#glassScrim'), b=$('#langBtn');
+  syncGlass();
+  g.classList.add('on'); s.classList.add('on');
+  g.setAttribute('aria-hidden','false');
+  if(b) b.setAttribute('aria-expanded','true');
+}
+function closeGlass(){
+  var g=$('#glass'), s=$('#glassScrim'), b=$('#langBtn');
+  if(!g.classList.contains('on')) return;
+  g.classList.remove('on'); s.classList.remove('on');
+  g.setAttribute('aria-hidden','true');
+  if(b) b.setAttribute('aria-expanded','false');
+}
+function toggleGlass(){
+  if($('#glass').classList.contains('on')) closeGlass(); else openGlass();
+}
+if($('#langBtn')) $('#langBtn').addEventListener('click', function(e){ e.stopPropagation(); toggleGlass(); });
+if($('#glassClose')) $('#glassClose').addEventListener('click', function(){ closeGlass(); var b=$('#langBtn'); if(b&&b.focus) try{b.focus({preventScroll:true});}catch(err){} });
+if($('#glassScrim')) $('#glassScrim').addEventListener('click', closeGlass);
+$$('.glass-opt[data-glang]').forEach(function(b){
+  b.addEventListener('click', function(){ applyLang(b.dataset.glang, true); });
+});
+$$('.glass-opt[data-gcur]').forEach(function(b){
+  b.addEventListener('click', function(){ setCur(b.dataset.gcur); });
+});
+document.addEventListener('click', function(e){
+  var g=$('#glass'), b=$('#langBtn');
+  if(!g || !g.classList.contains('on')) return;
+  if(g.contains(e.target) || (b && b.contains(e.target))) return;
+  closeGlass();
 });
 
 /* ── HOW TO BUY (EN / KR / JP / ZH / FR / ES) ─────────── */
@@ -1146,7 +1352,6 @@ function howTableHTML(){
 }
 function renderHow(lang){
   lang = HOW[lang] ? lang : 'EN';
-  state.howLang=lang;
   var L=HOW[lang], body=$('#howBody');
   body.setAttribute('data-lang', lang);
   var h='';
@@ -1171,7 +1376,7 @@ function renderHow(lang){
   });
 }
 function openHow(){
-  renderHow(state.howLang||'EN');
+  renderHow(state.lang||'EN');
   var el=$('#how');
   el.classList.add('on');
   el.setAttribute('aria-hidden','false');
@@ -1192,7 +1397,7 @@ function closeHow(){
 if($('#howBtn')) $('#howBtn').addEventListener('click', openHow);
 if($('#howClose')) $('#howClose').addEventListener('click', closeHow);
 $$('.how-tab').forEach(function(b){
-  b.addEventListener('click', function(){ renderHow(b.dataset.lang); });
+  b.addEventListener('click', function(){ applyLang(b.dataset.lang, true); });
 });
 
 $('#topMark').addEventListener('click', function(e){
@@ -1205,6 +1410,7 @@ window.addEventListener('scroll', function(){
 }, {passive:true});
 
 document.addEventListener('keydown', function(e){
+  if(e.key==='Escape' && $('#glass').classList.contains('on')){ closeGlass(); return; }
   if(e.key==='Escape' && $('#how').classList.contains('on')){ closeHow(); return; }
   if(!curtain.classList.contains('on')) return;
   if(e.key==='Escape'){ closeCurtain(); return; }
@@ -1255,12 +1461,15 @@ buildMatrix();
 applyView();
 setCur('USD');
 (function(){
-  var openCnt=Object.keys(SAMPLES).length;
-  $('#topCount').textContent='OPEN '+pad2(openCnt)+' · '+(100-openCnt)+' LEFT';
-  $('#fltOpen').textContent='OPEN ('+pad2(openCnt)+')';
-  $('#fltSealed').textContent='SEALED ('+pad2(100-openCnt)+')';
+  var sl='EN';
+  try{ var v=localStorage.getItem(LANG_KEY); if(v && LANGS.indexOf(v)>=0) sl=v; }catch(e){}
+  applyLang(sl, false);
 })();
 hcInit();
+/* if the film cannot autoplay (low-power / data saver), fall back to the still mark */
+setTimeout(function(){
+  if(HV.no===null && HV.img && (HV.img.paused || HV.img.readyState < 2)) HV.hero.classList.add('no-film');
+}, 2600);
 })();
 </script>
 </body>
