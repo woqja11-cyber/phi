@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ø — 001~100">
 <meta property="og:description" content="001 — 100">
-<meta property="og:image" content="assets/hero_ep02_poster.jpg?v=1">
+<meta property="og:image" content="assets/hero_ep01_poster.jpg?v=1">
 <style>
 /* ── fonts ─────────────────────────────────────────────── */
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/SpaceGrotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -72,20 +72,19 @@ a{color:inherit;text-decoration:none;}
 .top-idx:hover,.top-idx:focus-visible{color:var(--ink);}
 .top-sep{font-family:var(--sans);font-weight:500;font-size:9px;line-height:1;color:rgba(10,10,10,.26);}
 .top-mark{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;justify-self:center;position:relative;z-index:2;}
-.top-mark img{height:16px;width:auto;opacity:.9;}
+.top-mark img{height:24px;width:auto;opacity:.9;}
 .top-count{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
-.top-how{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:opacity .25s ease;}
-.top-how::after{content:'';position:absolute;left:0;right:.16em;bottom:11px;height:1px;background:var(--ink);opacity:.25;transition:opacity .25s ease;}
-.top-how:hover::after,.top-how:focus-visible::after{opacity:.85;}
-.top-how:active{opacity:.55;}
-.top-lang{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;transition:opacity .25s ease;}
-.top-lang:hover,.top-lang:focus-visible{opacity:.6;}
-.top-lang[aria-expanded="true"]{opacity:.6;}
+/* frosted-glass pills: HOW TO BUY · EN / USD (visible glass even at scroll y=0) */
+.top-how,.top-lang{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%);border:1px solid rgba(255,255,255,.72);box-shadow:0 10px 26px -16px rgba(20,20,18,.42),0 1px 0 rgba(255,255,255,.9) inset;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:background-color .25s ease,border-color .25s ease,opacity .25s ease;}
+.top-lang{font-variant-numeric:tabular-nums;}
+.top-how:hover,.top-how:focus-visible,.top-lang:hover,.top-lang:focus-visible{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.95);}
+.top-how:active,.top-lang:active{opacity:.6;}
+.top-lang[aria-expanded="true"]{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,1);}
 
 /* ── glass card: LANGUAGE / CURRENCY ───────────────────── */
 .glass-scrim{position:fixed;inset:0;z-index:66;background:rgba(20,20,18,.06);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s;}
 .glass-scrim.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s;}
-.glass{position:fixed;z-index:68;top:calc(var(--bar) + env(safe-area-inset-top) - 4px);right:var(--pad);width:min(320px,calc(100vw - 2 * var(--pad)));padding:16px 18px 18px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;transform:translate3d(0,-8px,0);transition:opacity .34s var(--ease),transform .34s var(--ease),visibility 0s linear .34s;}
+.glass{position:fixed;z-index:68;top:calc(var(--bar) + env(safe-area-inset-top) - 4px);right:var(--pad);width:min(320px,calc(100vw - 2 * var(--pad)));padding:16px 18px 18px;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border:1px solid rgba(255,255,255,.72);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;transform:translate3d(0,-8px,0);transition:opacity .34s var(--ease),transform .34s var(--ease),visibility 0s linear .34s;}
 .glass.on{opacity:1;visibility:visible;transform:none;transition:opacity .34s var(--ease),transform .34s var(--ease),visibility 0s;}
 .glass-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .glass-t{font-family:var(--sans);font-weight:600;font-size:9px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(10,10,10,.42);}
@@ -119,16 +118,16 @@ a{color:inherit;text-decoration:none;}
 .hero-cue.on .hc-dot{background:var(--ink);}
 .hc-t{opacity:.45;transition:opacity .3s ease;}
 .hero-cue.on .hc-t{opacity:1;}
-.hc-bar{position:absolute;left:0;right:14px;bottom:8px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;opacity:0;}
+.hc-bar{position:absolute;left:0;right:14px;bottom:8px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;opacity:0;pointer-events:none;}
 .hero-cue:first-child .hc-bar{right:14px;}
-.hero-cue.on .hc-bar{opacity:.28;}
-.hero-cue.on.run .hc-bar{animation:cueFill var(--dur,5000ms) linear forwards;}
-@keyframes cueFill{from{opacity:.85;transform:scaleX(0);}to{opacity:.85;transform:scaleX(1);}}
+.hero-cue.on .hc-bar{opacity:.32;}
+.hero-cue.on.run .hc-bar{opacity:.85;}
+.hc-bar{will-change:transform;}
 .hero-cue:active{opacity:.6;}
 /* hero control row: cues left · frosted-glass SOUND chip right */
 .hero-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 4px;}
 .hero-ctl .hero-cues{padding:0;min-width:0;}
-.snd{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:30px;padding:0 10px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;font-family:var(--sans);font-weight:600;font-size:9.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transform:translate3d(0,4px,0);transition:opacity .55s var(--ease),transform .55s var(--ease),background-color .25s ease;}
+.snd{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:30px;padding:0 10px;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border:1px solid rgba(255,255,255,.72);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;font-family:var(--sans);font-weight:600;font-size:9.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transform:translate3d(0,4px,0);transition:opacity .55s var(--ease),transform .55s var(--ease),background-color .25s ease;}
 .snd.in{opacity:1;transform:none;}
 .snd:hover,.snd:focus-visible{background:rgba(255,255,255,.82);}
 .snd:active{transform:scale(.97);}
@@ -142,7 +141,7 @@ a{color:inherit;text-decoration:none;}
 @keyframes scrollNudge{0%,100%{transform:translateY(-2px);}50%{transform:translateY(3px);}}
 
 /* hero ↔ film mode */
-.hero-media .hero-video{position:absolute;inset:0;transition:opacity .65s var(--ease);}
+.hero-media .hero-video{position:absolute;inset:0;transition:opacity .32s var(--ease);}
 .hero.is-film .hero-video{mix-blend-mode:normal;opacity:1;transform:none;animation:none;object-position:center center;}
 .hero.is-film .hero-media{background-color:#0a0a0a;}
 .hero.is-film::after{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.72) 80%,#FFFFFF 100%);}
@@ -326,7 +325,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
 .curtain.secret .of-btn.solid:hover,.curtain.secret .of-btn.solid:focus-visible{background:transparent;color:#fff;}
 
 /* ── HOW TO BUY (6 languages) ───────────────────────────── */
-.how{position:fixed;inset:0;z-index:110;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility 0s linear .45s;}
+.how{position:fixed;inset:0;z-index:110;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border:1px solid rgba(255,255,255,.72);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility 0s linear .45s;}
 .how.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s var(--ease),visibility 0s;}
 .how-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 .how-in{max-width:var(--max);margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));}
@@ -460,10 +459,11 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .how-close .hc-lbl{display:none;}
   .how-kicker{font-size:9.5px;}
   .top-idx,.top-count,.top-how,.top-lang{font-size:9px;letter-spacing:.1em;}
+  .top-how,.top-lang{min-height:28px;padding:0 8px;font-size:8.5px;letter-spacing:.07em;}
   .top-l,.top-r{gap:5px;}
   .top-sep{display:inline;font-size:8px;}
-  .top-mark img{height:13px;}
-  .top-mark{min-width:26px;}
+  .top-mark img{height:19px;}
+  .top-mark{min-width:28px;}
   .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
   .hero-ctl{gap:6px;}
   .hero-cues{gap:0;}
@@ -533,7 +533,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_ep02_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep02_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep02.mp4?v=1" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=1" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -545,8 +545,8 @@ textarea.of-in{resize:vertical;min-height:42px;}
       </div>
       <div class="hero-ctl">
         <div class="hero-cues" id="heroCues" role="tablist" aria-label="FILM">
-          <button class="hero-cue on" type="button" role="tab" aria-selected="true" data-cue="0" aria-label="Ø EP.02"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.02</span><i class="hc-bar" aria-hidden="true"></i></button>
-          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="1" aria-label="Ø EP.01"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.01</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue on" type="button" role="tab" aria-selected="true" data-cue="0" aria-label="Ø EP.01"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.01</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="1" aria-label="Ø EP.02"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.02</span><i class="hc-bar" aria-hidden="true"></i></button>
           <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="2" aria-label="NO.001"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">001</span><i class="hc-bar" aria-hidden="true"></i></button>
           <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="3" aria-label="NO.023"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">023</span><i class="hc-bar" aria-hidden="true"></i></button>
         </div>
@@ -624,6 +624,11 @@ textarea.of-in{resize:vertical;min-height:42px;}
 
 /* ── DATA ─────────────────────────────────────────────── */
 var DM_URL='https://ig.me/m/also.unknown';
+/* ── LATEST REVEALED PIECE (hero slot 3) ──────────────────
+   001 is the latest sold & revealed work: it holds the 3rd auto-play slot (EP.01 → EP.02 → 001 → EP.01)
+   only until the next artwork sells. When the next piece is sold & revealed, change this ONE number to its NO.
+   — the cue label, aria-label, hero film and loop-back all follow from it. */
+var LATEST_REVEALED_NO = 1;
 var MAKING_001_FILM = {src:'assets/making_001_fastcut.mp4', poster:'assets/making_001_poster.jpg', label:'MAKING FILM', heroLabel:'MAKING FILM', fit:'cover', dur:'00:05', tab:'FILM · 001'};
 var INK_FILM = {src:'assets/ink_023_loop.mp4', poster:'assets/ink_023_poster.jpg', label:'INK FILM', heroLabel:'INK FILM', fit:'contain', dur:'00:05', tab:'FILM · 023'};
 
@@ -1107,18 +1112,19 @@ function closeCurtain(){
   var lf=state.lastFocus; state.lastFocus=null;
   if(lf && lf.focus){ try{lf.focus({preventScroll:true});}catch(e){} }
   setTimeout(function(){ if(!curtain.classList.contains('on')) curtain.innerHTML=''; }, 560);
+  if(typeof HC!=='undefined' && HC.paused) hcResume();
 }
 
 /* ── HERO FILM ────────────────────────────────────────── */
 var HV = {
-  no:null, ep:'ep02',
+  no:null, ep:'ep01',
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_ep02.mp4?v=1',
-  DEFAULT_POSTER:'assets/hero_ep02_poster.jpg?v=1'
+  DEFAULT_SRC:'assets/hero_ep01.mp4?v=1',
+  DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
 /* brand films: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports.
-   EP.02 (final brand film, with ambient sound) is the default hero; EP.01 stays on its own cue. */
+   the hero opens on EP.01, then auto-plays EP.01 → EP.02 → 001 → EP.01 … (023 stays manual). */
 var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
 var HERO_EP01 = {
   wide:{src:'assets/hero_ep01.mp4?v=1', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
@@ -1153,7 +1159,7 @@ function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
   var el=document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
-  el.muted=!SND.on; el.defaultMuted=!SND.on; el.loop=true; el.autoplay=true; el.playsInline=true;
+  el.muted=!SND.on; el.defaultMuted=!SND.on; el.loop=(HV.no===23); el.autoplay=true; el.playsInline=true;
   if(!SND.on) el.setAttribute('muted','');
   el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
   el.preload='auto'; el.width=w||1920; el.height=h||1080;
@@ -1161,11 +1167,13 @@ function heroSwapVideo(src, alt, poster, w, h){
   if(alt) el.setAttribute('aria-label', alt); else el.setAttribute('aria-hidden','true');
   el.style.opacity='0';
   var so=document.createElement('source'); so.src=src; so.type='video/mp4'; el.appendChild(so);
+  heroFilmBind(el);
   if(old && old.parentNode){
     old.removeAttribute('id');
     old.parentNode.insertBefore(el, old.nextSibling);
+    try{ old.muted=true; }catch(e){} /* silent hand-over during crossfade */
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.style.opacity='1'; }); });
-    setTimeout(function(){ if(old && old.parentNode && old!==el){ try{old.pause();}catch(e){} old.parentNode.removeChild(old); } }, 760);
+    setTimeout(function(){ if(old && old.parentNode && old!==el){ try{old.pause();}catch(e){} old.parentNode.removeChild(old); } }, 520);
   } else if(HV.media){
     HV.media.appendChild(el);
     el.style.opacity='1';
@@ -1262,50 +1270,93 @@ document.addEventListener('pointerdown', heroFirstGesture, true);
 document.addEventListener('click', heroFirstGesture, true);
 document.addEventListener('touchend', heroFirstGesture, true);
 
-/* ── HERO AUTO-CYCLE ──────────────────────────────────── */
+/* ── HERO AUTO-CYCLE: EP.01 → EP.02 → 001 → EP.01 … (023 manual, loops in place) ── */
 var HERO_CUES = [
-  {ep:'ep02', dur:5200},
-  {ep:'ep01', dur:5200},
-  {no:1, dur:5200},
-  {no:23, dur:5200}
+  {ep:'ep01'},
+  {ep:'ep02'},
+  {no:LATEST_REVEALED_NO}, /* 3rd slot = latest revealed/sold piece (currently 001) */
+  {no:23}
 ];
-var HC = {idx:0, paused:false, acc:0, timer:null};
+var HC_NEXT = [1, 2, 0, -1];
+var HC = {idx:0, paused:false, timer:null, lastP:-1, raf:0};
 var cueBtns = $$('.hero-cue');
 function hcCueActive(c){
   if(c.ep) return (HV.no===null && HV.ep===c.ep);
   return HV.no===c.no;
+}
+function hcBarsReset(){
+  for(var i=0;i<cueBtns.length;i++){
+    var b=cueBtns[i].querySelector('.hc-bar');
+    if(b) b.style.transform='scaleX(0)';
+  }
+  HC.lastP=-1;
 }
 function cueSetUI(){
   for(var i=0;i<cueBtns.length;i++){
     var on = (i===HC.idx);
     cueBtns[i].classList.toggle('on', on);
     cueBtns[i].setAttribute('aria-selected', on?'true':'false');
-    if(!on) cueBtns[i].classList.remove('run');
+    cueBtns[i].classList.toggle('run', on && !HC.paused);
   }
-  var act=cueBtns[HC.idx];
-  if(act){
-    act.style.setProperty('--dur', HERO_CUES[HC.idx].dur+'ms');
-    act.classList.remove('run');
-    void act.offsetWidth;
-    if(!HC.paused && !reduced()) act.classList.add('run');
-  }
+  hcBarsReset();
+  hcArmTimer();
 }
 function hcSync(){
   for(var i=0;i<HERO_CUES.length;i++){
-    if(hcCueActive(HERO_CUES[i])){ if(i!==HC.idx){ HC.idx=i; HC.acc=0; cueSetUI(); } return; }
+    if(hcCueActive(HERO_CUES[i])){ if(i!==HC.idx){ HC.idx=i; cueSetUI(); } return; }
   }
 }
 function hcPause(){
   HC.paused=true;
-  if(HC.timer){ clearInterval(HC.timer); HC.timer=null; }
+  if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
   cueSetUI();
 }
-function heroCueTo(i, manual){
+function hcResume(){
+  if(!HC.paused) return;
+  HC.paused=false;
+  cueSetUI();
+  var v=HV.img;
+  if(v && v.ended) hcAdvance();
+}
+function hcAdvance(){
+  var n=HC_NEXT[HC.idx];
+  if(n>=0) heroCueTo(n);
+}
+function hcArmTimer(){
+  if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
+  if(HC.paused) return;
+  /* 001 fast-cut is ~4.8s; guard a long / unseekable loop so the story always returns to EP.01 */
+  if(HC.idx===2) HC.timer=setTimeout(function(){ HC.timer=null; if(!HC.paused && HC.idx===2) heroCueTo(0); }, 12000);
+}
+function heroFilmEnded(el){
+  if(el!==HV.img || HC.paused) return;
+  hcAdvance();
+}
+function heroFilmBind(el){
+  if(!el || el._heroBound) return;
+  el._heroBound=1;
+  el.addEventListener('ended', function(){ heroFilmEnded(el); });
+  el.addEventListener('loadedmetadata', function(){ if(el===HV.img) HC.lastP=-1; });
+}
+function hcProgress(){
+  var act=cueBtns[HC.idx]; if(!act) return;
+  var bar=act.querySelector('.hc-bar'); if(!bar) return;
+  var v=HV.img, p=0;
+  if(v && v.duration && isFinite(v.duration) && v.duration>0){
+    p=(v.currentTime||0)/v.duration;
+    if(p<0) p=0; else if(p>1) p=1;
+  }
+  if(Math.abs(p-HC.lastP)>0.0015){
+    HC.lastP=p;
+    bar.style.transform='scaleX('+p.toFixed(4)+')';
+  }
+}
+function hcRaf(){ hcProgress(); requestAnimationFrame(hcRaf); }
+function heroCueTo(i){
   i=((i%HERO_CUES.length)+HERO_CUES.length)%HERO_CUES.length;
-  HC.idx=i; HC.acc=0;
+  HC.idx=i;
   var c=HERO_CUES[i];
   if(c.ep) heroBrandTo(c.ep); else setHeroFilm(c.no);
-  if(manual) hcPause();
   cueSetUI();
 }
 function hcInit(){
@@ -1313,16 +1364,20 @@ function hcInit(){
   for(var i=0;i<cueBtns.length;i++){
     (function(b){
       b.addEventListener('click', function(){
-        var i=parseInt(b.getAttribute('data-cue'),10)||0;
-        heroCueTo(i, true);
+        heroCueTo(parseInt(b.getAttribute('data-cue'),10)||0);
       });
     })(cueBtns[i]);
   }
+  heroFilmBind(HV.img);
+  /* cue 3 label follows LATEST_REVEALED_NO (001 today) */
+  var latest=pad3(LATEST_REVEALED_NO);
+  if(cueBtns[2]){
+    var lt=cueBtns[2].querySelector('.hc-t'); if(lt) lt.textContent=latest;
+    cueBtns[2].setAttribute('aria-label','NO.'+latest);
+  }
+  HC.idx=0; HC.paused=false;
   cueSetUI();
-  /* the brand film is the hero: it breathes on its own loop and is not cut by an auto-advance.
-     the EP.02 / EP.01 / 001 / 023 cues stay as manual switches. */
-  HC.paused=true;
-  return;
+  if(!HC.raf) HC.raf=requestAnimationFrame(hcRaf);
 }
 
 /* ── EVENTS ───────────────────────────────────────────── */
