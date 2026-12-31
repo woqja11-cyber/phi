@@ -1292,7 +1292,7 @@ document.addEventListener('click', function(e){
 var HOW_HO=[10,20,30,40,50];
 var HOW={
   EN:{steps:[
-    {n:'01',t:'SELECT NO.',p:'001–100. One number, one work, 1/1. Size and price differ by piece. OPEN means already sold — and shown.'},
+    {n:'01',t:'SELECT NO.',p:'001–100. One number, one work, 1/1. Size and price differ by piece. SOLD means already sold — and revealed.'},
     {n:'02',t:'ORDER REQUEST',p:'Hit ACQUIRE on a sealed number. Name, contact, phone, country, address. Postal code and note optional. No charge here — this is a request, not a checkout.'},
     {n:'03',t:'CONFIRM & PAY',p:'Send it by DM to @ALSO.UNKNOWN, or copy the text. We confirm the work, shipping and terms, then send payment details. No auto-charge.'},
     {n:'04',t:'SEAL & SHIP',p:'Paid, then packed and sealed by hand. Tracking arrives by DM. The sold number is revealed on this site — number and title, once.'}
@@ -1300,40 +1300,40 @@ var HOW={
   ship:['Shipping quoted per size (cm) and country. Domestic and international.','Large canvases (100 × 80.3 cm and up) ship in dedicated packing by freight or international express.','Tracking sent by DM once payment is confirmed and the piece is dispatched.'],
   settle:'ARTWORK PRICE ONLY · + SHIPPING · FINAL TOTAL CONFIRMED AFTER REQUEST'},
   KR:{steps:[
-    {n:'01',t:'번호 선택',p:'001–100. 번호 하나가 1/1 작품 하나. 사이즈와 가격은 작품마다 다릅니다. OPEN은 이미 팔려 공개된 번호입니다.'},
-    {n:'02',t:'주문 신청',p:'봉인된 번호에서 ACQUIRE. 이름, 연락처, 전화, 국가, 주소. 우편번호·메모는 선택. 결제 없음 — 주문 신청만.'},
+    {n:'01',t:'번호 선택',p:'001–100. 번호 하나가 1/1 작품 하나. 사이즈와 가격은 작품마다 다릅니다. 판매는 이미 팔려 공개된 번호입니다.'},
+    {n:'02',t:'주문 신청',p:'봉인된 번호에서 주문 신청. 이름, 연락처, 전화, 국가, 주소. 우편번호·메모는 선택. 결제 없음 — 주문 신청만.'},
     {n:'03',t:'확인 & 결제',p:'신청서를 @ALSO.UNKNOWN DM으로 보내거나 복사해서 전달. 작품·배송비·조건 확인 후 결제 방법 안내. 자동 결제 없음.'},
     {n:'04',t:'봉인 & 배송',p:'결제 확인 후 손으로 포장·봉인. 운송장은 DM으로. 팔린 번호는 이 사이트에 번호와 제목으로 공개됩니다.'}
   ], fine:'사이즈와 가격은 작품마다 다릅니다 · 091–100 PRIVATE',
   ship:['배송비는 사이즈(cm)와 국가별 개별 견적. 국내·해외.','대형 캔버스(100 × 80.3 cm 이상)는 전용 포장·화물 또는 국제 특송.','결제 확인 후 발송. 운송장 번호는 DM으로.'],
   settle:'작품가 기준 · 배송비 별도 · 주문 후 최종 정산'},
   JP:{steps:[
-    {n:'01',t:'番号を選ぶ',p:'001–100。番号1つが1/1の作品。サイズと価格は作品ごとに異なります。OPENは販売・公開済み。'},
-    {n:'02',t:'注文リクエスト',p:'シールドされた番号でACQUIRE。氏名、連絡先、電話、国、住所。郵便番号・メモは任意。課金なし — リクエストのみ。'},
+    {n:'01',t:'番号を選ぶ',p:'001–100。番号1つが1/1の作品。サイズと価格は作品ごとに異なります。公開は販売・公開済み。'},
+    {n:'02',t:'注文リクエスト',p:'シールドされた番号で注文申込。氏名、連絡先、電話、国、住所。郵便番号・メモは任意。課金なし — リクエストのみ。'},
     {n:'03',t:'確認とお支払い',p:'@ALSO.UNKNOWNのDMへ、またはコピーして送信。作品・送料・条件を確認後、お支払い方法をご案内。自動課金なし。'},
     {n:'04',t:'シールと発送',p:'お支払い確認後、手作業で梱包・シール。追跡番号はDMで。販売された番号は番号とタイトルでこのサイトに公開。'}
   ], fine:'サイズ・価格は作品ごとに異なります · 091–100 PRIVATE',
   ship:['送料はサイズ(cm)と国ごとに個別見積り。国内・海外。','大型キャンバス(100 × 80.3 cm以上)は専用梱包、貨物または国際宅配便。','お支払い確認後、発送。追跡番号はDMで。'],
   settle:'作品価格のみ · 送料別 · ご注文後に最終金額を確定'},
   ZH:{steps:[
-    {n:'01',t:'选择编号',p:'001–100。一个编号，一件 1/1 作品。尺寸与价格因作品而异。OPEN 为已售出并公开。'},
-    {n:'02',t:'提交订单请求',p:'在封存编号中点击 ACQUIRE。姓名、联系方式、电话、国家、地址；邮编与备注选填。此处不扣款 — 仅为请求。'},
+    {n:'01',t:'选择编号',p:'001–100。一个编号，一件 1/1 作品。尺寸与价格因作品而异。已售 为已售出并公开。'},
+    {n:'02',t:'提交订单请求',p:'在封存编号中点击提交订单。姓名、联系方式、电话、国家、地址；邮编与备注选填。此处不扣款 — 仅为请求。'},
     {n:'03',t:'确认与付款',p:'通过 DM 发送至 @ALSO.UNKNOWN，或复制发送。确认作品、运费与条件后，再告知付款方式。不自动扣款。'},
     {n:'04',t:'封存与发货',p:'确认付款后手工包装、封存。运单号通过 DM 发送。已售编号连同编号与标题在本站公开。'}
   ], fine:'尺寸与价格因作品而异 · 091–100 PRIVATE',
   ship:['运费按尺寸(cm)与目的国家单独报价。国内与国际均可。','大型画布(100 × 80.3 cm 及以上)采用专用包装、货运或国际快递。','确认付款后发货，运单号通过 DM 发送。'],
   settle:'仅为作品价格 · 运费另计 · 下单后确认最终金额'},
   FR:{steps:[
-    {n:'01',t:"CHOISIR UN N°",p:"001–100. Un numéro, une œuvre, 1/1. Taille et prix varient selon l'œuvre. OPEN : déjà vendu — et montré."},
-    {n:'02',t:'DEMANDE DE COMMANDE',p:"ACQUIRE sur un numéro scellé. Nom, contact, téléphone, pays, adresse. Code postal et note en option. Aucun débit ici — une demande, pas un paiement."},
+    {n:'01',t:"CHOISIR UN N°",p:"001–100. Un numéro, une œuvre, 1/1. Taille et prix varient selon l'œuvre. VENDU : déjà vendu — et révélé."},
+    {n:'02',t:'DEMANDE DE COMMANDE',p:"COMMANDER sur un numéro scellé. Nom, contact, téléphone, pays, adresse. Code postal et note en option. Aucun débit ici — une demande, pas un paiement."},
     {n:'03',t:'CONFIRMATION & PAIEMENT',p:"Envoyez la demande en DM à @ALSO.UNKNOWN, ou copiez-la. Nous confirmons l'œuvre, le port et les conditions, puis envoyons les instructions de paiement. Aucun prélèvement automatique."},
     {n:'04',t:'SCELLAGE & ENVOI',p:"Payé, puis emballé et scellé à la main. Le suivi arrive par DM. L'œuvre vendue est dévoilée sur ce site — numéro et titre, une fois."}
   ], fine:"TAILLES ET PRIX VARIENT SELON L'ŒUVRE · 091–100 PRIVATE",
   ship:["Port chiffré selon la taille (cm) et le pays. National et international.","Grands formats (100 × 80.3 cm et plus) : emballage dédié, fret ou express international.","Suivi (Tracking) envoyé par DM après confirmation du paiement et expédition."],
   settle:"PRIX DE L'ŒUVRE UNIQUEMENT · + LIVRAISON · TOTAL FINAL CONFIRMÉ APRÈS DEMANDE"},
   ES:{steps:[
-    {n:'01',t:'ELEGIR NÚMERO',p:'001–100. Un número, una obra, 1/1. Tamaño y precio varían según la obra. OPEN: ya vendida — y mostrada.'},
-    {n:'02',t:'SOLICITUD DE PEDIDO',p:'ACQUIRE en un número sellado. Nombre, contacto, teléfono, país, dirección. Código postal y nota opcionales. Sin cargo aquí — es una solicitud, no un pago.'},
+    {n:'01',t:'ELEGIR NÚMERO',p:'001–100. Un número, una obra, 1/1. Tamaño y precio varían según la obra. VENDIDO: ya vendida — y revelada.'},
+    {n:'02',t:'SOLICITUD DE PEDIDO',p:'SOLICITAR en un número sellado. Nombre, contacto, teléfono, país, dirección. Código postal y nota opcionales. Sin cargo aquí — es una solicitud, no un pago.'},
     {n:'03',t:'CONFIRMAR Y PAGAR',p:'Envía la solicitud por DM a @ALSO.UNKNOWN, o cópiala. Confirmamos obra, envío y condiciones, y luego enviamos el método de pago. Sin cargo automático.'},
     {n:'04',t:'SELLAR Y ENVIAR',p:'Pagado, luego embalado y sellado a mano. El seguimiento llega por DM. La obra vendida se revela en este sitio — número y título, una vez.'}
   ], fine:'TAMAÑOS Y PRECIOS VARÍAN SEGÚN LA OBRA · 091–100 PRIVATE',
