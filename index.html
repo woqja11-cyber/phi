@@ -1165,18 +1165,19 @@ function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
   var el=document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
-  /* EP.01 / EP.02 / INK (HV.no===null): the <video> is ALWAYS muted — the deep-house groove lives in the
-     one continuous #heroBgm (EP.01→EP.02 = 0 ms gap) and INK carries no audio.
+  /* EP.01 / EP.02 / INK (HV.no===null): the <video> is ALWAYS muted — one continuous #heroBgm runs under
+     ALL THREE brand cues (EP.01→EP.02→INK) and the films themselves carry no audio.
      Art films (001 / 023, HV.no!==null) are manual: they loop in place with their own Foley on the <video>. */
   var film=(HV.no!==null);
   var audible=film && SND.on;
-  el.muted=!audible; el.defaultMuted=!audible; el.loop=film; el.autoplay=true; el.playsInline=true;
+  el.muted=!audible; el.defaultMuted=!audible; el.loop=film; el.autoplay=film; el.playsInline=true;
   if(!audible) el.setAttribute('muted','');
   el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
   el.preload='auto'; el.width=w||1920; el.height=h||1080;
   if(poster) el.poster=poster;
   if(alt) el.setAttribute('aria-label', alt); else el.setAttribute('aria-hidden','true');
   el.style.opacity='0';
+  el._go=false;
   var so=document.createElement('source'); so.src=src; so.type='video/mp4'; el.appendChild(so);
   heroFilmBind(el);
   if(old && old.parentNode){
@@ -1190,11 +1191,32 @@ function heroSwapVideo(src, alt, poster, w, h){
     el.style.opacity='1';
   }
   HV.img=el;
-  var pl=el.play();
-  if(pl && pl.catch) pl.catch(function(){
-    /* audible autoplay was blocked (no gesture) — fall back to muted play, chip shows SOUND ON */
-    if(!el.muted){ el.muted=true; el.defaultMuted=true; el.setAttribute('muted',''); SND.on=false; sndSyncUI(); var p2=el.play(); if(p2 && p2.catch) p2.catch(function(){}); }
-  });
+  var pl=null, fb=0;
+  function go(){
+    if(el!==HV.img || el._go) return;
+    el._go=1;
+    if(fb){ clearTimeout(fb); fb=0; }
+    if(!film){ try{ el.currentTime=0; }catch(e){} }   /* brand cue: its clock starts at 0:00 once it is on screen */
+    pl=el.play();
+    if(pl && pl.catch) pl.catch(function(){
+      /* audible autoplay was blocked (no gesture) — fall back to muted play, chip shows SOUND ON */
+      if(el!==HV.img || el.muted) return;
+      el.muted=true; el.defaultMuted=true; el.setAttribute('muted',''); SND.on=false; sndSyncUI(); var p2=el.play(); if(p2 && p2.catch) p2.catch(function(){});
+    });
+  }
+  if(film){
+    go();
+  } else if(el.readyState>=2){
+    go();
+  } else {
+    /* brand films (EP.01 / EP.02 / INK) hold at 0:00 until the first frame is decodable and the element is
+       mounted, so the film's whole length is actually seen (a slower phone can never lose the opening
+       seconds — INK used to end around 4.1s instead of its full 5.000s). 900ms fallback keeps lazy
+       mobile browsers (iOS) from ever waiting on this gate. */
+    el.addEventListener('loadeddata', go, {once:true});
+    el.addEventListener('canplay', go, {once:true});
+    fb=setTimeout(go, 900);
+  }
   return el;
 }
 
@@ -1225,21 +1247,22 @@ function heroBrandTo(ep, manual){
   HV.bar.hidden=true;
   heroSwapVideo(v.src, '', v.poster, v.w, v.h);
   hcSync();
-  /* ── continuous BGM hand-over ── */
-  if(ep==='ink'){
-    /* INK drop film has no audio → let the deep-house groove melt out over 400ms into quiet gallery silence */
-    bgmFadeStop(400);
-    return;
-  }
+  /* ── continuous BGM hand-over: ONE groove under EP.01 → EP.02 → INK (0 ms gap, no fade, vol 1) ── */
   if(!SND.on) return;
   var a=bgmEl(); if(!a) return;
-  if(prevNo===null && prevEp!=='ink' && !manual){
-    /* AUTO EP.01 → EP.02: hands off #heroBgm — no pause, no seek, no fade (0 ms gap!).
+  if(prevNo===null && prevEp==='ink' && ep==='ep01'){
+    /* INK → EP.01 (the story loops back to the start): gentle 350ms fade-out → rewind to 0:00 → fade back in,
+       so the track restarts with EP.01 without a hard cut or click. */
+    bgmRestart(350);
+    return;
+  }
+  if(prevNo===null && !manual){
+    /* AUTO EP.01 → EP.02 and EP.02 → INK: hands off #heroBgm — no pause, no seek, no fade (0 ms gap!).
        Only if it was somehow stalled do we pick it up at the matching point. */
     if(a.paused) bgmPlay(true);
     return;
   }
-  /* manual jump / re-tap, or coming back from INK / 001 / 023 → sync to this cue's point and roll */
+  /* manual jump / re-tap, or coming back from 001 / 023 → sync to this cue's point and roll */
   bgmPlay(true);
 }
 function resetHeroFilm(){
@@ -1251,10 +1274,11 @@ if(HV.backBtn){
 }
 
 /* ── HERO SOUND (sound-first: unmuted autoplay on load → first gesture anywhere unlocks) ──
-   EP.01 + EP.02 share ONE continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop):
-   the hero <video> stays muted on those cues, so the EP.01 → EP.02 hand-over has 0 ms gap.
-   INK (ink-into-water drop, silent) lets the groove melt away into quiet gallery silence;
-   the 001 / 023 artwork films keep their own Foley on the <video>.
+   ALL THREE brand cues — EP.01 (0–18.79s) → EP.02 (18.79–34.83s) → INK (34.83–39.83s) — ride on ONE
+   continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop): the hero <video> stays muted on those
+   cues, and the groove never pauses, seeks or fades between them (0 ms gap).
+   Only when INK finishes and the story loops back to EP.01 does #heroBgm gently fade out, rewind to 0:00
+   and fade back in. The 001 / 023 artwork films keep their own Foley on the <video> (BGM paused).
    Sound-on is the default: sndAutoStart() tries unmuted play() at load; if the browser's autoplay
    policy blocks it, a one-time capture-phase listener on pointerdown / touchend / click / keydown
    unlocks #heroBgm on the very first gesture ANYWHERE on the page (popup KR / × / hero / topbar). */
@@ -1265,6 +1289,7 @@ var SND = {on:false, user:null, locked:false, gen:0, armed:0, lastPlay:null};
    lastPlay: promise of the latest play() so an unlock can confirm it really started */
 var sndBtn = $('#soundBtn');
 var BGM_SPLIT = 18.79;            /* EP.01 ends at 18.79s on the BGM timeline → EP.02 continues from there */
+var BGM_INK = 34.83;              /* EP.02 ends at 18.79+16.04 = 34.83s → INK continues from there to 39.83s */
 var BGM = {el:null, fade:null, gen:0};
 function bgmEl(){ if(!BGM.el) BGM.el=$('#heroBgm'); return BGM.el; }
 function bgmCancelFade(){ if(BGM.fade){ clearInterval(BGM.fade); BGM.fade=null; } }
@@ -1281,10 +1306,10 @@ function bgmFadeTo(target, ms, done){
   BGM.fade=timer;
 }
 function heroIsBrandCue(){ return HV.no===null; }
-function heroHasBgm(){ return HV.no===null && HV.ep!=='ink'; }
+function heroHasBgm(){ return HV.no===null; }   /* EP.01 / EP.02 / INK all ride the one continuous #heroBgm */
 function bgmSyncToCue(ep, v){
   var a=bgmEl(); if(!a) return;
-  var off=(ep==='ep02') ? BGM_SPLIT : 0;
+  var off=(ep==='ep02') ? BGM_SPLIT : (ep==='ink' ? BGM_INK : 0);
   var vt=(v && isFinite(v.currentTime)) ? v.currentTime : 0;
   var dur=(isFinite(a.duration) && a.duration>0) ? a.duration : 45.096;
   try{ a.currentTime=(off+vt)%dur; }catch(e){}
@@ -1314,6 +1339,22 @@ function bgmFadeStop(ms){
     if(BGM.gen!==g) return;
     try{ a.pause(); a.volume=1; }catch(e){}
   });
+}
+function bgmRestart(ms){
+  /* loop seam (INK → EP.01): fade the groove out over ms → rewind to 0:00 → fade back in (no pop, no click) */
+  var a=bgmEl(); if(!a) return;
+  bgmCancelFade();
+  var g=++BGM.gen;
+  var ms2=Math.max(60, ms||350);
+  function back(){
+    if(BGM.gen!==g) return;
+    try{ a.currentTime=0; a.volume=0; }catch(e){}
+    var pl=a.play();
+    if(pl && pl.then){ SND.lastPlay=pl; pl.catch(function(){}); }
+    bgmFadeTo(1, ms2);
+  }
+  if(a.paused){ back(); return; }
+  bgmFadeTo(0, ms2, back);
 }
 function bgmPrewarm(){
   /* unlock #heroBgm inside a tap gesture while a silent / Foley film is on screen (iOS Safari):
@@ -1345,14 +1386,9 @@ function sndSet(on, manual){
   var v = HV.img;
   if(SND.on){
     if(heroHasBgm()){
-      /* EP.01 / EP.02: music = the one continuous #heroBgm; the <video> stays muted */
-      if(v){ v.muted=true; var pv=v.play(); if(pv && pv.catch) pv.catch(function(){}); }
-      bgmPlay(true);          /* sync #heroBgm to the film's playhead + play inside the tap gesture */
-    } else if(heroIsBrandCue()){
-      /* INK drop: silent by nature → keep the video muted and unlock #heroBgm for the next EP.01 hand-over */
-      if(v) v.muted=true;
-      bgmStop();
-      bgmPrewarm();
+      /* EP.01 / EP.02 / INK: music = the one continuous #heroBgm; the <video> stays muted */
+      if(v){ v.muted=true; if(v._go!==false){ var pv=v.play(); if(pv && pv.catch) pv.catch(function(){}); } }
+      bgmPlay(true);          /* sync #heroBgm to the film's playhead (0:00 / 18.79s / 34.83s) + play inside the tap gesture */
     } else {
       /* 001 / 023 artwork films: their own sketch Foley / ink drop plays from the <video> */
       if(v){ v.muted=false; try{ v.volume=1; }catch(e){} var pl=v.play(); if(pl && pl.catch) pl.catch(function(){}); }
@@ -1449,7 +1485,7 @@ var HERO_CUES = [
   {no:LATEST_REVEALED_NO}   /* 4th slot = manual only: latest revealed/sold piece (currently 001) */
 ];
 var HC_NEXT = [1, 2, 0, -1];
-var HC = {idx:0, paused:false, timer:null, lastP:-1, raf:0};
+var HC = {idx:0, paused:false, timer:null, lastP:-1, raf:0, inkLast:-1, inkStall:0, inkRetry:0};
 var cueBtns = $$('.hero-cue');
 function hcCueActive(c){
   if(c.ep) return (HV.no===null && HV.ep===c.ep);
@@ -1501,12 +1537,40 @@ function hcAdvance(){
 }
 function hcArmTimer(){
   if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
+  HC.inkLast=-1; HC.inkStall=0; HC.inkRetry=0;
   if(HC.paused) return;
-  /* INK drop is 5.0s; guard a stalled playback so the story always returns to EP.01 */
-  if(HC.idx===2) HC.timer=setTimeout(function(){ HC.timer=null; if(!HC.paused && HC.idx===2) heroCueTo(0); }, 12000);
+  /* INK drop (5.000s): it hands back to EP.01 ONLY when its own clock reaches the last frame
+     (hcProgress gate + heroFilmEnded). This watchdog is a STALL guard only — while the film's clock
+     keeps moving it stays quiet, so a slow start or a long buffer can never cut INK short. */
+  if(HC.idx===2) hcInkWd();
+}
+function hcInkWd(){
+  HC.timer=null;
+  if(HC.paused || HC.idx!==2 || HV.no!==null || HV.ep!=='ink') return;
+  var v=HV.img;
+  var ct=(v && isFinite(v.currentTime)) ? v.currentTime : -1;
+  var d=(v && isFinite(v.duration)) ? v.duration : 0;
+  if(d>0 && ct>=d-0.04){ heroCueTo(0); return; }   /* reached the true end → back to EP.01 */
+  if(ct>HC.inkLast+0.01){ HC.inkLast=ct; HC.inkStall=0; } else HC.inkStall+=250;
+  if(HC.inkStall>=6000){ heroCueTo(0); return; }   /* really stalled for 6s → hand the hero back to EP.01 */
+  HC.timer=setTimeout(hcInkWd, 250);
 }
 function heroFilmEnded(el){
   if(el!==HV.img || HC.paused) return;
+  if(HC.idx===2 && HV.no===null && HV.ep==='ink'){
+    /* INK must play its full 5.000s: a premature 'ended' (some mobile engines fire it on a truncated
+       buffer) is NOT allowed to cut the film short — nudge playback on from where it stopped and let
+       the film's own clock decide. The stall watchdog in hcInkWd() is the last resort. */
+    var d=el.duration, ct=el.currentTime||0;
+    if(!(isFinite(d) && d>0 && ct>=d-0.05)){
+      if(HC.inkRetry<2){
+        HC.inkRetry++;
+        try{ el.currentTime=Math.max(0, ct-0.02); }catch(e){}
+        var p=el.play(); if(p && p.catch) p.catch(function(){});
+      }
+      return;
+    }
+  }
   hcAdvance();
 }
 function heroFilmBind(el){
@@ -1516,9 +1580,16 @@ function heroFilmBind(el){
   el.addEventListener('loadedmetadata', function(){ if(el===HV.img) HC.lastP=-1; });
 }
 function hcProgress(){
+  var v=HV.img;
+  /* INK (3rd cue) → EP.01 only once the film's own clock reaches its true last frame (5.000s).
+     No wall-clock timer, transition offset or premature 'ended' can end it early. */
+  if(HC.idx===2 && HV.no===null && HV.ep==='ink' && !HC.paused && v){
+    var inkDur=v.duration;
+    if(isFinite(inkDur) && inkDur>0 && (v.currentTime||0)>=inkDur-0.04){ hcAdvance(); return; }
+  }
   var act=cueBtns[HC.idx]; if(!act) return;
   var bar=act.querySelector('.hc-bar'); if(!bar) return;
-  var v=HV.img, p=0;
+  var p=0;
   if(v && v.duration && isFinite(v.duration) && v.duration>0){
     p=(v.currentTime||0)/v.duration;
     if(p<0) p=0; else if(p>1) p=1;
