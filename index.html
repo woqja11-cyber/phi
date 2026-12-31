@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none;}
 .top-idx:hover,.top-idx:focus-visible{color:var(--ink);}
 .top-sep{font-family:var(--sans);font-weight:500;font-size:9px;line-height:1;color:rgba(10,10,10,.26);}
 .top-mark{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;justify-self:center;position:relative;z-index:2;}
-.top-mark img{height:24px;width:auto;opacity:.9;}
+.top-mark img{height:34px;width:auto;opacity:.9;}
 .top-count{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
 /* frosted-glass pills: HOW TO BUY · EN / USD (visible glass even at scroll y=0) */
 .top-how,.top-lang{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%);border:1px solid rgba(255,255,255,.72);box-shadow:0 10px 26px -16px rgba(20,20,18,.42),0 1px 0 rgba(255,255,255,.9) inset;font-family:var(--sans);font-weight:600;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:background-color .25s ease,border-color .25s ease,opacity .25s ease;}
@@ -462,7 +462,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .top-how,.top-lang{min-height:28px;padding:0 8px;font-size:8.5px;letter-spacing:.07em;}
   .top-l,.top-r{gap:5px;}
   .top-sep{display:inline;font-size:8px;}
-  .top-mark img{height:19px;}
+  .top-mark img{height:26px;}
   .top-mark{min-width:28px;}
   .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
   .hero-ctl{gap:6px;}
@@ -533,7 +533,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=1" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=2" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=2" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -629,8 +629,8 @@ var DM_URL='https://ig.me/m/also.unknown';
    only until the next artwork sells. When the next piece is sold & revealed, change this ONE number to its NO.
    — the cue label, aria-label, hero film and loop-back all follow from it. */
 var LATEST_REVEALED_NO = 1;
-var MAKING_001_FILM = {src:'assets/making_001_fastcut.mp4', poster:'assets/making_001_poster.jpg', label:'MAKING FILM', heroLabel:'MAKING FILM', fit:'cover', dur:'00:05', tab:'FILM · 001'};
-var INK_FILM = {src:'assets/ink_023_loop.mp4', poster:'assets/ink_023_poster.jpg', label:'INK FILM', heroLabel:'INK FILM', fit:'contain', dur:'00:05', tab:'FILM · 023'};
+var MAKING_001_FILM = {src:'assets/making_001_fastcut.mp4?v=2', poster:'assets/making_001_poster.jpg', label:'MAKING FILM', heroLabel:'MAKING FILM', fit:'cover', dur:'00:05', tab:'FILM · 001'};
+var INK_FILM = {src:'assets/ink_023_loop.mp4?v=2', poster:'assets/ink_023_poster.jpg', label:'INK FILM', heroLabel:'INK FILM', fit:'contain', dur:'00:05', tab:'FILM · 023'};
 
 var SAMPLES = {
   1:{no:1, img:'assets/art_001_sunglasses.jpg', alt:'Ø 001', film: MAKING_001_FILM},
@@ -1120,19 +1120,19 @@ var HV = {
   no:null, ep:'ep01',
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_ep01.mp4?v=1',
+  DEFAULT_SRC:'assets/hero_ep01.mp4?v=2',
   DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
 /* brand films: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports.
    the hero opens on EP.01, then auto-plays EP.01 → EP.02 → 001 → EP.01 … (023 stays manual). */
 var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
 var HERO_EP01 = {
-  wide:{src:'assets/hero_ep01.mp4?v=1', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
-  tall:{src:'assets/hero_ep01_vert.mp4?v=1', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
+  wide:{src:'assets/hero_ep01.mp4?v=2', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep01_vert.mp4?v=2', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
 };
 var HERO_EP02 = {
-  wide:{src:'assets/hero_ep02.mp4?v=1', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
-  tall:{src:'assets/hero_ep02_vert.mp4?v=1', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
+  wide:{src:'assets/hero_ep02.mp4?v=2', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep02_vert.mp4?v=2', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
 var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01};
 function heroBrandVariant(ep){
@@ -1416,6 +1416,10 @@ $$('.cur-btn').forEach(function(b){
 });
 
 /* ── LANGUAGE / CURRENCY glass card ───────────────────── */
+/* first entry of the visit → the glass prompt opens once (EN / USD pre-selected); any way of closing it sets this flag */
+var GLASS_SEEN_KEY = 'phi_lang_prompted';
+function glassSeen(){ try{ return sessionStorage.getItem(GLASS_SEEN_KEY)==='1'; }catch(e){ return false; } }
+function glassMarkSeen(){ try{ sessionStorage.setItem(GLASS_SEEN_KEY,'1'); }catch(e){} }
 function openGlass(){
   var g=$('#glass'), s=$('#glassScrim'), b=$('#langBtn');
   syncGlass();
@@ -1429,6 +1433,7 @@ function closeGlass(){
   g.classList.remove('on'); s.classList.remove('on');
   g.setAttribute('aria-hidden','true');
   if(b) b.setAttribute('aria-expanded','false');
+  glassMarkSeen();
 }
 function toggleGlass(){
   if($('#glass').classList.contains('on')) closeGlass(); else openGlass();
@@ -1437,10 +1442,10 @@ if($('#langBtn')) $('#langBtn').addEventListener('click', function(e){ e.stopPro
 if($('#glassClose')) $('#glassClose').addEventListener('click', function(){ closeGlass(); var b=$('#langBtn'); if(b&&b.focus) try{b.focus({preventScroll:true});}catch(err){} });
 if($('#glassScrim')) $('#glassScrim').addEventListener('click', closeGlass);
 $$('.glass-opt[data-glang]').forEach(function(b){
-  b.addEventListener('click', function(){ applyLang(b.dataset.glang, true); });
+  b.addEventListener('click', function(){ applyLang(b.dataset.glang, true); closeGlass(); });
 });
 $$('.glass-opt[data-gcur]').forEach(function(b){
-  b.addEventListener('click', function(){ setCur(b.dataset.gcur); });
+  b.addEventListener('click', function(){ setCur(b.dataset.gcur); closeGlass(); });
 });
 document.addEventListener('click', function(e){
   var g=$('#glass'), b=$('#langBtn');
@@ -1634,6 +1639,18 @@ setCur('USD');
 })();
 hcInit();
 heroSyncVariant();
+/* first entry of this visit: summon the frosted LANGUAGE / CURRENCY glass once (EN / USD highlighted) */
+(function(){
+  if(glassSeen()) return;
+  setTimeout(function(){
+    if(glassSeen()) return;
+    var g=$('#glass'); if(!g || g.classList.contains('on')) return;
+    if(document.body.classList.contains('locked')) return;
+    var hw=$('#how'); if(hw && hw.classList.contains('on')) return;
+    if(curtain && curtain.classList.contains('on')) return;
+    openGlass();
+  }, 600);
+})();
 })();
 </script>
 </body>
