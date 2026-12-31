@@ -1137,12 +1137,14 @@ var HERO_EP02 = {
   wide:{src:'assets/hero_ep02.mp4?v=4', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
   tall:{src:'assets/hero_ep02_vert.mp4?v=4', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
-/* INK v2 = organic ink-into-water (real footage, frames 0–42 only — the old round O ring is gone) that dissolves
-   into the authentic 거친 붓칼 Ø, holds it, then fades to #EFEFE8 (= EP.01 frame 0). 5.5s, silent, 24fps.
-   wide 1280×720 · tall 1080×1920 (whole glass at 88% width on gallery white, feathered edges, Ø at native res) */
+/* INK v3 = the original organic ink-into-water film (6d0dd7f hero_loop, all 120 frames = the full 5.000s
+   incl. its natural ending O), cropped just inside the glass cup walls so NO cup edge/rim shows — only the
+   ink swirling in gallery white — with a 0.35s fade-in from #EFEFE8 (= EP.01 frame 0) and a 0.55s fade-out
+   to #EFEFE8. 5.542s (133f), silent, 24fps. wide 1280×720 (100% width) · tall 1080×1920 (ink pane 104% width,
+   feathered into gallery white) */
 var HERO_INK = {
-  wide:{src:'assets/hero_ink_drop.mp4?v=2', poster:'assets/hero_ink_drop_poster.jpg?v=2', w:1280, h:720},
-  tall:{src:'assets/hero_ink_drop_vert.mp4?v=2', poster:'assets/hero_ink_drop_vert_poster.jpg?v=2', w:1080, h:1920}
+  wide:{src:'assets/hero_ink_drop.mp4?v=3', poster:'assets/hero_ink_drop_poster.jpg?v=3', w:1280, h:720},
+  tall:{src:'assets/hero_ink_drop_vert.mp4?v=3', poster:'assets/hero_ink_drop_vert_poster.jpg?v=3', w:1080, h:1920}
 };
 var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01, ink:HERO_INK};
 function heroBrandVariant(ep){
@@ -1322,7 +1324,7 @@ if(HV.backBtn){
 }
 
 /* ── HERO SOUND (sound-first: unmuted autoplay on load → first gesture anywhere unlocks) ──
-   ALL THREE brand cues — EP.01 (0–18.79s) → EP.02 (18.79–34.83s) → INK (34.83–40.33s) — ride on ONE
+   ALL THREE brand cues — EP.01 (0–18.79s) → EP.02 (18.79–34.83s) → INK (34.83–40.37s) — ride on ONE
    continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop): the hero <video> stays muted on those
    cues, and the groove never pauses, seeks or fades between them (0 ms gap).
    Only when INK finishes and the story loops back to EP.01 does #heroBgm gently fade out, rewind to 0:00
@@ -1337,7 +1339,7 @@ var SND = {on:false, user:null, locked:false, gen:0, armed:0, lastPlay:null};
    lastPlay: promise of the latest play() so an unlock can confirm it really started */
 var sndBtn = $('#soundBtn');
 var BGM_SPLIT = 18.79;            /* EP.01 ends at 18.79s on the BGM timeline → EP.02 continues from there */
-var BGM_INK = 34.83;              /* EP.02 ends at 18.79+16.04 = 34.83s → INK (5.5s) continues from there to 40.33s */
+var BGM_INK = 34.83;              /* EP.02 ends at 18.79+16.04 = 34.83s → INK (5.54s) continues from there to 40.37s */
 var BGM = {el:null, fade:null, gen:0};
 function bgmEl(){ if(!BGM.el) BGM.el=$('#heroBgm'); return BGM.el; }
 function bgmCancelFade(){ if(BGM.fade){ clearInterval(BGM.fade); BGM.fade=null; } }
@@ -1529,7 +1531,7 @@ document.addEventListener('visibilitychange', function(){
 var HERO_CUES = [
   {ep:'ep01'},
   {ep:'ep02'},
-  {ep:'ink'},                /* 3rd slot = INK v2: ink-into-water → 거친 붓칼 Ø → #EFEFE8 (hero_ink_drop.mp4 / _vert.mp4, 5.5s, silent) */
+  {ep:'ink'},                /* 3rd slot = INK v3: the original ink-in-water film (cup-free crop, ending O intact) with #EFEFE8 fades (hero_ink_drop.mp4 / _vert.mp4, 5.54s, silent) */
   {no:LATEST_REVEALED_NO}   /* 4th slot = manual only: latest revealed/sold piece (currently 001) */
 ];
 var HC_NEXT = [1, 2, 0, -1];
@@ -1587,7 +1589,7 @@ function hcArmTimer(){
   if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
   HC.inkLast=-1; HC.inkStall=0; HC.inkRetry=0;
   if(HC.paused) return;
-  /* INK (5.500s, ends on #EFEFE8 = EP.01 frame 0): it hands back to EP.01 ONLY when its own clock reaches the last frame
+  /* INK (5.542s, ends on #EFEFE8 = EP.01 frame 0): it hands back to EP.01 ONLY when its own clock reaches the last frame
      (hcProgress gate + heroFilmEnded). This watchdog is a STALL guard only — while the film's clock
      keeps moving it stays quiet, so a slow start or a long buffer can never cut INK short. */
   if(HC.idx===2) hcInkWd();
@@ -1606,7 +1608,7 @@ function hcInkWd(){
 function heroFilmEnded(el){
   if(el!==HV.img || HC.paused) return;
   if(HC.idx===2 && HV.no===null && HV.ep==='ink'){
-    /* INK must play its full 5.500s: a premature 'ended' (some mobile engines fire it on a truncated
+    /* INK must play its full 5.542s: a premature 'ended' (some mobile engines fire it on a truncated
        buffer) is NOT allowed to cut the film short — nudge playback on from where it stopped and let
        the film's own clock decide. The stall watchdog in hcInkWd() is the last resort. */
     var d=el.duration, ct=el.currentTime||0;
@@ -1629,7 +1631,7 @@ function heroFilmBind(el){
 }
 function hcProgress(){
   var v=HV.img;
-  /* INK (3rd cue) → EP.01 only once the film's own clock reaches its true last frame (5.500s).
+  /* INK (3rd cue) → EP.01 only once the film's own clock reaches its true last frame (5.542s).
      No wall-clock timer, transition offset or premature 'ended' can end it early. */
   if(HC.idx===2 && HV.no===null && HV.ep==='ink' && !HC.paused && v){
     var inkDur=v.duration;
