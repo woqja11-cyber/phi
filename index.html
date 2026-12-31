@@ -142,6 +142,7 @@ a{color:inherit;text-decoration:none;}
 
 /* hero ↔ film mode */
 .hero-media .hero-video{position:absolute;inset:0;transition:opacity .32s var(--ease);}
+.hero-media .hero-video.hero-warm{opacity:0!important;pointer-events:none;}
 .hero.is-film .hero-video{mix-blend-mode:normal;opacity:1;transform:none;animation:none;object-position:center center;}
 .hero.is-film .hero-media{background-color:#0a0a0a;}
 .hero.is-film::after{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.72) 80%,#FFFFFF 100%);}
@@ -1121,6 +1122,7 @@ var HV = {
   no:null, ep:'ep01',
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
+  warm:null,
   DEFAULT_SRC:'assets/hero_ep01.mp4?v=4',
   DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
 };
@@ -1135,10 +1137,12 @@ var HERO_EP02 = {
   wide:{src:'assets/hero_ep02.mp4?v=4', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
   tall:{src:'assets/hero_ep02_vert.mp4?v=4', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
-/* INK = the original organic ink-into-water film (restored from the first hero loop): 1280×720, 5.0s, silent */
+/* INK v2 = organic ink-into-water (real footage, frames 0–42 only — the old round O ring is gone) that dissolves
+   into the authentic 거친 붓칼 Ø, holds it, then fades to #EFEFE8 (= EP.01 frame 0). 5.5s, silent, 24fps.
+   wide 1280×720 · tall 1080×1920 (whole glass at 88% width on gallery white, feathered edges, Ø at native res) */
 var HERO_INK = {
-  wide:{src:'assets/hero_ink_drop.mp4?v=1', poster:'assets/hero_ink_drop_poster.jpg?v=1', w:1280, h:720},
-  tall:{src:'assets/hero_ink_drop.mp4?v=1', poster:'assets/hero_ink_drop_poster.jpg?v=1', w:1280, h:720}
+  wide:{src:'assets/hero_ink_drop.mp4?v=2', poster:'assets/hero_ink_drop_poster.jpg?v=2', w:1280, h:720},
+  tall:{src:'assets/hero_ink_drop_vert.mp4?v=2', poster:'assets/hero_ink_drop_vert_poster.jpg?v=2', w:1080, h:1920}
 };
 var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01, ink:HERO_INK};
 function heroBrandVariant(ep){
@@ -1163,7 +1167,11 @@ function heroSyncVariant(){
 
 function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
-  var el=document.createElement('video');
+  /* a pre-warmed element for this exact src (mounted, muted, preload=auto, first frame decoded, at 0:00)
+     is reused as-is → the hand-over is instant with zero loading stall (INK → EP.01 comes back on frame 0). */
+  var warm=(HV.warm && HV.warm.el && HV.warm.src===src) ? HV.warm.el : null;
+  if(warm) HV.warm=null;
+  var el=warm || document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
   /* EP.01 / EP.02 / INK (HV.no===null): the <video> is ALWAYS muted — one continuous #heroBgm runs under
      ALL THREE brand cues (EP.01→EP.02→INK) and the films themselves carry no audio.
@@ -1176,9 +1184,8 @@ function heroSwapVideo(src, alt, poster, w, h){
   el.preload='auto'; el.width=w||1920; el.height=h||1080;
   if(poster) el.poster=poster;
   if(alt) el.setAttribute('aria-label', alt); else el.setAttribute('aria-hidden','true');
-  el.style.opacity='0';
-  el._go=false;
-  var so=document.createElement('source'); so.src=src; so.type='video/mp4'; el.appendChild(so);
+  el.style.opacity='0'; el.style.pointerEvents=''; el._go=false;
+  if(!warm){ var so=document.createElement('source'); so.src=src; so.type='video/mp4'; el.appendChild(so); }
   heroFilmBind(el);
   if(old && old.parentNode){
     old.removeAttribute('id');
@@ -1196,7 +1203,7 @@ function heroSwapVideo(src, alt, poster, w, h){
     if(el!==HV.img || el._go) return;
     el._go=1;
     if(fb){ clearTimeout(fb); fb=0; }
-    if(!film){ try{ el.currentTime=0; }catch(e){} }   /* brand cue: its clock starts at 0:00 once it is on screen */
+    if(!film){ try{ if(!warm || el.currentTime>0.001) el.currentTime=0; }catch(e){} }   /* brand cue: its clock starts at 0:00 once it is on screen */
     pl=el.play();
     if(pl && pl.catch) pl.catch(function(){
       /* audible autoplay was blocked (no gesture) — fall back to muted play, chip shows SOUND ON */
@@ -1211,7 +1218,7 @@ function heroSwapVideo(src, alt, poster, w, h){
   } else {
     /* brand films (EP.01 / EP.02 / INK) hold at 0:00 until the first frame is decodable and the element is
        mounted, so the film's whole length is actually seen (a slower phone can never lose the opening
-       seconds — INK used to end around 4.1s instead of its full 5.000s). 900ms fallback keeps lazy
+       seconds — INK used to end around 4.1s instead of its full length). 900ms fallback keeps lazy
        mobile browsers (iOS) from ever waiting on this gate. */
     el.addEventListener('loadeddata', go, {once:true});
     el.addEventListener('canplay', go, {once:true});
@@ -1220,11 +1227,45 @@ function heroSwapVideo(src, alt, poster, w, h){
   return el;
 }
 
+/* ── PRE-WARM the next brand cue ────────────────────────────────────────────
+   While a brand cue (EP.01 / EP.02 / INK) plays, a hidden muted preload="auto" copy of the NEXT cue is
+   mounted in #heroMedia and nudged to its first decoded frame (play → pause at 0:00). When the hand-over
+   comes, heroSwapVideo() reuses that already-decoded element, so INK → EP.01 starts on EP.01 frame 0
+   immediately: no poster flash, no blank, no loading stall, and the #EFEFE8 → EP.01 dissolve is seamless. */
+var HERO_NEXT_EP = {ep01:'ep02', ep02:'ink', ink:'ep01'};
+function heroDropWarm(){
+  var w=HV.warm && HV.warm.el; HV.warm=null;
+  if(w && w.parentNode){ try{ w.pause(); }catch(e){} w.parentNode.removeChild(w); }
+}
+function heroPrewarmBrand(ep){
+  var v=heroBrandVariant(ep);
+  if(HV.warm && HV.warm.src===v.src) return;
+  heroDropWarm();
+  if(!HV.media) return;
+  var w=document.createElement('video');
+  w.className='hero-video hero-warm';
+  w.muted=true; w.defaultMuted=true; w.setAttribute('muted','');
+  w.playsInline=true; w.setAttribute('playsinline',''); w.setAttribute('webkit-playsinline','');
+  w.setAttribute('aria-hidden','true'); w.setAttribute('disablepictureinpicture','');
+  w.preload='auto'; w.width=v.w; w.height=v.h; w.poster=v.poster;
+  w.src=v.src;
+  var rec={ep:ep, src:v.src, el:w}; HV.warm=rec;
+  w.addEventListener('playing', function(){
+    if(HV.warm!==rec) return;           /* already consumed or replaced — leave it alone */
+    try{ w.pause(); }catch(e){}
+    try{ w.currentTime=0; }catch(e){}   /* park it on frame 0, fully decoded and ready */
+  }, {once:true});
+  HV.media.appendChild(w);
+  try{ w.load(); }catch(e){}
+  var pl=w.play(); if(pl && pl.catch) pl.catch(function(){});
+}
+
 function setHeroFilm(no){
   var s=SAMPLES[no];
   if(!s || !s.film) return;
   if(HV.no===no) return;
   var f=s.film;
+  heroDropWarm();
   HV.no=no;
   HV.hero.classList.add('is-film');
   HV.media.style.backgroundImage='url("'+f.poster+'")';
@@ -1247,6 +1288,13 @@ function heroBrandTo(ep, manual){
   HV.bar.hidden=true;
   heroSwapVideo(v.src, '', v.poster, v.w, v.h);
   hcSync();
+  /* pre-warm the NEXT brand cue while this one plays (EP.01 → EP.02 → INK → EP.01).
+     INK → EP.01 starts warming the moment INK begins, so EP.01 is already decoded at 0:00 when INK ends. */
+  var nxt=HERO_NEXT_EP[ep];
+  if(nxt){
+    if(ep==='ink') heroPrewarmBrand(nxt);
+    else setTimeout(function(){ if(HV.no===null && HV.ep===ep) heroPrewarmBrand(nxt); }, 1200);
+  }
   /* ── continuous BGM hand-over: ONE groove under EP.01 → EP.02 → INK (0 ms gap, no fade, vol 1) ── */
   if(!SND.on) return;
   var a=bgmEl(); if(!a) return;
@@ -1274,7 +1322,7 @@ if(HV.backBtn){
 }
 
 /* ── HERO SOUND (sound-first: unmuted autoplay on load → first gesture anywhere unlocks) ──
-   ALL THREE brand cues — EP.01 (0–18.79s) → EP.02 (18.79–34.83s) → INK (34.83–39.83s) — ride on ONE
+   ALL THREE brand cues — EP.01 (0–18.79s) → EP.02 (18.79–34.83s) → INK (34.83–40.33s) — ride on ONE
    continuous <audio id="heroBgm"> (deep minimal house, 45.1s loop): the hero <video> stays muted on those
    cues, and the groove never pauses, seeks or fades between them (0 ms gap).
    Only when INK finishes and the story loops back to EP.01 does #heroBgm gently fade out, rewind to 0:00
@@ -1289,7 +1337,7 @@ var SND = {on:false, user:null, locked:false, gen:0, armed:0, lastPlay:null};
    lastPlay: promise of the latest play() so an unlock can confirm it really started */
 var sndBtn = $('#soundBtn');
 var BGM_SPLIT = 18.79;            /* EP.01 ends at 18.79s on the BGM timeline → EP.02 continues from there */
-var BGM_INK = 34.83;              /* EP.02 ends at 18.79+16.04 = 34.83s → INK continues from there to 39.83s */
+var BGM_INK = 34.83;              /* EP.02 ends at 18.79+16.04 = 34.83s → INK (5.5s) continues from there to 40.33s */
 var BGM = {el:null, fade:null, gen:0};
 function bgmEl(){ if(!BGM.el) BGM.el=$('#heroBgm'); return BGM.el; }
 function bgmCancelFade(){ if(BGM.fade){ clearInterval(BGM.fade); BGM.fade=null; } }
@@ -1481,7 +1529,7 @@ document.addEventListener('visibilitychange', function(){
 var HERO_CUES = [
   {ep:'ep01'},
   {ep:'ep02'},
-  {ep:'ink'},                /* 3rd slot = original organic ink-into-water film (hero_ink_drop.mp4, 5.0s, silent) */
+  {ep:'ink'},                /* 3rd slot = INK v2: ink-into-water → 거친 붓칼 Ø → #EFEFE8 (hero_ink_drop.mp4 / _vert.mp4, 5.5s, silent) */
   {no:LATEST_REVEALED_NO}   /* 4th slot = manual only: latest revealed/sold piece (currently 001) */
 ];
 var HC_NEXT = [1, 2, 0, -1];
@@ -1539,7 +1587,7 @@ function hcArmTimer(){
   if(HC.timer){ clearTimeout(HC.timer); HC.timer=null; }
   HC.inkLast=-1; HC.inkStall=0; HC.inkRetry=0;
   if(HC.paused) return;
-  /* INK drop (5.000s): it hands back to EP.01 ONLY when its own clock reaches the last frame
+  /* INK (5.500s, ends on #EFEFE8 = EP.01 frame 0): it hands back to EP.01 ONLY when its own clock reaches the last frame
      (hcProgress gate + heroFilmEnded). This watchdog is a STALL guard only — while the film's clock
      keeps moving it stays quiet, so a slow start or a long buffer can never cut INK short. */
   if(HC.idx===2) hcInkWd();
@@ -1558,7 +1606,7 @@ function hcInkWd(){
 function heroFilmEnded(el){
   if(el!==HV.img || HC.paused) return;
   if(HC.idx===2 && HV.no===null && HV.ep==='ink'){
-    /* INK must play its full 5.000s: a premature 'ended' (some mobile engines fire it on a truncated
+    /* INK must play its full 5.500s: a premature 'ended' (some mobile engines fire it on a truncated
        buffer) is NOT allowed to cut the film short — nudge playback on from where it stopped and let
        the film's own clock decide. The stall watchdog in hcInkWd() is the last resort. */
     var d=el.duration, ct=el.currentTime||0;
@@ -1581,7 +1629,7 @@ function heroFilmBind(el){
 }
 function hcProgress(){
   var v=HV.img;
-  /* INK (3rd cue) → EP.01 only once the film's own clock reaches its true last frame (5.000s).
+  /* INK (3rd cue) → EP.01 only once the film's own clock reaches its true last frame (5.500s).
      No wall-clock timer, transition offset or premature 'ended' can end it early. */
   if(HC.idx===2 && HV.no===null && HV.ep==='ink' && !HC.paused && v){
     var inkDur=v.duration;
@@ -1888,6 +1936,8 @@ setCur('USD');
 })();
 hcInit();
 heroSyncVariant();
+/* warm EP.02 shortly after load so the first EP.01 → EP.02 hand-over is instant too */
+setTimeout(function(){ if(HV.no===null && HV.ep==='ep01') heroPrewarmBrand('ep02'); }, 2500);
 /* sound first: try unmuted autoplay now; if the browser blocks it, arm the first-gesture unlock */
 sndAttachUnlock();
 sndAutoStart();
