@@ -23,6 +23,8 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/Inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/Inter-latinext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:'Pretendard';font-style:normal;font-weight:45 930;font-display:swap;src:url('fonts/PretendardVariable.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/BarlowCondensed-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/BarlowCondensed-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 /* ── tokens ────────────────────────────────────────────── */
 :root{
@@ -39,6 +41,7 @@
   --gap:clamp(8px,1.05vw,14px);
   --display:'Space Grotesk','Inter',var(--kr),var(--jp),var(--zh);
   --sans:'Inter',var(--kr),var(--jp),var(--zh);
+  --stamp:'Barlow Condensed','Helvetica Neue',Arial,sans-serif;
   --kr:'Pretendard',sans-serif;
   --jp:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','YuGothic','Noto Sans JP','Noto Sans CJK JP','IPAGothic',sans-serif;
   --zh:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','Noto Sans CJK KR',sans-serif;
@@ -214,11 +217,15 @@ a{color:inherit;text-decoration:none;}
 .fr.secret:hover .fr-hint,.fr.secret:focus-visible .fr-hint{color:rgba(255,255,255,.72);}
 
 /* sealed pouch tiles — 98 unopened numbers share ONE brushed-aluminum pouch photo,
-   each number stamped top-centre inside the pouch right above the embossed Ø */
-.fr.pouch{padding:0;overflow:hidden;background:#ECEEE7;justify-content:flex-start;align-items:stretch;}
+   each number engraved bottom-right inside the foil inner panel, clear of the embossed Ø and crimped seam */
+.fr.pouch{padding:0;overflow:hidden;background:#ECEEE7;justify-content:flex-start;align-items:stretch;container-type:inline-size;}
 .fr.pouch .fr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;transition:transform .6s var(--ease);}
 .fr.pouch:hover .fr-img,.fr.pouch:focus-visible .fr-img{transform:scale(1.035);}
-.fr.pouch .fr-no{position:absolute;left:51.6%;top:24.5%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:500;font-size:clamp(8.5px,.8vw,12px);line-height:1;letter-spacing:.1em;padding-left:.1em;color:#4A4A4A;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.35);transition:none;pointer-events:none;}
+/* engraved foil stamp — Barlow Condensed ExtraBold in quotes, bottom-right inner panel */
+.fr.pouch .fr-no,.pouch-fig .pouch-no{position:absolute;left:auto;top:auto;right:26.8%;bottom:20.3%;transform:none;display:block;text-align:right;white-space:nowrap;font-family:var(--stamp);font-weight:800;line-height:.86;letter-spacing:.01em;padding:0 .02em .02em 0;font-variant-numeric:tabular-nums lining-nums;color:rgba(168,172,176,.36);text-shadow:-1px -1px 0 rgba(255,255,255,.68),1px 1px 1px rgba(45,48,52,.52),0 0 1px rgba(70,74,78,.28);pointer-events:none;-webkit-font-smoothing:antialiased;}
+.fr.pouch .fr-no .q,.pouch-fig .pouch-no .q{text-shadow:0 1px 0 rgba(255,255,255,.28);font-style:normal;opacity:.94;}
+.fr.pouch .fr-no{font-size:clamp(5px,9.2cqw,13px);transition:none;text-shadow:-.5px -.5px 0 rgba(255,255,255,.68),.5px .5px .5px rgba(45,48,52,.52),0 0 .5px rgba(70,74,78,.28);}
+.pouch-fig .pouch-no{font-size:clamp(16px,6.4cqw,34px);}
 .fr.pouch .fr-hint{position:absolute;left:0;right:0;bottom:4.2%;margin:0;text-align:center;font-size:clamp(6.5px,.55vw,8.5px);letter-spacing:.14em;color:rgba(10,10,10,.4);transition:color .28s ease;pointer-events:none;}
 .fr.pouch:hover .fr-hint,.fr.pouch:focus-visible .fr-hint{color:rgba(10,10,10,.78);}
 .fr.secret.pouch{background:#ECEEE7;border-color:var(--frame-dark);color:var(--ink);}
@@ -415,9 +422,8 @@ textarea.of-in{resize:vertical;min-height:42px;}
 .art-fact{margin-top:clamp(12px,1.4vw,18px);display:inline-flex;align-items:baseline;gap:.65em;font-family:var(--display);font-weight:400;font-size:clamp(17px,1.65vw,24px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink);}
 .art-fact i{font-style:normal;color:var(--gray);font-weight:300;}
 /* sealed-tile preview modal — the same aluminum pouch, enlarged, with crisp number */
-.pouch-fig{position:relative;display:block;width:100%;max-width:calc((100vh - 220px) * .8);max-width:calc((100svh - 220px) * .8);aspect-ratio:4/5;overflow:hidden;background:#ECEEE7;}
+.pouch-fig{position:relative;display:block;width:100%;max-width:calc((100vh - 220px) * .8);max-width:calc((100svh - 220px) * .8);aspect-ratio:4/5;overflow:hidden;background:#ECEEE7;container-type:inline-size;}
 .pouch-fig img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center center;display:block;}
-.pouch-fig .pouch-no{position:absolute;left:51.6%;top:24.5%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:500;font-size:clamp(18px,2.7vw,36px);line-height:1;letter-spacing:.1em;padding-left:.1em;color:#4A4A4A;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.35);pointer-events:none;}
 
 .c-nav{position:sticky;bottom:0;z-index:5;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);}
 .curtain.secret .c-nav{background:var(--ink);border-top-color:rgba(255,255,255,.22);}
@@ -768,6 +774,9 @@ var X_SVG='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-wid
 var NE_SVG='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg>';
 
 /* ── MATRIX ───────────────────────────────────────────── */
+var QUOTE_PALETTE=['#D12B2B','#1B4DFF','#141414','#9ED800','#E85D04','#6C2BD9','#009E60','#D6336C','#0891B2','#D97706','#3B82F6','#4B5563'];
+function quoteColor(no){return QUOTE_PALETTE[(no*5)%QUOTE_PALETTE.length];}
+function stampHTML(no){var qc=quoteColor(no);return '<span class="q" style="color:'+qc+'">&quot;</span>NO.'+pad3(no)+'<span class="q" style="color:'+qc+'">&quot;</span>';}
 function frameBtn(no,kind){
   var hint=hintOf(no), sz=sizeOf(no);
   var lab=tileLabel(no, kind);
@@ -780,7 +789,7 @@ function frameBtn(no,kind){
   }
   return '<button class="fr pouch '+kind+'" type="button" data-no="'+no+'" data-kind="'+kind+'" aria-label="'+esc(lab)+'">'+
     '<img class="fr-img" src="assets/index_pouch_sealed.jpg?v=1" alt="" width="640" height="800" loading="lazy" decoding="async" draggable="false">'+
-    '<span class="fr-no">'+pad3(no)+'</span><span class="fr-hint">'+esc(hint)+'</span></button>';
+    '<span class="fr-no">'+stampHTML(no)+'</span><span class="fr-hint">'+esc(hint)+'</span></button>';
 }
 
 function buildMatrix(){
@@ -878,7 +887,7 @@ function lockedHTML(no){
   h+=cTopHTML(no);
   h+='<div class="c-body c-art">';
   h+='<div class="art-fig-wrap c-stag" style="--i:1">';
-  h+='<figure class="art-fig pouch-fig" id="figPouch"><img src="assets/index_pouch_sealed.jpg?v=1" alt="Ø '+pad3(no)+' — '+esc(t('sealed'))+'" width="640" height="800" draggable="false"><span class="pouch-no" aria-hidden="true">'+pad3(no)+'</span></figure>';
+  h+='<figure class="art-fig pouch-fig" id="figPouch"><img src="assets/index_pouch_sealed.jpg?v=1" alt="Ø '+pad3(no)+' — '+esc(t('sealed'))+'" width="640" height="800" draggable="false"><span class="pouch-no" aria-hidden="true">'+stampHTML(no)+'</span></figure>';
   h+='</div>';
   h+='<div class="art-info">';
   h+='<span class="art-no c-stag" style="--i:1">'+pad3(no)+' / 100</span>';
