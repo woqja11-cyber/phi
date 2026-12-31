@@ -499,7 +499,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_poster.jpg" width="1280" height="720" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_poster.jpg?v=2" width="1280" height="720" aria-hidden="true" disablepictureinpicture><source src="assets/hero_loop.mp4?v=2" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap">
@@ -1068,8 +1068,8 @@ var HV = {
   no:null,
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_loop.mp4',
-  DEFAULT_POSTER:'assets/hero_poster.jpg'
+  DEFAULT_SRC:'assets/hero_loop.mp4?v=2',
+  DEFAULT_POSTER:'assets/hero_poster.jpg?v=2'
 };
 
 function heroSwapVideo(src, alt, poster){
