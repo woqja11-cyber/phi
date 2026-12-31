@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ø — 001~100">
 <meta property="og:description" content="001 — 100">
-<meta property="og:image" content="assets/hero_ep01_poster.jpg">
+<meta property="og:image" content="assets/hero_ep02_poster.jpg?v=1">
 <style>
 /* ── fonts ─────────────────────────────────────────────── */
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/SpaceGrotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -125,6 +125,17 @@ a{color:inherit;text-decoration:none;}
 .hero-cue.on.run .hc-bar{animation:cueFill var(--dur,5000ms) linear forwards;}
 @keyframes cueFill{from{opacity:.85;transform:scaleX(0);}to{opacity:.85;transform:scaleX(1);}}
 .hero-cue:active{opacity:.6;}
+/* hero control row: cues left · frosted-glass SOUND chip right */
+.hero-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 4px;}
+.hero-ctl .hero-cues{padding:0;min-width:0;}
+.snd{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:30px;padding:0 10px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;font-family:var(--sans);font-weight:600;font-size:9.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;transform:translate3d(0,4px,0);transition:opacity .55s var(--ease),transform .55s var(--ease),background-color .25s ease;}
+.snd.in{opacity:1;transform:none;}
+.snd:hover,.snd:focus-visible{background:rgba(255,255,255,.82);}
+.snd:active{transform:scale(.97);}
+.snd svg{width:13px;height:13px;display:block;flex:none;}
+.snd .si-on{display:none;}
+.snd[aria-pressed="true"] .si-on{display:block;}
+.snd[aria-pressed="true"] .si-off{display:none;}
 .hero-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ink);font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
 .hf-r{display:inline-flex;align-items:center;gap:8px;}
 .hf-r svg{width:12px;height:18px;display:block;animation:scrollNudge 1.8s ease-in-out infinite;}
@@ -197,6 +208,19 @@ a{color:inherit;text-decoration:none;}
 .fr.secret:hover,.fr.secret:focus-visible{border-color:#FFFFFF;}
 .fr.secret:hover .fr-hint,.fr.secret:focus-visible .fr-hint{color:rgba(255,255,255,.72);}
 
+/* sealed pouch tiles — 98 unopened numbers share ONE brushed-aluminum pouch photo,
+   each number stamped top-centre inside the pouch right above the embossed Ø */
+.fr.pouch{padding:0;overflow:hidden;background:#ECEEE7;justify-content:flex-start;align-items:stretch;}
+.fr.pouch .fr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;transition:transform .6s var(--ease);}
+.fr.pouch:hover .fr-img,.fr.pouch:focus-visible .fr-img{transform:scale(1.035);}
+.fr.pouch .fr-no{position:absolute;left:51.6%;top:24.5%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:500;font-size:clamp(8.5px,.8vw,12px);line-height:1;letter-spacing:.1em;padding-left:.1em;color:#4A4A4A;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.35);transition:none;pointer-events:none;}
+.fr.pouch .fr-hint{position:absolute;left:0;right:0;bottom:4.2%;margin:0;text-align:center;font-size:clamp(6.5px,.55vw,8.5px);letter-spacing:.14em;color:rgba(10,10,10,.4);transition:color .28s ease;pointer-events:none;}
+.fr.pouch:hover .fr-hint,.fr.pouch:focus-visible .fr-hint{color:rgba(10,10,10,.78);}
+.fr.secret.pouch{background:#ECEEE7;border-color:var(--frame-dark);color:var(--ink);}
+.fr.secret.pouch .fr-hint{color:rgba(10,10,10,.4);}
+.fr.secret.pouch:hover,.fr.secret.pouch:focus-visible{border-color:#FFFFFF;}
+.fr.secret.pouch:hover .fr-hint,.fr.secret.pouch:focus-visible .fr-hint{color:rgba(10,10,10,.78);}
+
 /* ── footer ────────────────────────────────────────────── */
 .foot{border-top:1px solid var(--line);margin-top:clamp(100px,14vh,180px);}
 .foot-in{max-width:var(--max);margin:0 auto;padding:clamp(22px,3.4vh,34px) var(--pad) calc(clamp(22px,3.4vh,34px) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;}
@@ -237,6 +261,8 @@ a.fine-dm:hover{opacity:.55;}
 .c-fact i{font-style:normal;color:var(--gray);font-weight:300;}
 .curtain.secret .c-fact{color:#fff;}
 .curtain.secret .c-fact i{color:rgba(255,255,255,.45);}
+.curtain.secret .art-no,.curtain.secret .art-title,.curtain.secret .art-state,.curtain.secret .art-fact{color:#fff;}
+.curtain.secret .art-fact i{color:rgba(255,255,255,.45);}
 .c-dm{margin-top:clamp(20px,2.4vw,34px);display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background-color .25s ease,color .25s ease,opacity .25s ease;}
 .c-dm svg{width:11px;height:11px;display:block;}
 .c-dm:hover,.c-dm:focus-visible{background:var(--ink);color:#fff;}
@@ -246,7 +272,7 @@ a.fine-dm:hover{opacity:.55;}
 
 /* ── order request (ACQUIRE) ───────────────────────────── */
 .c-order{display:none;padding:clamp(12px,2.2vh,26px) 0 clamp(18px,2.6vh,34px);}
-.curtain[data-view="order"] .c-locked{display:none;}
+.curtain[data-view="order"] .c-locked,.curtain[data-view="order"] .c-art{display:none;}
 .curtain[data-view="order"] .c-order{display:block;animation:ofIn .5s var(--ease) both;}
 .curtain[data-view="order"] .c-nav{display:none;}
 @keyframes ofIn{from{opacity:0;transform:translate3d(28px,0,0);}to{opacity:1;transform:none;}}
@@ -300,10 +326,11 @@ textarea.of-in{resize:vertical;min-height:42px;}
 .curtain.secret .of-btn.solid:hover,.curtain.secret .of-btn.solid:focus-visible{background:transparent;color:#fff;}
 
 /* ── HOW TO BUY (6 languages) ───────────────────────────── */
-.how{position:fixed;inset:0;z-index:110;background:var(--bg);color:var(--ink);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility 0s linear .45s;}
+.how{position:fixed;inset:0;z-index:110;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(20,20,18,.35),0 1px 0 rgba(255,255,255,.9) inset;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--ease),visibility 0s linear .45s;}
 .how.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s var(--ease),visibility 0s;}
-.how-in{max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));}
-.how-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--bg);border-bottom:1px solid var(--line);}
+.how-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.how-in{max-width:var(--max);margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));}
+.how-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;background:rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.7);}
 .how-top-l{display:flex;align-items:center;gap:12px;min-width:0;}
 .how-kicker{font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;}
 .how-top-r{display:flex;align-items:center;gap:clamp(8px,1.6vw,22px);}
@@ -382,6 +409,10 @@ textarea.of-in{resize:vertical;min-height:42px;}
 .art-state{margin-top:clamp(14px,1.6vw,22px);display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:clamp(11px,1.05vw,14px);line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);}
 .art-fact{margin-top:clamp(12px,1.4vw,18px);display:inline-flex;align-items:baseline;gap:.65em;font-family:var(--display);font-weight:400;font-size:clamp(17px,1.65vw,24px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink);}
 .art-fact i{font-style:normal;color:var(--gray);font-weight:300;}
+/* sealed-tile preview modal — the same aluminum pouch, enlarged, with crisp number */
+.pouch-fig{position:relative;display:block;width:100%;max-width:calc((100vh - 220px) * .8);max-width:calc((100svh - 220px) * .8);aspect-ratio:4/5;overflow:hidden;background:#ECEEE7;}
+.pouch-fig img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center center;display:block;}
+.pouch-fig .pouch-no{position:absolute;left:51.6%;top:24.5%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:500;font-size:clamp(18px,2.7vw,36px);line-height:1;letter-spacing:.1em;padding-left:.1em;color:#4A4A4A;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.35);pointer-events:none;}
 
 .c-nav{position:sticky;bottom:0;z-index:5;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);}
 .curtain.secret .c-nav{background:var(--ink);border-top-color:rgba(255,255,255,.22);}
@@ -434,8 +465,11 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .top-mark img{height:13px;}
   .top-mark{min-width:26px;}
   .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
+  .hero-ctl{gap:6px;}
   .hero-cues{gap:0;}
   .hero-cue{font-size:10px;letter-spacing:.1em;padding-right:10px;}
+  .snd{font-size:9px;letter-spacing:.1em;padding:0 8px;gap:5px;min-height:28px;}
+  .snd svg{width:12px;height:12px;}
   .hero-now{font-size:10px;letter-spacing:.1em;}
   .hero.is-film .hero-in{padding-bottom:250px;}
   .hero.is-film .hero-in::before{top:calc(50% - 70px);}
@@ -499,7 +533,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
   <!-- ── HERO FILM ──────────────────────────────────────── -->
   <section class="hero" id="hero" aria-label="Ø — 001~100">
     <div class="hero-media" id="heroMedia">
-      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=1" type="video/mp4"></video>
+      <video id="heroFilm" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero_ep02_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep02_vert.mp4?v=1" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep02.mp4?v=1" type="video/mp4"></video>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -509,10 +543,18 @@ textarea.of-in{resize:vertical;min-height:42px;}
         <span class="hn-l"><i class="dot" aria-hidden="true"></i><span id="heroNowTxt">NO.001</span></span>
         <button class="hn-btn" type="button" id="heroBack" aria-label="Ø"><span aria-hidden="true">×</span> Ø</button>
       </div>
-      <div class="hero-cues" id="heroCues" role="tablist" aria-label="FILM">
-        <button class="hero-cue on" type="button" role="tab" aria-selected="true" data-cue="0" aria-label="Ø"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">00</span><i class="hc-bar" aria-hidden="true"></i></button>
-        <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="1" aria-label="NO.001"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">001</span><i class="hc-bar" aria-hidden="true"></i></button>
-        <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="2" aria-label="NO.023"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">023</span><i class="hc-bar" aria-hidden="true"></i></button>
+      <div class="hero-ctl">
+        <div class="hero-cues" id="heroCues" role="tablist" aria-label="FILM">
+          <button class="hero-cue on" type="button" role="tab" aria-selected="true" data-cue="0" aria-label="Ø EP.02"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.02</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="1" aria-label="Ø EP.01"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">EP.01</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="2" aria-label="NO.001"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">001</span><i class="hc-bar" aria-hidden="true"></i></button>
+          <button class="hero-cue" type="button" role="tab" aria-selected="false" data-cue="3" aria-label="NO.023"><i class="hc-dot" aria-hidden="true"></i><span class="hc-t">023</span><i class="hc-bar" aria-hidden="true"></i></button>
+        </div>
+        <button class="snd" id="soundBtn" type="button" aria-pressed="false" aria-label="SOUND ON" title="SOUND ON">
+          <svg class="si-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.1h2.3L7.6 3.6v8.8L4.5 9.9H2.2z"/><path d="M10.4 5.8l3.4 4.4M13.8 5.8l-3.4 4.4"/></svg>
+          <svg class="si-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.1h2.3L7.6 3.6v8.8L4.5 9.9H2.2z"/><path d="M10.2 5.6c.9.9.9 3.9 0 4.8M12.2 3.9c1.9 2 1.9 6.2 0 8.2"/></svg>
+          <span class="snd-t" id="soundTxt">SOUND ON</span>
+        </button>
       </div>
       <div class="hero-foot">
         <span>001 — 100</span>
@@ -558,17 +600,19 @@ textarea.of-in{resize:vertical;min-height:42px;}
 
 <!-- ── HOW TO BUY (EN / KR / JP / ZH / FR / ES) ─────────── -->
 <div class="how" id="how" role="dialog" aria-modal="true" aria-hidden="true" aria-label="HOW TO BUY">
-  <div class="how-in">
-    <div class="how-top">
-      <div class="how-top-l"><img class="c-mark" src="assets/phi_mark_ink.png" alt="" aria-hidden="true"><span class="how-kicker">HOW TO BUY</span></div>
-      <div class="how-top-r">
-        <div class="how-tabs" role="tablist" aria-label="LANGUAGE">
-          <button class="how-tab on" type="button" role="tab" aria-selected="true" data-lang="EN">EN</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="KR">KR</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="JP">JP</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="ZH">ZH</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="FR">FR</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="ES">ES</button>
-        </div>
-        <button class="how-close" type="button" id="howClose" aria-label="CLOSE"><span class="hc-lbl">CLOSE</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="how-top">
+    <div class="how-top-l"><img class="c-mark" src="assets/phi_mark_ink.png" alt="" aria-hidden="true"><span class="how-kicker">HOW TO BUY</span></div>
+    <div class="how-top-r">
+      <div class="how-tabs" role="tablist" aria-label="LANGUAGE">
+        <button class="how-tab on" type="button" role="tab" aria-selected="true" data-lang="EN">EN</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="KR">KR</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="JP">JP</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="ZH">ZH</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="FR">FR</button><span class="how-tsep" aria-hidden="true">/</span><button class="how-tab" type="button" role="tab" aria-selected="false" data-lang="ES">ES</button>
       </div>
+      <button class="how-close" type="button" id="howClose" aria-label="CLOSE"><span class="hc-lbl">CLOSE</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
     </div>
-    <div class="how-body" id="howBody" data-lang="EN"></div>
+  </div>
+  <div class="how-scroll" id="howScroll">
+    <div class="how-in">
+      <div class="how-body" id="howBody" data-lang="EN"></div>
+    </div>
   </div>
 </div>
 
@@ -632,12 +676,12 @@ var LANGS=['EN','KR','JP','ZH','FR','ES'];
 var LANG_ATTR={EN:'en',KR:'ko',JP:'ja',ZH:'zh-Hans',FR:'fr',ES:'es'};
 var LANG_KEY='phi.lang';
 var UI={
-  EN:{how:'HOW TO BUY',scroll:'SCROLL',index:'INDEX',all:'ALL',open:'SOLD',sealed:'SEALED',soldOpen:'SOLD · REVEALED',priv:'PRIVATE',art:'ARTWORK',film:'FILM',heroMaking:'MAKING FILM',heroInk:'INK FILM',close:'CLOSE',prev:'PREV',next:'NEXT',back:'BACK',acquire:'ACQUIRE',inquire:'INQUIRE',fName:'NAME',fContact:'EMAIL / IG HANDLE',fPhone:'PHONE',fCountry:'COUNTRY',fAddress:'ADDRESS',fPostal:'POSTAL CODE',fNote:'NOTE',optional:'OPTIONAL',req:'REQUIRED',reqToast:'REQUIRED FIELDS',copyOrder:'COPY ORDER',sendDm:'SEND VIA DM',copied:'COPIED',copyFailed:'COPY FAILED',copiedDm:'COPIED — SEND IN DM',orderHead:'Ø — ORDER REQUEST',orderNote:'ORDER REQUEST · NO AUTO-CHARGE',size:'SIZE',price:'PRICE',shipping:'SHIPPING',noAuto:'NO AUTO-CHARGE',lang:'LANGUAGE',cur:'CURRENCY'},
-  KR:{how:'구매 방법',scroll:'스크롤',index:'인덱스',all:'전체',open:'판매',sealed:'봉인',soldOpen:'판매 완료 · 공개',priv:'비공개',art:'작품',film:'필름',heroMaking:'메이킹 필름',heroInk:'잉크 필름',close:'닫기',prev:'이전',next:'다음',back:'뒤로',acquire:'주문 신청',inquire:'문의',fName:'이름',fContact:'이메일 / IG 아이디',fPhone:'전화',fCountry:'국가',fAddress:'주소',fPostal:'우편번호',fNote:'메모',optional:'선택',req:'필수',reqToast:'필수 항목',copyOrder:'주문서 복사',sendDm:'DM으로 보내기',copied:'복사됨',copyFailed:'복사 실패',copiedDm:'복사됨 — DM으로 보내세요',orderHead:'Ø — 주문 신청',orderNote:'주문 신청 · 자동 결제 없음',size:'치수',price:'가격',shipping:'배송',noAuto:'자동 결제 없음',lang:'언어',cur:'통화'},
-  JP:{how:'購入方法',scroll:'スクロール',index:'インデックス',all:'すべて',open:'公開',sealed:'封印',soldOpen:'販売済 · 公開',priv:'非公開',art:'作品',film:'フィルム',heroMaking:'メイキング・フィルム',heroInk:'インク・フィルム',close:'閉じる',prev:'前へ',next:'次へ',back:'戻る',acquire:'注文申込',inquire:'問い合わせ',fName:'お名前',fContact:'メール / IG アカウント',fPhone:'電話番号',fCountry:'国',fAddress:'住所',fPostal:'郵便番号',fNote:'メモ',optional:'任意',req:'必須',reqToast:'必須項目',copyOrder:'注文をコピー',sendDm:'DMで送信',copied:'コピーしました',copyFailed:'コピー失敗',copiedDm:'コピー済 — DMで送信',orderHead:'Ø — 注文リクエスト',orderNote:'注文リクエスト · 自動課金なし',size:'サイズ',price:'価格',shipping:'配送',noAuto:'自動課金なし',lang:'言語',cur:'通貨'},
-  ZH:{how:'购买方式',scroll:'滚动',index:'索引',all:'全部',open:'已售',sealed:'封存',soldOpen:'已售 · 公开',priv:'非公开',art:'作品',film:'影像',heroMaking:'制作影像',heroInk:'水墨影像',close:'关闭',prev:'上一件',next:'下一件',back:'返回',acquire:'提交订单',inquire:'咨询',fName:'姓名',fContact:'邮箱 / IG 账号',fPhone:'电话',fCountry:'国家',fAddress:'地址',fPostal:'邮编',fNote:'备注',optional:'选填',req:'必填',reqToast:'必填项目',copyOrder:'复制订单',sendDm:'通过 DM 发送',copied:'已复制',copyFailed:'复制失败',copiedDm:'已复制 — 通过 DM 发送',orderHead:'Ø — 订单请求',orderNote:'订单请求 · 不自动扣款',size:'尺寸',price:'价格',shipping:'配送',noAuto:'不自动扣款',lang:'语言',cur:'货币'},
-  FR:{how:'ACHETER',scroll:'DÉFILER',index:'INDEX',all:'TOUT',open:'VENDU',sealed:'SCELLÉ',soldOpen:'VENDU · RÉVÉLÉ',priv:'PRIVÉ',art:'ŒUVRE',film:'FILM',heroMaking:'MAKING OF',heroInk:'FILM ENCRE',close:'FERMER',prev:'PRÉC.',next:'SUIV.',back:'RETOUR',acquire:'COMMANDER',inquire:'DEMANDER',fName:'NOM',fContact:'E-MAIL / PSEUDO IG',fPhone:'TÉLÉPHONE',fCountry:'PAYS',fAddress:'ADRESSE',fPostal:'CODE POSTAL',fNote:'NOTE',optional:'FACULTATIF',req:'REQUIS',reqToast:'CHAMPS REQUIS',copyOrder:'COPIER LA DEMANDE',sendDm:'ENVOYER PAR DM',copied:'COPIÉ',copyFailed:'ÉCHEC DE COPIE',copiedDm:'COPIÉ — ENVOYER EN DM',orderHead:'Ø — DEMANDE DE COMMANDE',orderNote:'DEMANDE DE COMMANDE · AUCUN PRÉLÈVEMENT AUTOMATIQUE',size:'TAILLE',price:'PRIX',shipping:'LIVRAISON',noAuto:'AUCUN PRÉLÈVEMENT',lang:'LANGUE',cur:'DEVISE'},
-  ES:{how:'COMPRAR',scroll:'DESPLAZAR',index:'ÍNDICE',all:'TODO',open:'VEND.',sealed:'SELLADO',soldOpen:'VENDIDO · REVELADO',priv:'PRIVADO',art:'OBRA',film:'PELÍCULA',heroMaking:'MAKING OF',heroInk:'PELÍCULA DE TINTA',close:'CERRAR',prev:'ANT.',next:'SIG.',back:'VOLVER',acquire:'SOLICITAR',inquire:'CONSULTAR',fName:'NOMBRE',fContact:'EMAIL / USUARIO IG',fPhone:'TELÉFONO',fCountry:'PAÍS',fAddress:'DIRECCIÓN',fPostal:'CÓDIGO POSTAL',fNote:'NOTA',optional:'OPCIONAL',req:'OBLIGATORIO',reqToast:'CAMPOS OBLIGATORIOS',copyOrder:'COPIAR PEDIDO',sendDm:'ENVIAR POR DM',copied:'COPIADO',copyFailed:'ERROR AL COPIAR',copiedDm:'COPIADO — ENVIAR POR DM',orderHead:'Ø — SOLICITUD DE PEDIDO',orderNote:'SOLICITUD DE PEDIDO · SIN CARGO AUTOMÁTICO',size:'TAMAÑO',price:'PRECIO',shipping:'ENVÍO',noAuto:'SIN CARGO AUTOMÁTICO',lang:'IDIOMA',cur:'MONEDA'}
+  EN:{how:'HOW TO BUY',scroll:'SCROLL',index:'INDEX',all:'ALL',open:'SOLD',sealed:'SEALED',soldOpen:'SOLD · REVEALED',priv:'PRIVATE',art:'ARTWORK',film:'FILM',heroMaking:'MAKING FILM',heroInk:'INK FILM',close:'CLOSE',prev:'PREV',next:'NEXT',back:'BACK',acquire:'ACQUIRE',inquire:'INQUIRE',fName:'NAME',fContact:'EMAIL / IG HANDLE',fPhone:'PHONE',fCountry:'COUNTRY',fAddress:'ADDRESS',fPostal:'POSTAL CODE',fNote:'NOTE',optional:'OPTIONAL',req:'REQUIRED',reqToast:'REQUIRED FIELDS',copyOrder:'COPY ORDER',sendDm:'SEND VIA DM',copied:'COPIED',copyFailed:'COPY FAILED',copiedDm:'COPIED — SEND IN DM',orderHead:'Ø — ORDER REQUEST',orderNote:'ORDER REQUEST · NO AUTO-CHARGE',size:'SIZE',price:'PRICE',shipping:'SHIPPING',noAuto:'NO AUTO-CHARGE',soundOn:'SOUND ON',soundOff:'SOUND OFF',lang:'LANGUAGE',cur:'CURRENCY'},
+  KR:{how:'구매 방법',scroll:'스크롤',index:'인덱스',all:'전체',open:'판매',sealed:'봉인',soldOpen:'판매 완료 · 공개',priv:'비공개',art:'작품',film:'필름',heroMaking:'메이킹 필름',heroInk:'잉크 필름',close:'닫기',prev:'이전',next:'다음',back:'뒤로',acquire:'주문 신청',inquire:'문의',fName:'이름',fContact:'이메일 / IG 아이디',fPhone:'전화',fCountry:'국가',fAddress:'주소',fPostal:'우편번호',fNote:'메모',optional:'선택',req:'필수',reqToast:'필수 항목',copyOrder:'주문서 복사',sendDm:'DM으로 보내기',copied:'복사됨',copyFailed:'복사 실패',copiedDm:'복사됨 — DM으로 보내세요',orderHead:'Ø — 주문 신청',orderNote:'주문 신청 · 자동 결제 없음',size:'치수',price:'가격',shipping:'배송',noAuto:'자동 결제 없음',soundOn:'소리 켜기',soundOff:'소리 끄기',lang:'언어',cur:'통화'},
+  JP:{how:'購入方法',scroll:'スクロール',index:'インデックス',all:'すべて',open:'公開',sealed:'封印',soldOpen:'販売済 · 公開',priv:'非公開',art:'作品',film:'フィルム',heroMaking:'メイキング・フィルム',heroInk:'インク・フィルム',close:'閉じる',prev:'前へ',next:'次へ',back:'戻る',acquire:'注文申込',inquire:'問い合わせ',fName:'お名前',fContact:'メール / IG アカウント',fPhone:'電話番号',fCountry:'国',fAddress:'住所',fPostal:'郵便番号',fNote:'メモ',optional:'任意',req:'必須',reqToast:'必須項目',copyOrder:'注文をコピー',sendDm:'DMで送信',copied:'コピーしました',copyFailed:'コピー失敗',copiedDm:'コピー済 — DMで送信',orderHead:'Ø — 注文リクエスト',orderNote:'注文リクエスト · 自動課金なし',size:'サイズ',price:'価格',shipping:'配送',noAuto:'自動課金なし',soundOn:'サウンド ON',soundOff:'サウンド OFF',lang:'言語',cur:'通貨'},
+  ZH:{how:'购买方式',scroll:'滚动',index:'索引',all:'全部',open:'已售',sealed:'封存',soldOpen:'已售 · 公开',priv:'非公开',art:'作品',film:'影像',heroMaking:'制作影像',heroInk:'水墨影像',close:'关闭',prev:'上一件',next:'下一件',back:'返回',acquire:'提交订单',inquire:'咨询',fName:'姓名',fContact:'邮箱 / IG 账号',fPhone:'电话',fCountry:'国家',fAddress:'地址',fPostal:'邮编',fNote:'备注',optional:'选填',req:'必填',reqToast:'必填项目',copyOrder:'复制订单',sendDm:'通过 DM 发送',copied:'已复制',copyFailed:'复制失败',copiedDm:'已复制 — 通过 DM 发送',orderHead:'Ø — 订单请求',orderNote:'订单请求 · 不自动扣款',size:'尺寸',price:'价格',shipping:'配送',noAuto:'不自动扣款',soundOn:'声音 开',soundOff:'声音 关',lang:'语言',cur:'货币'},
+  FR:{how:'ACHETER',scroll:'DÉFILER',index:'INDEX',all:'TOUT',open:'VENDU',sealed:'SCELLÉ',soldOpen:'VENDU · RÉVÉLÉ',priv:'PRIVÉ',art:'ŒUVRE',film:'FILM',heroMaking:'MAKING OF',heroInk:'FILM ENCRE',close:'FERMER',prev:'PRÉC.',next:'SUIV.',back:'RETOUR',acquire:'COMMANDER',inquire:'DEMANDER',fName:'NOM',fContact:'E-MAIL / PSEUDO IG',fPhone:'TÉLÉPHONE',fCountry:'PAYS',fAddress:'ADRESSE',fPostal:'CODE POSTAL',fNote:'NOTE',optional:'FACULTATIF',req:'REQUIS',reqToast:'CHAMPS REQUIS',copyOrder:'COPIER LA DEMANDE',sendDm:'ENVOYER PAR DM',copied:'COPIÉ',copyFailed:'ÉCHEC DE COPIE',copiedDm:'COPIÉ — ENVOYER EN DM',orderHead:'Ø — DEMANDE DE COMMANDE',orderNote:'DEMANDE DE COMMANDE · AUCUN PRÉLÈVEMENT AUTOMATIQUE',size:'TAILLE',price:'PRIX',shipping:'LIVRAISON',noAuto:'AUCUN PRÉLÈVEMENT',soundOn:'SON ON',soundOff:'SON OFF',lang:'LANGUE',cur:'DEVISE'},
+  ES:{how:'COMPRAR',scroll:'DESPLAZAR',index:'ÍNDICE',all:'TODO',open:'VEND.',sealed:'SELLADO',soldOpen:'VENDIDO · REVELADO',priv:'PRIVADO',art:'OBRA',film:'PELÍCULA',heroMaking:'MAKING OF',heroInk:'PELÍCULA DE TINTA',close:'CERRAR',prev:'ANT.',next:'SIG.',back:'VOLVER',acquire:'SOLICITAR',inquire:'CONSULTAR',fName:'NOMBRE',fContact:'EMAIL / USUARIO IG',fPhone:'TELÉFONO',fCountry:'PAÍS',fAddress:'DIRECCIÓN',fPostal:'CÓDIGO POSTAL',fNote:'NOTA',optional:'OPCIONAL',req:'OBLIGATORIO',reqToast:'CAMPOS OBLIGATORIOS',copyOrder:'COPIAR PEDIDO',sendDm:'ENVIAR POR DM',copied:'COPIADO',copyFailed:'ERROR AL COPIAR',copiedDm:'COPIADO — ENVIAR POR DM',orderHead:'Ø — SOLICITUD DE PEDIDO',orderNote:'SOLICITUD DE PEDIDO · SIN CARGO AUTOMÁTICO',size:'TAMAÑO',price:'PRECIO',shipping:'ENVÍO',noAuto:'SIN CARGO AUTOMÁTICO',soundOn:'SONIDO ON',soundOff:'SONIDO OFF',lang:'IDIOMA',cur:'MONEDA'}
 };
 function t(k){ var d=UI[state.lang]||UI.EN; return (d[k]!=null) ? d[k] : UI.EN[k]; }
 function countText(o,left){
@@ -678,6 +722,7 @@ function relabelStatic(){
   el=$('#glassClose'); if(el) el.setAttribute('aria-label', t('close'));
   el=$('#langBtn'); if(el) el.setAttribute('aria-label', t('lang')+' / '+t('cur'));
   syncGlass();
+  sndSyncUI();
   relabelMatrix();
   if(HV.no!==null && HV.txt) HV.txt.textContent='NO.'+pad3(HV.no)+' '+(HV.no===23?t('heroInk'):t('heroMaking'));
 }
@@ -720,7 +765,8 @@ function frameBtn(no,kind){
       '<span class="fr-cap"><span class="fr-no">'+pad3(no)+'<i class="dot" aria-hidden="true"></i></span><span class="fr-hint">'+esc(hint)+'</span></span>'+
       '</button>';
   }
-  return '<button class="fr '+kind+'" type="button" data-no="'+no+'" data-kind="'+kind+'" aria-label="'+esc(lab)+'">'+
+  return '<button class="fr pouch '+kind+'" type="button" data-no="'+no+'" data-kind="'+kind+'" aria-label="'+esc(lab)+'">'+
+    '<img class="fr-img" src="assets/index_pouch_sealed.jpg?v=1" alt="" width="640" height="800" loading="lazy" decoding="async" draggable="false">'+
     '<span class="fr-no">'+pad3(no)+'</span><span class="fr-hint">'+esc(hint)+'</span></button>';
 }
 
@@ -817,17 +863,19 @@ function lockedHTML(no){
   var hint=hintOf(no), sz=sizeOf(no);
   var h='<div class="c-inner">';
   h+=cTopHTML(no);
-  h+='<div class="c-body c-locked">';
-  h+='<div class="c-no c-stag" style="--i:0">'+pad3(no)+'</div>';
-  h+='<div class="c-info c-stag" style="--i:1">';
-  h+='<span class="c-state">'+esc(t('sealed'))+'</span>';
-  h+='<h3 class="c-title">'+esc(hint)+'</h3>';
-  h+='<p class="c-fact">'+factHTML(sz)+'</p>';
-  h+='<button class="c-dm" type="button" data-acquire>'+esc(no>=91?t('inquire'):t('acquire'))+' '+ARROW_R+'</button>';
+  h+='<div class="c-body c-art">';
+  h+='<div class="art-fig-wrap c-stag" style="--i:1">';
+  h+='<figure class="art-fig pouch-fig" id="figPouch"><img src="assets/index_pouch_sealed.jpg?v=1" alt="Ø '+pad3(no)+' — '+esc(t('sealed'))+'" width="640" height="800" draggable="false"><span class="pouch-no" aria-hidden="true">'+pad3(no)+'</span></figure>';
   h+='</div>';
-  h+='</div>';
+  h+='<div class="art-info">';
+  h+='<span class="art-no c-stag" style="--i:1">'+pad3(no)+' / 100</span>';
+  h+='<h3 class="art-title c-stag" style="--i:2">'+esc(hint)+'</h3>';
+  h+='<span class="art-state c-stag" style="--i:2"><i class="dot" aria-hidden="true"></i>'+esc(t('sealed'))+'</span>';
+  h+='<p class="art-fact c-stag" style="--i:2">'+factHTML(sz)+'</p>';
+  h+='<button class="c-dm c-stag" style="--i:3" type="button" data-acquire>'+esc(no>=91?t('inquire'):t('acquire'))+' '+ARROW_R+'</button>';
+  h+='</div></div>';
   h+=orderHTML(no);
-  h+='<div class="c-stag" style="--i:2">'+cNavHTML(no)+'</div>';
+  h+='<div class="c-stag" style="--i:3">'+cNavHTML(no)+'</div>';
   h+='</div>';
   return h;
 }
@@ -1063,20 +1111,27 @@ function closeCurtain(){
 
 /* ── HERO FILM ────────────────────────────────────────── */
 var HV = {
-  no:null,
+  no:null, ep:'ep02',
   hero:$('#hero'), media:$('#heroMedia'), img:$('#heroFilm'),
   bar:$('#heroNow'), txt:$('#heroNowTxt'), backBtn:$('#heroBack'),
-  DEFAULT_SRC:'assets/hero_ep01.mp4?v=1',
-  DEFAULT_POSTER:'assets/hero_ep01_poster.jpg?v=1'
+  DEFAULT_SRC:'assets/hero_ep02.mp4?v=1',
+  DEFAULT_POSTER:'assets/hero_ep02_poster.jpg?v=1'
 };
-/* EP.01 film: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports */
+/* brand films: 16:9 widescreen on desktop / landscape, 9:16 vertical on phones & portrait viewports.
+   EP.02 (final brand film, with ambient sound) is the default hero; EP.01 stays on its own cue. */
 var HERO_PORTRAIT_MQ = window.matchMedia ? window.matchMedia('(max-width: 768px), (orientation: portrait)') : null;
 var HERO_EP01 = {
   wide:{src:'assets/hero_ep01.mp4?v=1', poster:'assets/hero_ep01_poster.jpg?v=1', w:1920, h:1080},
   tall:{src:'assets/hero_ep01_vert.mp4?v=1', poster:'assets/hero_ep01_vert_poster.jpg?v=1', w:1080, h:1920}
 };
-function heroEp01Variant(){
-  return (HERO_PORTRAIT_MQ && HERO_PORTRAIT_MQ.matches) ? HERO_EP01.tall : HERO_EP01.wide;
+var HERO_EP02 = {
+  wide:{src:'assets/hero_ep02.mp4?v=1', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
+  tall:{src:'assets/hero_ep02_vert.mp4?v=1', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
+};
+var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01};
+function heroBrandVariant(ep){
+  var set=HERO_EP[ep]||HERO_EP02;
+  return (HERO_PORTRAIT_MQ && HERO_PORTRAIT_MQ.matches) ? set.tall : set.wide;
 }
 function heroCurrentSrc(){
   var el=HV.img; if(!el) return '';
@@ -1085,7 +1140,7 @@ function heroCurrentSrc(){
   return s ? ((s.getAttribute('src')||s.src||'')) : (el.getAttribute('src')||'');
 }
 function heroSyncVariant(){
-  var v=heroEp01Variant();
+  var v=heroBrandVariant(HV.ep);
   HV.DEFAULT_SRC=v.src; HV.DEFAULT_POSTER=v.poster;
   if(HV.no!==null || !HV.img) return; /* a 001 / 023 film is on screen — leave it */
   var cur=heroCurrentSrc(), want=v.src.split('?')[0];
@@ -1098,8 +1153,9 @@ function heroSwapVideo(src, alt, poster, w, h){
   var old=HV.img;
   var el=document.createElement('video');
   el.id='heroFilm'; el.className='hero-video';
-  el.muted=true; el.defaultMuted=true; el.loop=true; el.autoplay=true; el.playsInline=true;
-  el.setAttribute('muted',''); el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
+  el.muted=!SND.on; el.defaultMuted=!SND.on; el.loop=true; el.autoplay=true; el.playsInline=true;
+  if(!SND.on) el.setAttribute('muted','');
+  el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline',''); el.setAttribute('disablepictureinpicture','');
   el.preload='auto'; el.width=w||1920; el.height=h||1080;
   if(poster) el.poster=poster;
   if(alt) el.setAttribute('aria-label', alt); else el.setAttribute('aria-hidden','true');
@@ -1115,7 +1171,11 @@ function heroSwapVideo(src, alt, poster, w, h){
     el.style.opacity='1';
   }
   HV.img=el;
-  var pl=el.play(); if(pl && pl.catch) pl.catch(function(){});
+  var pl=el.play();
+  if(pl && pl.catch) pl.catch(function(){
+    /* audible autoplay was blocked (no gesture) — fall back to muted play, chip shows SOUND ON */
+    if(!el.muted){ el.muted=true; el.defaultMuted=true; el.setAttribute('muted',''); SND.on=false; sndSyncUI(); var p2=el.play(); if(p2 && p2.catch) p2.catch(function(){}); }
+  });
   return el;
 }
 
@@ -1133,10 +1193,11 @@ function setHeroFilm(no){
   hcSync();
 }
 
-function resetHeroFilm(){
-  if(HV.no===null) return;
+function heroBrandTo(ep){
+  if(!HERO_EP[ep]) ep='ep02';
   HV.no=null;
-  var v=heroEp01Variant();
+  HV.ep=ep;
+  var v=heroBrandVariant(ep);
   HV.DEFAULT_SRC=v.src; HV.DEFAULT_POSTER=v.poster;
   HV.hero.classList.remove('is-film');
   HV.media.style.backgroundImage='';
@@ -1144,22 +1205,75 @@ function resetHeroFilm(){
   heroSwapVideo(v.src, '', v.poster, v.w, v.h);
   hcSync();
 }
+function resetHeroFilm(){
+  heroBrandTo(HV.ep);
+}
 
 if(HV.backBtn){
   HV.backBtn.addEventListener('click', resetHeroFilm);
 }
 
+/* ── HERO SOUND (browser-policy safe: muted autoplay → 1-tap unmute) ── */
+var SND = {on:false, user:null}; /* user: null until the visitor toggles the chip themselves */
+var sndBtn = $('#soundBtn');
+function sndSyncUI(){
+  if(!sndBtn) return;
+  var lab = t(SND.on ? 'soundOff' : 'soundOn');
+  sndBtn.setAttribute('aria-pressed', SND.on ? 'true' : 'false');
+  sndBtn.setAttribute('aria-label', lab);
+  sndBtn.setAttribute('title', lab);
+  var tx = $('#soundTxt', sndBtn); if(tx) tx.textContent = lab;
+}
+function sndSet(on, manual){
+  SND.on = !!on;
+  if(manual) SND.user = SND.on ? 'on' : 'off';
+  var v = HV.img;
+  if(v){
+    v.muted = !SND.on;
+    if(SND.on){
+      try{ v.volume = 1; }catch(e){}
+      var pl = v.play(); if(pl && pl.catch) pl.catch(function(){});
+    }
+  }
+  sndSyncUI();
+}
+function sndToggle(){ sndSet(!SND.on, true); }
+if(sndBtn){
+  sndBtn.addEventListener('click', function(e){ e.stopPropagation(); sndToggle(); });
+  /* subtle fade-in once the film is up */
+  var sndShow = function(){ sndBtn.classList.add('in'); };
+  if(HV.img){
+    if(HV.img.readyState >= 2) setTimeout(sndShow, 420);
+    else HV.img.addEventListener('playing', function(){ setTimeout(sndShow, 420); }, {once:true});
+  }
+  setTimeout(sndShow, 1800);
+}
+/* first tap / click inside the hero (not a link, topbar or the chip itself) gently unmutes once,
+   unless the visitor already chose a sound state themselves */
+function heroFirstGesture(e){
+  if(SND.on || SND.user) return;
+  var tg = e.target;
+  if(!tg || !tg.closest) return;
+  if(tg.closest('#soundBtn, #topbar, #glass, #glassScrim, #how, #curtain')) return;
+  if(!tg.closest('#hero')) return;
+  sndSet(true, false);
+}
+document.addEventListener('pointerdown', heroFirstGesture, true);
+document.addEventListener('click', heroFirstGesture, true);
+document.addEventListener('touchend', heroFirstGesture, true);
+
 /* ── HERO AUTO-CYCLE ──────────────────────────────────── */
 var HERO_CUES = [
-  {no:null, dur:5200},
+  {ep:'ep02', dur:5200},
+  {ep:'ep01', dur:5200},
   {no:1, dur:5200},
   {no:23, dur:5200}
 ];
 var HC = {idx:0, paused:false, acc:0, timer:null};
 var cueBtns = $$('.hero-cue');
-function hcIndexOfNo(no){
-  for(var i=0;i<HERO_CUES.length;i++){ if(HERO_CUES[i].no===no) return i; }
-  return -1;
+function hcCueActive(c){
+  if(c.ep) return (HV.no===null && HV.ep===c.ep);
+  return HV.no===c.no;
 }
 function cueSetUI(){
   for(var i=0;i<cueBtns.length;i++){
@@ -1177,9 +1291,9 @@ function cueSetUI(){
   }
 }
 function hcSync(){
-  var i=hcIndexOfNo(HV.no===null?null:HV.no);
-  if(i<0) return;
-  if(i!==HC.idx){ HC.idx=i; HC.acc=0; cueSetUI(); }
+  for(var i=0;i<HERO_CUES.length;i++){
+    if(hcCueActive(HERO_CUES[i])){ if(i!==HC.idx){ HC.idx=i; HC.acc=0; cueSetUI(); } return; }
+  }
 }
 function hcPause(){
   HC.paused=true;
@@ -1190,7 +1304,7 @@ function heroCueTo(i, manual){
   i=((i%HERO_CUES.length)+HERO_CUES.length)%HERO_CUES.length;
   HC.idx=i; HC.acc=0;
   var c=HERO_CUES[i];
-  if(c.no===null) resetHeroFilm(); else setHeroFilm(c.no);
+  if(c.ep) heroBrandTo(c.ep); else setHeroFilm(c.no);
   if(manual) hcPause();
   cueSetUI();
 }
@@ -1205,8 +1319,8 @@ function hcInit(){
     })(cueBtns[i]);
   }
   cueSetUI();
-  /* the ink film is the hero: it breathes on its own loop and is not cut by an auto-advance.
-     the 00 / 001 / 023 cues stay as manual switches. */
+  /* the brand film is the hero: it breathes on its own loop and is not cut by an auto-advance.
+     the EP.02 / EP.01 / 001 / 023 cues stay as manual switches. */
   HC.paused=true;
   return;
 }
@@ -1373,7 +1487,7 @@ function openHow(){
   el.classList.add('on');
   el.setAttribute('aria-hidden','false');
   document.body.classList.add('locked');
-  el.scrollTop=0;
+  var sc=$('#howScroll'); if(sc) sc.scrollTop=0;
   var c=$('#howClose');
   if(c) setTimeout(function(){ try{c.focus({preventScroll:true});}catch(e){} }, 150);
 }
