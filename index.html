@@ -650,12 +650,12 @@ var LANGS=['EN','KR','JP','ZH','FR','ES'];
 var LANG_ATTR={EN:'en',KR:'ko',JP:'ja',ZH:'zh-Hans',FR:'fr',ES:'es'};
 var LANG_KEY='phi.lang';
 var UI={
-  EN:{how:'HOW TO BUY',scroll:'SCROLL',index:'INDEX',all:'ALL',open:'SOLD',sealed:'SEALED',soldOpen:'SOLD · REVEALED',priv:'PRIVATE',art:'ARTWORK',film:'FILM',heroMaking:'MAKING FILM',heroInk:'INK FILM',close:'CLOSE',prev:'PREV',next:'NEXT',back:'BACK',acquire:'ACQUIRE',inquire:'INQUIRE',fName:'NAME',fContact:'EMAIL / IG HANDLE',fPhone:'PHONE',fCountry:'COUNTRY',fAddress:'ADDRESS',fPostal:'POSTAL CODE',fNote:'NOTE',optional:'OPTIONAL',req:'REQUIRED',reqToast:'REQUIRED FIELDS',copyOrder:'COPY ORDER',sendDm:'SEND VIA DM',copied:'COPIED',copyFailed:'COPY FAILED',copiedDm:'COPIED — SEND IN DM',orderHead:'Ø — ORDER REQUEST',orderNote:'ORDER REQUEST · NO AUTO-CHARGE',lang:'LANGUAGE',cur:'CURRENCY'},
-  KR:{how:'구매 방법',scroll:'스크롤',index:'인덱스',all:'전체',open:'판매',sealed:'봉인',soldOpen:'판매 완료 · 공개',priv:'비공개',art:'작품',film:'필름',heroMaking:'메이킹 필름',heroInk:'잉크 필름',close:'닫기',prev:'이전',next:'다음',back:'뒤로',acquire:'주문 신청',inquire:'문의',fName:'이름',fContact:'이메일 / IG 아이디',fPhone:'전화',fCountry:'국가',fAddress:'주소',fPostal:'우편번호',fNote:'메모',optional:'선택',req:'필수',reqToast:'필수 항목',copyOrder:'주문서 복사',sendDm:'DM으로 보내기',copied:'복사됨',copyFailed:'복사 실패',copiedDm:'복사됨 — DM으로 보내세요',orderHead:'Ø — 주문 신청',orderNote:'주문 신청 · 자동 결제 없음',lang:'언어',cur:'통화'},
-  JP:{how:'購入方法',scroll:'スクロール',index:'インデックス',all:'すべて',open:'公開',sealed:'封印',soldOpen:'販売済 · 公開',priv:'非公開',art:'作品',film:'フィルム',heroMaking:'メイキング・フィルム',heroInk:'インク・フィルム',close:'閉じる',prev:'前へ',next:'次へ',back:'戻る',acquire:'注文申込',inquire:'問い合わせ',fName:'お名前',fContact:'メール / IG アカウント',fPhone:'電話番号',fCountry:'国',fAddress:'住所',fPostal:'郵便番号',fNote:'メモ',optional:'任意',req:'必須',reqToast:'必須項目',copyOrder:'注文をコピー',sendDm:'DMで送信',copied:'コピーしました',copyFailed:'コピー失敗',copiedDm:'コピー済 — DMで送信',orderHead:'Ø — 注文リクエスト',orderNote:'注文リクエスト · 自動課金なし',lang:'言語',cur:'通貨'},
-  ZH:{how:'购买方式',scroll:'滚动',index:'索引',all:'全部',open:'已售',sealed:'封存',soldOpen:'已售 · 公开',priv:'非公开',art:'作品',film:'影像',heroMaking:'制作影像',heroInk:'水墨影像',close:'关闭',prev:'上一件',next:'下一件',back:'返回',acquire:'提交订单',inquire:'咨询',fName:'姓名',fContact:'邮箱 / IG 账号',fPhone:'电话',fCountry:'国家',fAddress:'地址',fPostal:'邮编',fNote:'备注',optional:'选填',req:'必填',reqToast:'必填项目',copyOrder:'复制订单',sendDm:'通过 DM 发送',copied:'已复制',copyFailed:'复制失败',copiedDm:'已复制 — 通过 DM 发送',orderHead:'Ø — 订单请求',orderNote:'订单请求 · 不自动扣款',lang:'语言',cur:'货币'},
-  FR:{how:'ACHETER',scroll:'DÉFILER',index:'INDEX',all:'TOUT',open:'VENDU',sealed:'SCELLÉ',soldOpen:'VENDU · RÉVÉLÉ',priv:'PRIVÉ',art:'ŒUVRE',film:'FILM',heroMaking:'MAKING OF',heroInk:'FILM ENCRE',close:'FERMER',prev:'PRÉC.',next:'SUIV.',back:'RETOUR',acquire:'COMMANDER',inquire:'DEMANDER',fName:'NOM',fContact:'E-MAIL / PSEUDO IG',fPhone:'TÉLÉPHONE',fCountry:'PAYS',fAddress:'ADRESSE',fPostal:'CODE POSTAL',fNote:'NOTE',optional:'FACULTATIF',req:'REQUIS',reqToast:'CHAMPS REQUIS',copyOrder:'COPIER LA DEMANDE',sendDm:'ENVOYER PAR DM',copied:'COPIÉ',copyFailed:'ÉCHEC DE COPIE',copiedDm:'COPIÉ — ENVOYER EN DM',orderHead:'Ø — DEMANDE DE COMMANDE',orderNote:'DEMANDE DE COMMANDE · AUCUN PRÉLÈVEMENT AUTOMATIQUE',lang:'LANGUE',cur:'DEVISE'},
-  ES:{how:'COMPRAR',scroll:'DESPLAZAR',index:'ÍNDICE',all:'TODO',open:'VEND.',sealed:'SELLADO',soldOpen:'VENDIDO · REVELADO',priv:'PRIVADO',art:'OBRA',film:'PELÍCULA',heroMaking:'MAKING OF',heroInk:'PELÍCULA DE TINTA',close:'CERRAR',prev:'ANT.',next:'SIG.',back:'VOLVER',acquire:'SOLICITAR',inquire:'CONSULTAR',fName:'NOMBRE',fContact:'EMAIL / USUARIO IG',fPhone:'TELÉFONO',fCountry:'PAÍS',fAddress:'DIRECCIÓN',fPostal:'CÓDIGO POSTAL',fNote:'NOTA',optional:'OPCIONAL',req:'OBLIGATORIO',reqToast:'CAMPOS OBLIGATORIOS',copyOrder:'COPIAR PEDIDO',sendDm:'ENVIAR POR DM',copied:'COPIADO',copyFailed:'ERROR AL COPIAR',copiedDm:'COPIADO — ENVIAR POR DM',orderHead:'Ø — SOLICITUD DE PEDIDO',orderNote:'SOLICITUD DE PEDIDO · SIN CARGO AUTOMÁTICO',lang:'IDIOMA',cur:'MONEDA'}
+  EN:{how:'HOW TO BUY',scroll:'SCROLL',index:'INDEX',all:'ALL',open:'SOLD',sealed:'SEALED',soldOpen:'SOLD · REVEALED',priv:'PRIVATE',art:'ARTWORK',film:'FILM',heroMaking:'MAKING FILM',heroInk:'INK FILM',close:'CLOSE',prev:'PREV',next:'NEXT',back:'BACK',acquire:'ACQUIRE',inquire:'INQUIRE',fName:'NAME',fContact:'EMAIL / IG HANDLE',fPhone:'PHONE',fCountry:'COUNTRY',fAddress:'ADDRESS',fPostal:'POSTAL CODE',fNote:'NOTE',optional:'OPTIONAL',req:'REQUIRED',reqToast:'REQUIRED FIELDS',copyOrder:'COPY ORDER',sendDm:'SEND VIA DM',copied:'COPIED',copyFailed:'COPY FAILED',copiedDm:'COPIED — SEND IN DM',orderHead:'Ø — ORDER REQUEST',orderNote:'ORDER REQUEST · NO AUTO-CHARGE',size:'SIZE',price:'PRICE',shipping:'SHIPPING',noAuto:'NO AUTO-CHARGE',lang:'LANGUAGE',cur:'CURRENCY'},
+  KR:{how:'구매 방법',scroll:'스크롤',index:'인덱스',all:'전체',open:'판매',sealed:'봉인',soldOpen:'판매 완료 · 공개',priv:'비공개',art:'작품',film:'필름',heroMaking:'메이킹 필름',heroInk:'잉크 필름',close:'닫기',prev:'이전',next:'다음',back:'뒤로',acquire:'주문 신청',inquire:'문의',fName:'이름',fContact:'이메일 / IG 아이디',fPhone:'전화',fCountry:'국가',fAddress:'주소',fPostal:'우편번호',fNote:'메모',optional:'선택',req:'필수',reqToast:'필수 항목',copyOrder:'주문서 복사',sendDm:'DM으로 보내기',copied:'복사됨',copyFailed:'복사 실패',copiedDm:'복사됨 — DM으로 보내세요',orderHead:'Ø — 주문 신청',orderNote:'주문 신청 · 자동 결제 없음',size:'치수',price:'가격',shipping:'배송',noAuto:'자동 결제 없음',lang:'언어',cur:'통화'},
+  JP:{how:'購入方法',scroll:'スクロール',index:'インデックス',all:'すべて',open:'公開',sealed:'封印',soldOpen:'販売済 · 公開',priv:'非公開',art:'作品',film:'フィルム',heroMaking:'メイキング・フィルム',heroInk:'インク・フィルム',close:'閉じる',prev:'前へ',next:'次へ',back:'戻る',acquire:'注文申込',inquire:'問い合わせ',fName:'お名前',fContact:'メール / IG アカウント',fPhone:'電話番号',fCountry:'国',fAddress:'住所',fPostal:'郵便番号',fNote:'メモ',optional:'任意',req:'必須',reqToast:'必須項目',copyOrder:'注文をコピー',sendDm:'DMで送信',copied:'コピーしました',copyFailed:'コピー失敗',copiedDm:'コピー済 — DMで送信',orderHead:'Ø — 注文リクエスト',orderNote:'注文リクエスト · 自動課金なし',size:'サイズ',price:'価格',shipping:'配送',noAuto:'自動課金なし',lang:'言語',cur:'通貨'},
+  ZH:{how:'购买方式',scroll:'滚动',index:'索引',all:'全部',open:'已售',sealed:'封存',soldOpen:'已售 · 公开',priv:'非公开',art:'作品',film:'影像',heroMaking:'制作影像',heroInk:'水墨影像',close:'关闭',prev:'上一件',next:'下一件',back:'返回',acquire:'提交订单',inquire:'咨询',fName:'姓名',fContact:'邮箱 / IG 账号',fPhone:'电话',fCountry:'国家',fAddress:'地址',fPostal:'邮编',fNote:'备注',optional:'选填',req:'必填',reqToast:'必填项目',copyOrder:'复制订单',sendDm:'通过 DM 发送',copied:'已复制',copyFailed:'复制失败',copiedDm:'已复制 — 通过 DM 发送',orderHead:'Ø — 订单请求',orderNote:'订单请求 · 不自动扣款',size:'尺寸',price:'价格',shipping:'配送',noAuto:'不自动扣款',lang:'语言',cur:'货币'},
+  FR:{how:'ACHETER',scroll:'DÉFILER',index:'INDEX',all:'TOUT',open:'VENDU',sealed:'SCELLÉ',soldOpen:'VENDU · RÉVÉLÉ',priv:'PRIVÉ',art:'ŒUVRE',film:'FILM',heroMaking:'MAKING OF',heroInk:'FILM ENCRE',close:'FERMER',prev:'PRÉC.',next:'SUIV.',back:'RETOUR',acquire:'COMMANDER',inquire:'DEMANDER',fName:'NOM',fContact:'E-MAIL / PSEUDO IG',fPhone:'TÉLÉPHONE',fCountry:'PAYS',fAddress:'ADRESSE',fPostal:'CODE POSTAL',fNote:'NOTE',optional:'FACULTATIF',req:'REQUIS',reqToast:'CHAMPS REQUIS',copyOrder:'COPIER LA DEMANDE',sendDm:'ENVOYER PAR DM',copied:'COPIÉ',copyFailed:'ÉCHEC DE COPIE',copiedDm:'COPIÉ — ENVOYER EN DM',orderHead:'Ø — DEMANDE DE COMMANDE',orderNote:'DEMANDE DE COMMANDE · AUCUN PRÉLÈVEMENT AUTOMATIQUE',size:'TAILLE',price:'PRIX',shipping:'LIVRAISON',noAuto:'AUCUN PRÉLÈVEMENT',lang:'LANGUE',cur:'DEVISE'},
+  ES:{how:'COMPRAR',scroll:'DESPLAZAR',index:'ÍNDICE',all:'TODO',open:'VEND.',sealed:'SELLADO',soldOpen:'VENDIDO · REVELADO',priv:'PRIVADO',art:'OBRA',film:'PELÍCULA',heroMaking:'MAKING OF',heroInk:'PELÍCULA DE TINTA',close:'CERRAR',prev:'ANT.',next:'SIG.',back:'VOLVER',acquire:'SOLICITAR',inquire:'CONSULTAR',fName:'NOMBRE',fContact:'EMAIL / USUARIO IG',fPhone:'TELÉFONO',fCountry:'PAÍS',fAddress:'DIRECCIÓN',fPostal:'CÓDIGO POSTAL',fNote:'NOTA',optional:'OPCIONAL',req:'OBLIGATORIO',reqToast:'CAMPOS OBLIGATORIOS',copyOrder:'COPIAR PEDIDO',sendDm:'ENVIAR POR DM',copied:'COPIADO',copyFailed:'ERROR AL COPIAR',copiedDm:'COPIADO — ENVIAR POR DM',orderHead:'Ø — SOLICITUD DE PEDIDO',orderNote:'SOLICITUD DE PEDIDO · SIN CARGO AUTOMÁTICO',size:'TAMAÑO',price:'PRECIO',shipping:'ENVÍO',noAuto:'SIN CARGO AUTOMÁTICO',lang:'IDIOMA',cur:'MONEDA'}
 };
 function t(k){ var d=UI[state.lang]||UI.EN; return (d[k]!=null) ? d[k] : UI.EN[k]; }
 function countText(o,left){
@@ -1340,14 +1340,14 @@ var HOW={
   ship:['Envío cotizado según tamaño (cm) y país. Nacional e internacional.','Lienzos grandes (100 × 80.3 cm o más): embalaje dedicado, carga o mensajería internacional.','Seguimiento (Tracking) enviado por DM tras confirmar el pago y el despacho.'],
   settle:'SOLO PRECIO DE LA OBRA · + ENVÍO · TOTAL FINAL CONFIRMADO TRAS LA SOLICITUD'}
 };
-function howTableHTML(){
-  var rows='<div class="how-tr how-th"><span>SIZE</span><span>PRICE</span></div>';
+function howTableHTML(lang){
+  var L=HOW[lang]; var rows='<div class="how-tr how-th"><span>'+esc(t('size'))+'</span><span>'+esc(t('price'))+'</span></div>';
   HOW_HO.forEach(function(ho){
     var s=SIZES[ho];
     var price = (state.cur==='KRW') ? ('<b>'+s.krw+'</b> <i>/ '+s.usd+'</i>') : ('<b>'+s.usd+'</b> <i>/ '+s.krw+'</i>');
     rows+='<div class="how-tr"><span>'+s.cm+'</span><span>'+price+'</span></div>';
   });
-  rows+='<div class="how-tr"><span>091–100</span><span>PRIVATE</span></div>';
+  rows+='<div class="how-tr"><span>091–100</span><span>'+esc(t('priv'))+'</span></div>';
   return rows;
 }
 function renderHow(lang){
@@ -1362,12 +1362,12 @@ function renderHow(lang){
   });
   h+='</ol>';
   h+='<aside class="how-side">';
-  h+='<div class="how-tbl">'+howTableHTML()+'</div>';
+  h+='<div class="how-tbl">'+howTableHTML(lang)+'</div>';
   h+='<p class="how-fine">'+esc(L.fine)+'</p>';
-  h+='<div class="how-ship"><p class="how-ship-t">SHIPPING</p><ul>'+L.ship.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+  h+='<div class="how-ship"><p class="how-ship-t">'+esc(t('shipping'))+'</p><ul>'+L.ship.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
   h+='<p class="how-settle">'+esc(L.settle)+'</p></div>';
   h+='</aside></div>';
-  h+='<div class="how-foot"><span>NO AUTO-CHARGE</span><a href="'+DM_URL+'" target="_blank" rel="noopener">DM @ALSO.UNKNOWN</a></div>';
+  h+='<div class="how-foot"><span>'+esc(t('noAuto'))+'</span><a href="'+DM_URL+'" target="_blank" rel="noopener">DM @ALSO.UNKNOWN</a></div>';
   body.innerHTML=h;
   $$('.how-tab').forEach(function(b){
     var on = b.dataset.lang===lang;
