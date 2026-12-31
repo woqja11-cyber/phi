@@ -110,6 +110,11 @@ a{color:inherit;text-decoration:none;}
 .hero-mark{width:min(54vw,40vh,400px);height:auto;user-select:none;-webkit-user-drag:none;animation:heroIn 1.9s var(--ease) both, heroBreath 11s ease-in-out 1.9s infinite alternate;}
 @keyframes heroIn{from{opacity:0;transform:scale(.955);}to{opacity:1;transform:scale(1);}}
 @keyframes heroBreath{from{transform:scale(1);}to{transform:scale(1.022);}}
+/* INK v5 ghost Ø: the 거친 붓칼 Ø that closes EP.02 stays pinned — same footprint as EP.02's own ending
+   mark (sized per viewport in JS, ghostFit) — right through the original full-bleed ink film, soft gray
+   and translucent (0.42), then dissolves out with the film's exit dissolve as EP.01 begins. */
+.hero-ghost{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:opacity;}
+.hero-ghost img{display:block;height:0;width:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 14px rgba(246,246,242,.55)) drop-shadow(0 0 38px rgba(246,246,242,.34));}
 .hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;}
 .hero-cues{display:flex;align-items:center;gap:2px;padding:0 0 4px;}
 .hero-cue{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 0;margin:0;background:none;border:0;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
@@ -536,6 +541,7 @@ textarea.of-in{resize:vertical;min-height:42px;}
     <div class="hero-media" id="heroMedia">
       <video id="heroFilm" class="hero-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/hero_ep01_poster.jpg?v=1" width="1920" height="1080" aria-hidden="true" disablepictureinpicture><source src="assets/hero_ep01_vert.mp4?v=4" type="video/mp4" media="(max-width: 768px), (orientation: portrait)"><source src="assets/hero_ep01.mp4?v=4" type="video/mp4"></video>
       <audio id="heroBgm" src="assets/bgm_deephouse.mp3?v=1" preload="auto" loop></audio>
+      <div class="hero-ghost" id="heroGhost" aria-hidden="true"><img src="assets/phi_mark_hero.png?v=1" alt="" width="389" height="577" draggable="false"></div>
     </div>
     <div class="hero-in" id="heroIn">
       <div class="hero-wrap" id="heroWrap"></div>
@@ -1137,14 +1143,16 @@ var HERO_EP02 = {
   wide:{src:'assets/hero_ep02.mp4?v=4', poster:'assets/hero_ep02_poster.jpg?v=1', w:1920, h:1080},
   tall:{src:'assets/hero_ep02_vert.mp4?v=4', poster:'assets/hero_ep02_vert_poster.jpg?v=1', w:1080, h:1920}
 };
-/* INK v3 = the original organic ink-into-water film (6d0dd7f hero_loop, all 120 frames = the full 5.000s
-   incl. its natural ending O), cropped just inside the glass cup walls so NO cup edge/rim shows — only the
-   ink swirling in gallery white — with a 0.35s fade-in from #EFEFE8 (= EP.01 frame 0) and a 0.55s fade-out
-   to #EFEFE8. 5.542s (133f), silent, 24fps. wide 1280×720 (100% width) · tall 1080×1920 (ink pane 104% width,
-   feathered into gallery white) */
+/* INK v5 = the ORIGINAL organic ink-into-water film, full-bleed (6d0dd7f hero_loop: 1280×720, 24fps,
+   all 120 frames = the full 5.000s — the glass, the drop, the bloom and the natural ending O exactly as
+   filmed: no crop, no zoom, no redrawn mark) plus the two #EFEFE8 (= EP.01 frame 0) dissolves the hero
+   story needs: 0.35s entry fade + 0.55s exit fade. 5.542s (133f), silent, 24fps.
+   ONE file for both orientations — the hero's object-fit:cover frames it per viewport (desktop 16:9
+   full-bleed · phone portrait = the centre strip, the same IMG_2318 framing the Ø gallery mini-app shows).
+   The translucent 거친 붓칼 Ø that stays pinned over INK is the #heroGhost CSS overlay, NOT baked in. */
 var HERO_INK = {
-  wide:{src:'assets/hero_ink_drop.mp4?v=3', poster:'assets/hero_ink_drop_poster.jpg?v=3', w:1280, h:720},
-  tall:{src:'assets/hero_ink_drop_vert.mp4?v=3', poster:'assets/hero_ink_drop_vert_poster.jpg?v=3', w:1080, h:1920}
+  wide:{src:'assets/hero_ink_drop.mp4?v=5', poster:'assets/hero_ink_drop_poster.jpg?v=5', w:1280, h:720},
+  tall:{src:'assets/hero_ink_drop.mp4?v=5', poster:'assets/hero_ink_drop_poster.jpg?v=5', w:1280, h:720}
 };
 var HERO_EP = {ep02:HERO_EP02, ep01:HERO_EP01, ink:HERO_INK};
 function heroBrandVariant(ep){
@@ -1531,7 +1539,7 @@ document.addEventListener('visibilitychange', function(){
 var HERO_CUES = [
   {ep:'ep01'},
   {ep:'ep02'},
-  {ep:'ink'},                /* 3rd slot = INK v3: the original ink-in-water film (cup-free crop, ending O intact) with #EFEFE8 fades (hero_ink_drop.mp4 / _vert.mp4, 5.54s, silent) */
+  {ep:'ink'},                /* 3rd slot = INK v5: the ORIGINAL ink-in-water film full-bleed (120 frames, untouched) with #EFEFE8 entry/exit dissolves (hero_ink_drop.mp4, 5.542s, silent) + the pinned translucent Ø (#heroGhost) */
   {no:LATEST_REVEALED_NO}   /* 4th slot = manual only: latest revealed/sold piece (currently 001) */
 ];
 var HC_NEXT = [1, 2, 0, -1];
@@ -1649,7 +1657,42 @@ function hcProgress(){
     bar.style.transform='scaleX('+p.toFixed(4)+')';
   }
 }
-function hcRaf(){ hcProgress(); requestAnimationFrame(hcRaf); }
+/* ── INK GHOST Ø (hero#heroGhost) ───────────────────────────────────────────────────────────────
+   The 거친 붓칼 Ø that EP.02 ends on stays exactly where it was (same centre, same footprint as EP.02's
+   own ending mark for the current viewport → no jump at the EP.02 → INK hand-over) and rides over the
+   original full-bleed ink film as a soft translucent gray mark (the user: "이느낌대로" + "그대신로고는
+   반투명"), then dissolves out with the film's own exit dissolve right as EP.01 begins. */
+var GHOST = {el:$('#heroGhost'), img:$('#heroGhost img'), o:0, fitW:0, fitH:0, tall:null, peak:0.42, fin:0.35, fout:0.542};
+function ghostFit(){
+  if(!GHOST.img) return;
+  var w=HV.hero.clientWidth, h=HV.hero.clientHeight;
+  var tall=!!(HERO_PORTRAIT_MQ && HERO_PORTRAIT_MQ.matches);
+  if(!w || !h || (w===GHOST.fitW && h===GHOST.fitH && tall===GHOST.tall)) return;
+  GHOST.fitW=w; GHOST.fitH=h; GHOST.tall=tall;
+  /* EP.02's ending mark = 886/1920 of the tall frame's height · 486/1080 of the wide frame's height;
+     EP.02 fills the hero with object-fit:cover → scale = max(w/frameW, h/frameH) */
+  var s = tall ? Math.max(w/1080, h/1920) : Math.max(w/1920, h/1080);
+  var inkH = (tall ? 886 : 486) * s;                  /* ink height of the mark in css px */
+  GHOST.img.style.height = (inkH / 0.93068).toFixed(1) + 'px';   /* 537/577 = ink height inside phi_mark_hero.png */
+}
+function ghostSync(){
+  if(!GHOST.el) return;
+  ghostFit();
+  if(HC.paused) return;
+  var o=0;
+  if(HV.no===null && HV.ep==='ink' && HV.img){
+    var d=HV.img.duration, t=HV.img.currentTime||0;
+    if(isFinite(d) && d>0){
+      var a=Math.min(1, Math.max(0, t/GHOST.fin)); a=a*a*(3-2*a);        /* rises with the film's 0.35s entry dissolve */
+      var b=Math.min(1, Math.max(0, (d-t)/GHOST.fout)); b=b*b*(3-2*b);  /* leaves with the film's 0.542s exit dissolve */
+      o=GHOST.peak*a*b;
+    }
+  } else if(GHOST.o>0){
+    o=GHOST.o*0.80; if(o<0.004) o=0;      /* manual jump out of INK → quick gentle fade, never a snap */
+  }
+  if(Math.abs(o-GHOST.o)>0.002 || (o===0 && GHOST.o!==0)){ GHOST.o=o; GHOST.el.style.opacity=o.toFixed(3); }
+}
+function hcRaf(){ hcProgress(); ghostSync(); requestAnimationFrame(hcRaf); }
 function heroCueTo(i, manual){
   i=((i%HERO_CUES.length)+HERO_CUES.length)%HERO_CUES.length;
   HC.idx=i;
