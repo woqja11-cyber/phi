@@ -95,6 +95,7 @@ a{color:inherit;text-decoration:none;}
 .glass-x:hover,.glass-x:focus-visible{opacity:1;}
 .glass-x svg{width:11px;height:11px;display:block;}
 .glass-opts{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:10px;}
+.glass-opts.cur5{flex-wrap:nowrap;justify-content:space-between;gap:0;}
 .glass-opt{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0 9px;font-family:var(--sans);font-weight:600;font-size:11px;line-height:1;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(10,10,10,.4);transition:color .2s ease;}
 .glass-opt:hover,.glass-opt:focus-visible{color:var(--ink);}
 .glass-opt.on{color:var(--ink);}
@@ -479,6 +480,14 @@ textarea.of-in{resize:vertical;min-height:42px;}
   .top-mark img{height:26px;}
   .top-mark{min-width:28px;}
   .glass{right:12px;top:calc(var(--bar) + env(safe-area-inset-top));width:min(300px,calc(100vw - 24px));padding:14px 16px 16px;}
+  .glass-opts.cur5 .glass-opt{padding:0 7px;letter-spacing:.08em;}
+  .glass-opts.cur5 .glass-opt.on::after{left:7px;right:7px;}
+  /* 5 currencies (USD·KRW·JPY·EUR·CNY): chapter tabs keep the full row, currency sits on its own right-aligned line */
+  .ch-row{flex-wrap:wrap;row-gap:0;}
+  .ch-tabs{flex:1 1 100%;}
+  .ch-row .cur{width:100%;justify-content:flex-end;margin-left:0;}
+  .cur-btn{font-size:9.5px;letter-spacing:.08em;}
+  .cur-sep{padding:0 5px;}
   .hero-ctl{gap:6px;}
   .hero-cues{gap:0;}
   .hero-cue{font-size:10px;letter-spacing:.1em;padding-right:10px;}
@@ -535,9 +544,12 @@ textarea.of-in{resize:vertical;min-height:42px;}
   </div>
   <div class="glass-div" aria-hidden="true"></div>
   <div class="glass-row" style="margin-top:12px"><span class="glass-t" id="glassCurT">CURRENCY</span></div>
-  <div class="glass-opts" id="glassCurs" role="group" aria-label="CURRENCY">
+  <div class="glass-opts cur5" id="glassCurs" role="group" aria-label="CURRENCY">
     <button class="glass-opt on" type="button" data-gcur="USD" aria-pressed="true">USD</button>
     <button class="glass-opt" type="button" data-gcur="KRW" aria-pressed="false">KRW</button>
+    <button class="glass-opt" type="button" data-gcur="JPY" aria-pressed="false">JPY</button>
+    <button class="glass-opt" type="button" data-gcur="EUR" aria-pressed="false">EUR</button>
+    <button class="glass-opt" type="button" data-gcur="CNY" aria-pressed="false">CNY</button>
   </div>
   <p class="glass-note" id="glassNote">SOLD 00 · 100 LEFT</p>
 </div>
@@ -605,6 +617,12 @@ textarea.of-in{resize:vertical;min-height:42px;}
           <button class="cur-btn on" type="button" data-cur="USD" aria-pressed="true">USD</button>
           <span class="cur-sep" aria-hidden="true">/</span>
           <button class="cur-btn" type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+          <span class="cur-sep" aria-hidden="true">/</span>
+          <button class="cur-btn" type="button" data-cur="JPY" aria-pressed="false">JPY</button>
+          <span class="cur-sep" aria-hidden="true">/</span>
+          <button class="cur-btn" type="button" data-cur="EUR" aria-pressed="false">EUR</button>
+          <span class="cur-sep" aria-hidden="true">/</span>
+          <button class="cur-btn" type="button" data-cur="CNY" aria-pressed="false">CNY</button>
         </span>
       </div>
       <div class="filters" role="group" aria-label="FILTER">
@@ -701,11 +719,32 @@ function hintOf(no){ return no>=91 ? '???' : (HINTS[no]||'???'); }
 /* canvas size (cm) → USD. base prices, editable. 091–100 = PRIVATE */
 /* canvas size (cm) → USD (base prices, editable; ~2x margin). 091–100 = PRIVATE */
 var SIZES={10:{cm:'53 × 45.5 cm',usd:'$120',krw:'₩160,000'},20:{cm:'72.7 × 60.6 cm',usd:'$160',krw:'₩220,000'},30:{cm:'90.9 × 72.7 cm',usd:'$210',krw:'₩290,000'},40:{cm:'100 × 80.3 cm',usd:'$270',krw:'₩370,000'},50:{cm:'116.8 × 91 cm',usd:'$320',krw:'₩440,000'}};
+/* ── CURRENCY: 5 display currencies — USD (base) · KRW (fixed site price) · JPY · EUR · CNY ──
+   USD list prices and the existing KRW figures are fixed (KRW untouched).
+   JPY / EUR / CNY are reference conversions from the USD base at the mid-market rates of 2027-01-01
+   (ExchangeRate-API, open.er-api.com/v6/latest/USD, updated 2027-01-01 00:02 UTC):
+   1 USD = 1,329.667 KRW · 162.738 JPY · 0.945885 EUR · 6.676298 CNY.
+   Display rounding: JPY → nearest ¥100 · EUR → nearest €5 · CNY → nearest CN¥10. */
+var CUR=['USD','KRW','JPY','EUR','CNY'];
+var LANG_CUR={EN:'USD',KR:'KRW',JP:'JPY',ZH:'CNY',FR:'EUR',ES:'EUR'};
+var FX_ASOF='2027-01-01';
+var FX={USD:1,KRW:1329.66746,JPY:162.738457,EUR:0.945885,CNY:6.676298};
+function fmtNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function priceIn(ho,cur){
+  var s=SIZES[ho]; if(!s) return '';
+  if(cur==='USD') return s.usd;
+  if(cur==='KRW') return s.krw;
+  var usd=parseInt(s.usd.replace(/[^0-9.]/g,''),10);
+  if(cur==='JPY') return '¥'+fmtNum(Math.round(usd*FX.JPY/100)*100);
+  if(cur==='EUR') return '€'+fmtNum(Math.round(usd*FX.EUR/5)*5);
+  if(cur==='CNY') return 'CN¥'+fmtNum(Math.round(usd*FX.CNY/10)*10);
+  return s.usd;
+}
 var SIZE_OF={1:40,2:10,3:40,4:40,5:20,6:30,7:30,8:50,9:30,10:40,11:30,12:40,13:50,14:30,15:50,16:20,17:40,18:10,19:30,20:50,21:30,22:40,23:20,24:30,25:20,26:30,27:20,28:50,29:30,30:20,31:40,32:40,33:10,34:40,35:10,36:20,37:20,38:40,39:50,40:30,41:10,42:50,43:20,44:40,45:30,46:20,47:30,48:20,49:40,50:50,51:20,52:20,53:10,54:30,55:40,56:40,57:30,58:10,59:50,60:40,61:40,62:20,63:10,64:10,65:20,66:20,67:30,68:30,69:20,70:30,71:40,72:10,73:20,74:40,75:50,76:20,77:20,78:50,79:50,80:20,81:10,82:20,83:30,84:20,85:30,86:10,87:50,88:30,89:10,90:10};
 function sizeOf(no){
   if(no>=91) return {label:t('priv'), price:''};
   var ho=SIZE_OF[no]||30, s=SIZES[ho];
-  return {label:s.cm, price: state.cur==='KRW' ? s.krw : s.usd};
+  return {label:s.cm, price:priceIn(ho, state.cur), usd:s.usd};
 }
 function factHTML(sz){
   if(!sz.price) return '<span>'+esc(sz.label)+'</span>';
@@ -929,7 +968,8 @@ function cNavHTML(no){
 
 function summaryHTML(no){
   var sz=sizeOf(no);
-  return 'NO.'+pad3(no)+(sz.price ? ' · '+esc(sz.label)+' · '+esc(sz.price) : ' · '+esc(sz.label));
+  var p=sz.price ? (sz.price+(state.cur!=='USD' && sz.usd ? ' (USD '+sz.usd+')' : '')) : '';
+  return 'NO.'+pad3(no)+(p ? ' · '+esc(sz.label)+' · '+esc(p) : ' · '+esc(sz.label));
 }
 
 var COUNTRIES=['South Korea','United States','Japan','China','Taiwan','Hong Kong','Singapore','United Kingdom','France','Germany','Italy','Spain','Netherlands','Sweden','Canada','Australia','New Zealand','Brazil','Mexico','United Arab Emirates','Saudi Arabia','Thailand','Vietnam','Indonesia','India'];
@@ -1134,7 +1174,7 @@ function orderText(no){
   var L=[];
   L.push(t('orderHead'));
   L.push('NO.'+pad3(no)+' · '+hintOf(no));
-  L.push(sz.price ? (sz.label+' · '+sz.price) : sz.label);
+  L.push(sz.price ? (sz.label+' · '+sz.price+(state.cur!=='USD' && sz.usd ? ' (USD '+sz.usd+')' : '')) : sz.label);
   L.push('');
   L.push(t('fName')+' · '+v.name);
   L.push(t('fContact')+' · '+v.contact);
@@ -1841,9 +1881,9 @@ $$('.ch-tab').forEach(function(b){
 if($('#chPrev')) $('#chPrev').addEventListener('click', function(){ setChapter(state.chapter-1); });
 if($('#chNext')) $('#chNext').addEventListener('click', function(){ setChapter(state.chapter+1); });
 
-/* ── CURRENCY (USD default / KRW) ─────────────────────── */
+/* ── CURRENCY (USD default · KRW · JPY · EUR · CNY) ───── */
 function setCur(c){
-  state.cur = (c==='KRW') ? 'KRW' : 'USD';
+  state.cur = (CUR.indexOf(c)>=0) ? c : 'USD';
   $$('.cur-btn').forEach(function(b){
     var on = b.dataset.cur===state.cur;
     b.classList.toggle('on', on);
@@ -1856,6 +1896,13 @@ function setCur(c){
     var sumEl=$('.of-sum',curtain); if(sumEl) sumEl.innerHTML=summaryHTML(state.openNo);
   }
   syncGlass();
+  if($('#how').classList.contains('on')) renderHow(state.lang);
+}
+/* picking a LANGUAGE also matches the currency (EN→USD · KR→KRW · JP→JPY · ZH→CNY · FR/ES→EUR);
+   pressing a currency chip alone only changes the currency and keeps the language */
+function chooseLang(lang){
+  applyLang(lang, true);
+  setCur(LANG_CUR[lang] || 'USD');
 }
 $$('.cur-btn').forEach(function(b){
   b.addEventListener('click', function(){ setCur(b.dataset.cur); });
@@ -1888,8 +1935,8 @@ if($('#langBtn')) $('#langBtn').addEventListener('click', function(e){ e.stopPro
 if($('#glassClose')) $('#glassClose').addEventListener('click', function(){ closeGlass(); var b=$('#langBtn'); if(b&&b.focus) try{b.focus({preventScroll:true});}catch(err){} });
 if($('#glassScrim')) $('#glassScrim').addEventListener('click', closeGlass);
 $$('.glass-opt[data-glang]').forEach(function(b){
-  /* picking a language keeps the glass open — visitors choose BOTH language and currency, then close with × / Esc / outside click */
-  b.addEventListener('click', function(){ applyLang(b.dataset.glang, true); });
+  /* picking a language keeps the glass open — the currency follows the language (choose either chip again to override) */
+  b.addEventListener('click', function(){ chooseLang(b.dataset.glang); });
 });
 $$('.glass-opt[data-gcur]').forEach(function(b){
   b.addEventListener('click', function(){ setCur(b.dataset.gcur); });
@@ -1957,7 +2004,7 @@ function howTableHTML(lang){
   var L=HOW[lang]; var rows='<div class="how-tr how-th"><span>'+esc(t('size'))+'</span><span>'+esc(t('price'))+'</span></div>';
   HOW_HO.forEach(function(ho){
     var s=SIZES[ho];
-    var price = (state.cur==='KRW') ? ('<b>'+s.krw+'</b> <i>/ '+s.usd+'</i>') : ('<b>'+s.usd+'</b> <i>/ '+s.krw+'</i>');
+    var price = (state.cur==='USD') ? ('<b>'+s.usd+'</b> <i>/ '+s.krw+'</i>') : ('<b>'+priceIn(ho,state.cur)+'</b> <i>/ '+s.usd+'</i>');
     rows+='<div class="how-tr"><span>'+s.cm+'</span><span>'+price+'</span></div>';
   });
   rows+='<div class="how-tr"><span>091–100</span><span>'+esc(t('priv'))+'</span></div>';
@@ -2010,7 +2057,7 @@ function closeHow(){
 if($('#howBtn')) $('#howBtn').addEventListener('click', openHow);
 if($('#howClose')) $('#howClose').addEventListener('click', closeHow);
 $$('.how-tab').forEach(function(b){
-  b.addEventListener('click', function(){ applyLang(b.dataset.lang, true); });
+  b.addEventListener('click', function(){ chooseLang(b.dataset.lang); });
 });
 
 $('#topMark').addEventListener('click', function(e){
